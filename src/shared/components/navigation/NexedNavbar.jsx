@@ -64,7 +64,6 @@ const exploreMenuItems = [
 ];
 
 const navItems = [
-  { label: "Users", href: "/users", icon: UserGroupIcon },
   { label: "Courses", href: "#courses", icon: AcademicCapIcon },
   { label: "Dashboard", href: "#dashboard", icon: Squares2X2Icon },
   { label: "AI", href: "#ai", icon: ChatBubbleLeftRightIcon },
@@ -193,16 +192,12 @@ function ExploreMenu({ onNavigate }) {
 function NavList({ onNavigate }) {
   return (
     <ul className="mb-4 mt-2 flex flex-col gap-2 lg:mb-0 lg:mt-0 lg:flex-row lg:items-center">
+      <li>
+        <InitializationMenu onNavigate={onNavigate} />
+      </li>
       {navItems.map(({ label, href, icon: Icon }) => (
         <li key={label}>
-          {label === "Users" ? (
-            <Link to={href} onClick={onNavigate}>
-              <MenuItem className="flex items-center gap-2 rounded-full">
-                <Icon className="h-[18px] w-[18px]" />
-                <span className="text-gray-900">{label}</span>
-              </MenuItem>
-            </Link>
-          ) : (
+          {
             <Typography
               as="a"
               href={href}
@@ -216,10 +211,38 @@ function NavList({ onNavigate }) {
               <span className="text-gray-900">{label}</span>
               </MenuItem>
             </Typography>
-          )}
+          }
         </li>
       ))}
     </ul>
+  );
+}
+
+function InitializationMenu({ onNavigate }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const items = [
+    { label: "Users", href: "/users", icon: UserGroupIcon },
+    { label: "Majors", href: "/majors", icon: AcademicCapIcon },
+    { label: "Courses", href: "/courses", icon: AcademicCapIcon },
+  ];
+
+  return (
+    <Menu open={isOpen} handler={setIsOpen} placement="bottom-start">
+      <MenuHandler>
+        <MenuItem className="flex items-center gap-2 rounded-full font-medium text-blue-gray-900">
+          <CubeTransparentIcon className="h-[18px] w-[18px] text-blue-gray-500" />
+          Initialization
+          <ChevronDownIcon className={`h-3 w-3 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+        </MenuItem>
+      </MenuHandler>
+      <MenuList>
+        {items.map(({ label, href, icon: Icon }) => (
+          <Link key={label} to={href} onClick={() => { setIsOpen(false); onNavigate?.(); }}>
+            <MenuItem className="flex items-center gap-2"><Icon className="h-4 w-4" />{label}</MenuItem>
+          </Link>
+        ))}
+      </MenuList>
+    </Menu>
   );
 }
 
