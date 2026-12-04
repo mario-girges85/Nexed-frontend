@@ -276,3 +276,140 @@ export async function uploadBulkUsers(file) {
   if (!response.ok) throw await readApiError(response, "Unable to upload users.");
   return response.json();
 }
+
+export async function getAllMajors() {
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
+
+  let response;
+  try {
+    response = await fetchWithAccessToken(`${apiBaseUrl}/major`, { method: "GET" });
+  } catch {
+    throw new Error("Could not reach the major service. Check the API URL and try again.");
+  }
+
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(payload?.message || (response.status === 403
+      ? "You need administrator or employee access to view majors."
+      : "Unable to load majors. Please try again."));
+  }
+  if (!Array.isArray(payload?.majorData)) throw new Error("The majors response did not include a major list.");
+  return payload.majorData;
+}
+
+export async function createMajor(majorData) {
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
+  let response;
+  try {
+    response = await fetchWithAccessToken(`${apiBaseUrl}/major/new-major`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(majorData),
+    });
+  } catch {
+    throw new Error("Could not reach the major service. Check the API URL and try again.");
+  }
+  if (!response.ok) throw await readApiError(response, "Unable to create the major.");
+  return response.json();
+}
+
+export async function updateMajor(id, majorData) {
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
+  let response;
+  try {
+    response = await fetchWithAccessToken(`${apiBaseUrl}/major/${encodeURIComponent(id)}`, {
+      method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(majorData),
+    });
+  } catch {
+    throw new Error("Could not reach the major service. Check the API URL and try again.");
+  }
+  if (!response.ok) throw await readApiError(response, "Unable to update the major.");
+  return response.json();
+}
+
+export async function deleteMajor(id) {
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
+  let response;
+  try {
+    response = await fetchWithAccessToken(`${apiBaseUrl}/major/${encodeURIComponent(id)}`, { method: "DELETE" });
+  } catch {
+    throw new Error("Could not reach the major service. Check the API URL and try again.");
+  }
+  if (!response.ok) throw await readApiError(response, "Unable to delete the major.");
+  return response.json();
+}
+
+export async function getAllCourses() {
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
+  let response;
+  try {
+    response = await fetchWithAccessToken(`${apiBaseUrl}/course`, { method: "GET" });
+  } catch {
+    throw new Error("Could not reach the course service. Check the API URL and try again.");
+  }
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(payload?.message || "Unable to load courses. Please try again.");
+  if (!Array.isArray(payload?.courseData)) throw new Error("The courses response did not include a course list.");
+  return payload.courseData;
+}
+
+export async function getCourse(id) {
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
+  let response;
+  try {
+    response = await fetchWithAccessToken(`${apiBaseUrl}/course/${encodeURIComponent(id)}`, { method: "GET" });
+  } catch {
+    throw new Error("Could not reach the course service. Check the API URL and try again.");
+  }
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(payload?.message || "Unable to load this course.");
+  if (!payload?.courseData) throw new Error("The course response did not include course data.");
+  return payload.courseData;
+}
+
+export async function createCourse(courseData) {
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
+  let response;
+  try {
+    response = await fetchWithAccessToken(`${apiBaseUrl}/course/new-course`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(courseData),
+    });
+  } catch {
+    throw new Error("Could not reach the course service. Check the API URL and try again.");
+  }
+  if (!response.ok) throw await readApiError(response, "Unable to create the course.");
+  return response.json();
+}
+
+export async function updateCourse(id, courseData) {
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
+  let response;
+  try {
+    response = await fetchWithAccessToken(`${apiBaseUrl}/course/${encodeURIComponent(id)}`, {
+      method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(courseData),
+    });
+  } catch {
+    throw new Error("Could not reach the course service. Check the API URL and try again.");
+  }
+  if (!response.ok) throw await readApiError(response, "Unable to update the course.");
+  return response.json();
+}
+
+export async function deleteCourse(id) {
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
+  let response;
+  try {
+    response = await fetchWithAccessToken(`${apiBaseUrl}/course/${encodeURIComponent(id)}`, { method: "DELETE" });
+  } catch {
+    throw new Error("Could not reach the course service. Check the API URL and try again.");
+  }
+  if (!response.ok) throw await readApiError(response, "Unable to delete the course.");
+  return response.json();
+}
