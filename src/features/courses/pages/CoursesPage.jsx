@@ -2,21 +2,22 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AcademicCapIcon, ArrowLeftIcon, ClockIcon, PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { Button, Card, Typography } from "@material-tailwind/react";
 import { Link, useParams } from "react-router-dom";
-import { createCourse, deleteCourse, getAllCourses, getAllMajors, getCourse, updateCourse } from "../../auth/api/authApi.js";
+import { createCourse, deleteCourse, getAllCourses, getAllDoctors, getAllMajors, getCourse, updateCourse } from "../../auth/api/authApi.js";
 import { getAuthState, subscribeToAccessToken } from "../../auth/authToken.js";
 
-const blankCourse = { name: "", hours: "", hours_required: "", majorId: "", prerequisiteIds: [] };
+const blankCourse = { name: "", course_code: "", hours: "", hours_required: "", majorId: "", doctorId: "", prerequisiteIds: [] };
 
-function CourseForm({ initialValue, courses, majors, onCancel, onSubmit, error, saving }) {
+function CourseForm({ initialValue, courses, majors, doctors, onCancel, onSubmit, error, saving }) {
   const [form, setForm] = useState(() => initialValue ? {
-    name: initialValue.name || "", hours: String(initialValue.hours ?? ""),
+    name: initialValue.name || "", course_code: initialValue.course_code || "", hours: String(initialValue.hours ?? ""),
     hours_required: String(initialValue.hours_required ?? ""), majorId: String(initialValue.majorId ?? initialValue.major?.id ?? ""),
+    doctorId: String(initialValue.doctorId ?? initialValue.doctor?.id ?? ""),
     prerequisiteIds: (initialValue.prerequisites || []).map(({ id }) => String(id)),
   } : blankCourse);
   const change = (event) => setForm((value) => ({ ...value, [event.target.name]: event.target.value }));
   const submit = (event) => {
     event.preventDefault();
-    const value = { name: form.name.trim(), hours: Number(form.hours), hours_required: Number(form.hours_required), majorId: Number(form.majorId), prerequisiteIds: form.prerequisiteIds.map(Number) };
+    const value = { name: form.name.trim(), course_code: form.course_code.trim(), hours: Number(form.hours), hours_required: Number(form.hours_required), majorId: Number(form.majorId), doctorId: form.doctorId ? Number(form.doctorId) : null, prerequisiteIds: form.prerequisiteIds.map(Number) };
     onSubmit(value);
   };
   return (
@@ -24,9 +25,11 @@ function CourseForm({ initialValue, courses, majors, onCancel, onSubmit, error, 
       <Typography variant="h5" color="blue-gray" className="mb-5">{initialValue ? "Edit course" : "Create a course"}</Typography>
       <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium text-slate-700 sm:col-span-2">Course name<input required name="name" value={form.name} onChange={change} className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-blue-500" /></label>
+        <label className="text-sm font-medium text-slate-700">Course code<input required name="course_code" value={form.course_code} onChange={change} className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-blue-500" /></label>
         <label className="text-sm font-medium text-slate-700">Credit hours<input required min="0" type="number" name="hours" value={form.hours} onChange={change} className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-blue-500" /></label>
         <label className="text-sm font-medium text-slate-700">Required hours<input required min="0" type="number" name="hours_required" value={form.hours_required} onChange={change} className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-blue-500" /></label>
         <label className="text-sm font-medium text-slate-700">Major<select required name="majorId" value={form.majorId} onChange={change} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal"><option value="">Choose a major</option>{majors.map((major) => <option key={major.id} value={major.id}>{major.name}</option>)}</select></label>
+        <label className="text-sm font-medium text-slate-700">Doctor (optional)<select name="doctorId" value={form.doctorId} onChange={change} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal"><option value="">Unassigned</option>{doctors.map((doctor) => <option key={doctor.id} value={doctor.id}>{doctor.name || doctor.fullName || doctor.email} (#{doctor.id})</option>)}</select></label>
         <fieldset className="text-sm font-medium text-slate-700">
           <legend>Prerequisites <span className="font-normal text-slate-400">(optional, select any courses)</span></legend>
           <div className="mt-1.5 max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-300 bg-white p-2">
@@ -52,6 +55,7 @@ function CoursesPage() {
   const authState = useSyncExternalStore(subscribeToAccessToken, getAuthState, getAuthState);
   const [request, setRequest] = useState(null);
   const [majors, setMajors] = useState([]);
+  const [doctors, setDoctors] = useState([]);
   const [courseOptions, setCourseOptions] = useState([]);
   const [formCourse, setFormCourse] = useState(null);
   const [creating, setCreating] = useState(false);
@@ -73,6 +77,7 @@ function CoursesPage() {
   useEffect(() => {
     if (!authState.isReady || !token) return;
     getAllMajors().then(setMajors).catch(() => setMajors([]));
+    getAllDoctors().then(setDoctors).catch(() => setDoctors([]));
     getAllCourses().then(setCourseOptions).catch(() => setCourseOptions([]));
   }, [authState.isReady, token]);
 
@@ -85,8 +90,8 @@ function CoursesPage() {
         const original = formCourse;
         const currentPrerequisites = (original.prerequisites || []).map(({ id }) => Number(id)).sort((a, b) => a - b);
         const nextPrerequisites = [...form.prerequisiteIds].sort((a, b) => a - b);
-        const changes = Object.fromEntries(Object.entries({ name: form.name, hours: form.hours, hours_required: form.hours_required, majorId: form.majorId, prerequisiteIds: nextPrerequisites })
-          .filter(([key, value]) => key === "prerequisiteIds" ? JSON.stringify(value) !== JSON.stringify(currentPrerequisites) : value !== (key === "majorId" ? Number(original.majorId ?? original.major?.id) : original[key])));
+        const changes = Object.fromEntries(Object.entries({ name: form.name, course_code: form.course_code, hours: form.hours, hours_required: form.hours_required, majorId: form.majorId, doctorId: form.doctorId, prerequisiteIds: nextPrerequisites })
+          .filter(([key, value]) => key === "prerequisiteIds" ? JSON.stringify(value) !== JSON.stringify(currentPrerequisites) : value !== (key === "majorId" ? Number(original.majorId ?? original.major?.id) : key === "doctorId" ? (original.doctorId ?? original.doctor?.id ?? null) : original[key])));
         if (!Object.keys(changes).length) { setFormError("Change at least one field before saving."); return; }
         await updateCourse(original.id, changes);
       } else {
@@ -116,7 +121,7 @@ function CoursesPage() {
         {!courseId && token && <Button onClick={() => { setCreating(true); setFormCourse(null); setFormError(""); }} className="flex items-center justify-center gap-2"><PlusIcon className="h-4 w-4" /> Add course</Button>}
       </div>
       {notice && <div role="status" className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{notice}</div>}
-      {(creating || formCourse) && <CourseForm key={formCourse?.id || "new"} initialValue={formCourse} courses={courseOptions} majors={majors} onCancel={closeForm} onSubmit={save} error={formError} saving={saving} />}
+      {(creating || formCourse) && <CourseForm key={formCourse?.id || "new"} initialValue={formCourse} courses={courseOptions} majors={majors} doctors={doctors} onCancel={closeForm} onSubmit={save} error={formError} saving={saving} />}
       {!authState.isReady || (token && !current) ? <div role="status" className="rounded-2xl bg-white p-6 text-slate-600 shadow-sm">Loading {courseId ? "course" : "courses"}…</div>
         : !token ? <Card className="p-6"><Typography color="blue-gray">Log in to view courses.</Typography><Link to="/login" className="mt-3 inline-block font-medium text-blue-600">Go to log in</Link></Card>
           : current?.error ? <div role="alert" className="rounded-2xl border border-red-100 bg-white p-6 text-red-700 shadow-sm">{current.error}</div>

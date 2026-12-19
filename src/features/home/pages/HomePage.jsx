@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Button } from "@material-tailwind/react";
+import { AcademicCapIcon, ClockIcon } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
 import { getCurrentUser } from "../../auth/api/authApi.js";
 import {
@@ -113,6 +114,35 @@ function HomePage() {
                 </div>
               )}
             </dl>
+
+            {user.role === "staff" && (
+              <section className="mt-10" aria-labelledby="staff-courses-heading">
+                <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <h2 id="staff-courses-heading" className="text-xl font-semibold text-slate-900">Your courses</h2>
+                    <p className="mt-1 text-sm text-slate-600">Courses assigned to you.</p>
+                  </div>
+                  <Link to="/courses" className="text-sm font-medium text-blue-700 hover:text-blue-800">Browse all courses →</Link>
+                </div>
+                {user.doctorCourses?.length ? (
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {user.doctorCourses.map((course) => (
+                      <Link key={course.id} to={`/courses/${course.id}`} className="group rounded-2xl border border-slate-100 bg-slate-50 p-5 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                        <div className="mb-4 flex items-start justify-between gap-3">
+                          <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-100 text-blue-700"><AcademicCapIcon className="h-5 w-5" /></span>
+                          {course.course_code && <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-600">{course.course_code}</span>}
+                        </div>
+                        <h3 className="font-semibold text-slate-900 group-hover:text-blue-700">{course.name}</h3>
+                        <p className="mt-1 text-sm text-slate-600">{course.major?.name || "Academic course"}</p>
+                        <div className="mt-4 flex items-center gap-2 border-t border-slate-200 pt-3 text-sm text-slate-600"><ClockIcon className="h-4 w-4 text-blue-600" />{course.hours ?? 0} credit hours<span className="ml-auto font-medium text-blue-700">Details →</span></div>
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="rounded-2xl bg-slate-50 p-5 text-sm text-slate-600">No courses are assigned to you yet.</p>
+                )}
+              </section>
+            )}
           </section>
         )}
       </div>

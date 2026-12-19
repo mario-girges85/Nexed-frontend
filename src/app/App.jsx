@@ -9,6 +9,7 @@ import UsersPage from "../features/users/pages/UsersPage.jsx";
 import MajorsPage from "../features/majors/pages/MajorsPage.jsx";
 import NexedNavbar from "../shared/components/navigation/NexedNavbar.jsx";
 import CoursesPage from "../features/courses/pages/CoursesPage.jsx";
+import DashboardPage from "../features/dashboard/pages/DashboardPage.jsx";
 
 function App() {
   useEffect(() => {
@@ -20,6 +21,7 @@ function App() {
       <NexedNavbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/users" element={<UsersPage />} />
         <Route path="/users/create" element={<CreateUserPage />} />
         <Route path="/users/bulk-upload" element={<BulkUsersPage />} />

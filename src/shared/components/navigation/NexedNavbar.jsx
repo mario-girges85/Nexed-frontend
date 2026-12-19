@@ -19,6 +19,7 @@ import {
   ChevronDownIcon,
   CubeTransparentIcon,
   Cog6ToothIcon,
+  HomeIcon,
   InboxArrowDownIcon,
   LifebuoyIcon,
   InformationCircleIcon,
@@ -64,8 +65,8 @@ const exploreMenuItems = [
 ];
 
 const navItems = [
-  { label: "Courses", href: "#courses", icon: AcademicCapIcon },
-  { label: "Dashboard", href: "#dashboard", icon: Squares2X2Icon },
+  { label: "Home", href: "/", icon: HomeIcon },
+  { label: "Dashboard", href: "/dashboard", icon: Squares2X2Icon },
   { label: "AI", href: "#ai", icon: ChatBubbleLeftRightIcon },
 ];
 
@@ -192,9 +193,6 @@ function ExploreMenu({ onNavigate }) {
 function NavList({ onNavigate }) {
   return (
     <ul className="mb-4 mt-2 flex flex-col gap-2 lg:mb-0 lg:mt-0 lg:flex-row lg:items-center">
-      <li>
-        <InitializationMenu onNavigate={onNavigate} />
-      </li>
       {navItems.map(({ label, href, icon: Icon }) => (
         <li key={label}>
           {
@@ -214,6 +212,9 @@ function NavList({ onNavigate }) {
           }
         </li>
       ))}
+      <li>
+        <InitializationMenu onNavigate={onNavigate} />
+      </li>
     </ul>
   );
 }

@@ -298,6 +298,21 @@ export async function getAllMajors() {
   return payload.majorData;
 }
 
+export async function getAllDoctors() {
+  const apiBaseUrl = getApiBaseUrl();
+  if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
+  let response;
+  try {
+    response = await fetchWithAccessToken(`${apiBaseUrl}/doctor`, { method: "GET" });
+  } catch {
+    throw new Error("Could not reach the doctor service. Check the API URL and try again.");
+  }
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(payload?.message || "Unable to load doctors. Please try again.");
+  if (!Array.isArray(payload?.doctorData)) throw new Error("The doctors response did not include a doctor list.");
+  return payload.doctorData;
+}
+
 export async function createMajor(majorData) {
   const apiBaseUrl = getApiBaseUrl();
   if (!apiBaseUrl) throw new Error("Set VITE_API_BASE_URL in the project .env file first.");
