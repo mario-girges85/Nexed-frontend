@@ -39,7 +39,7 @@ function DashboardSidebar({ activeItem }) {
         })}
       </nav>
 
-      <div className="p-4 m-4 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white">
+      <div className="p-4 m-4 rounded-xl bg-linear-to-br from-indigo-600 to-blue-700 text-white">
         <p className="text-xs font-semibold uppercase tracking-wider text-indigo-200">
           Fall Semester
         </p>

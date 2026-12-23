@@ -17,7 +17,7 @@ class ErrorBoundary extends Component {
     if (!this.state.hasError) return this.props.children;
     return (
       <Page title="Something went wrong" width="narrow">
-        <div role="alert" className="rounded-2xl bg-white p-8 shadow-sm">
+        <div role="alert" className="rounded-2xl bg-white p-8 shadow-xs">
           <h1 className="text-xl font-semibold text-slate-900">
             Something went wrong
           </h1>

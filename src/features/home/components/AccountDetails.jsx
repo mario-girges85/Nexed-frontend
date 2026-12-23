@@ -18,7 +18,7 @@ function Fact({ label, className = "", children }) {
 
 function AccountDetails({ user, children }) {
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
         Your account
       </p>

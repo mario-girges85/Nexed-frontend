@@ -13,7 +13,7 @@ function Page({ title, width = "wide", children }) {
   return (
     <main
       {...mainProps}
-      className="outline-none min-h-[calc(100vh-5rem)] bg-slate-50 px-4 py-10 sm:px-6 lg:px-8"
+      className="outline-hidden min-h-[calc(100vh-5rem)] bg-slate-50 px-4 py-10 sm:px-6 lg:px-8"
     >
       <div className={`mx-auto ${WIDTHS[width]}`}>{children}</div>
     </main>

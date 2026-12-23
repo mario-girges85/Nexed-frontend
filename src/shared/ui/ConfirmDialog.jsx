@@ -41,7 +41,7 @@ function ConfirmDialog({
         if (!isPending) onCancel();
       }}
       onClose={handleClose}
-      className="w-full max-w-md rounded-2xl p-6 shadow-xl backdrop:bg-slate-900/40"
+      className="m-auto w-full max-w-md rounded-2xl p-6 shadow-xl backdrop:bg-slate-900/40"
     >
       <h2
         id={titleId}

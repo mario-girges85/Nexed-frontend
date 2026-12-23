@@ -7,7 +7,7 @@ const STATUS_STYLES = {
 
 function TodaysClasses({ classes }) {
   return (
-    <div className="bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm flex flex-col">
+    <div className="bg-white p-6 rounded-xl border border-slate-200/80 shadow-xs flex flex-col">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-base font-bold text-slate-900">
           Today&apos;s Classes

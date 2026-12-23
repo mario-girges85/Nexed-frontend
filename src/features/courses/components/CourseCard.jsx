@@ -17,7 +17,7 @@ function CourseCard({ course, onEdit, onDelete }) {
         to={`/courses/${course.id}`}
         // Lets the details page link back to the same search and page.
         state={pathname === "/courses" ? { listSearch: search } : undefined}
-        className="group block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="group block rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         <div className="mb-5 flex items-start justify-between gap-3">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-800">

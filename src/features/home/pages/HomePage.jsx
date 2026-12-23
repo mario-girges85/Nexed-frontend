@@ -25,7 +25,7 @@ function Account() {
 
 function Welcome() {
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+    <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-xs">
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
         Nexed Edu
       </p>

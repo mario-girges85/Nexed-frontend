@@ -23,7 +23,7 @@ function DashboardPage() {
         <DashboardHeader title="Dashboard" />
         <main
           {...mainProps}
-          className="outline-none p-6 space-y-6 max-w-7xl w-full mx-auto"
+          className="outline-hidden p-6 space-y-6 max-w-7xl w-full mx-auto"
         >
           <Alert tone="warning">
             <strong>Sample data.</strong> The figures, classes and students on

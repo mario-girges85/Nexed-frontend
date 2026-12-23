@@ -30,7 +30,7 @@ function PrerequisitesField({ options, status, selectedIds, onChange }) {
               type="checkbox"
               checked={selectedIds.includes(value)}
               onChange={() => toggle(value)}
-              className="h-4 w-4 rounded border-slate-300 text-blue-800 focus:ring-blue-500"
+              className="h-4 w-4 rounded-sm border-slate-300 text-blue-800 focus:ring-blue-500"
             />
             <span className="wrap-anywhere text-slate-800">{label}</span>
             <span className="ml-auto text-xs text-slate-500">#{value}</span>

@@ -8,7 +8,7 @@ const STATUS_STYLES = {
 
 function StudentProgressTable({ students }) {
   return (
-    <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+    <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
       <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
         <div>
           <h2 className="text-base font-bold text-slate-900">
@@ -76,7 +76,7 @@ function StudentProgressTable({ students }) {
                     type="button"
                     disabled
                     aria-label={`More options for ${student.name}`}
-                    className="disabled:opacity-60 disabled:pointer-events-none p-1 text-slate-500 hover:text-slate-700 rounded"
+                    className="disabled:opacity-60 disabled:pointer-events-none p-1 text-slate-500 hover:text-slate-700 rounded-sm"
                   >
                     <EllipsisVerticalIcon className="w-4 h-4" />
                   </button>

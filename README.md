@@ -1,6 +1,6 @@
 # Nexed Edu frontend
 
-The Nexed Edu frontend is a React application built with Vite, and Tailwind CSS 3.
+The Nexed Edu frontend is a React application built with Vite, and Tailwind CSS 4.
 
 ## Getting started
 

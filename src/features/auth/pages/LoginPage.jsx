@@ -31,7 +31,7 @@ function LoginForm() {
   return (
     <main
       {...mainProps}
-      className="outline-none relative isolate flex min-h-[calc(100vh-5rem)] items-center overflow-hidden bg-slate-50 px-4 py-12 sm:px-6 lg:px-8"
+      className="outline-hidden relative isolate flex min-h-[calc(100vh-5rem)] items-center overflow-hidden bg-slate-50 px-4 py-12 sm:px-6 lg:px-8"
     >
       <div
         aria-hidden="true"
@@ -93,7 +93,7 @@ function LoginForm() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
-                className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-hidden transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
               />
             </div>
 
@@ -114,7 +114,7 @@ function LoginForm() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter your password"
-                  className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                  className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-sm text-slate-900 outline-hidden transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
                 />
                 <button
                   type="button"

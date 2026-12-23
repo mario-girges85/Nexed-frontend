@@ -1,5 +1,5 @@
 const BASE =
-  "select-none text-center align-middle transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none";
+  "select-none text-center align-middle transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none";
 
 const LABEL = "rounded-lg text-xs font-bold uppercase";
 const SIZES = {

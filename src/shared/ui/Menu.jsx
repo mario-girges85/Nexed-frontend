@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from "react";
 const ALIGNMENTS = { start: "left-0", end: "right-0" };
 
 const ITEM =
-  "flex w-full select-none items-center gap-2 rounded-md px-3 pb-2 pt-[9px] text-start leading-tight outline-none transition-all disabled:cursor-not-allowed disabled:opacity-50";
+  "flex w-full select-none items-center gap-2 rounded-md px-3 pb-2 pt-[9px] text-start leading-tight outline-hidden transition-all disabled:cursor-not-allowed disabled:opacity-50";
 const ITEM_TONES = {
   neutral:
     "enabled:hover:bg-blue-gray-50/80 enabled:hover:text-blue-gray-900 focus:bg-blue-gray-50/80 focus:text-blue-gray-900",
@@ -127,7 +127,7 @@ function Menu({
           aria-label={triggerLabel}
           tabIndex={-1}
           onKeyDown={handleMenuKeyDown}
-          className={`absolute top-full z-50 mt-1 max-h-[calc(100vh-6rem)] min-w-[180px] overflow-auto rounded-md border border-blue-gray-50 bg-white p-3 text-sm text-blue-gray-700 shadow-lg shadow-blue-gray-500/10 outline-none ${ALIGNMENTS[align]}`}
+          className={`absolute top-full z-50 mt-1 max-h-[calc(100vh-6rem)] min-w-[180px] overflow-auto rounded-md border border-blue-gray-50 bg-white p-3 text-sm text-blue-gray-700 shadow-lg shadow-blue-gray-500/10 outline-hidden ${ALIGNMENTS[align]}`}
         >
           {items.map((item) => (
             <button

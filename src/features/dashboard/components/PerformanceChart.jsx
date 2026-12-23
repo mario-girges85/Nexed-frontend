@@ -10,7 +10,7 @@ import {
 
 function PerformanceChart({ data }) {
   return (
-    <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
+    <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200/80 shadow-xs">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-base font-bold text-slate-900">

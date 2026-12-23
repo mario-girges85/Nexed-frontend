@@ -3,7 +3,7 @@ import { ArrowTrendingUpIcon } from "@heroicons/react/24/outline";
 function StatCard({ stat }) {
   const Icon = stat.icon;
   return (
-    <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+    <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition">
       <div className="flex items-center justify-between">
         <div className={`p-2.5 rounded-lg ${stat.color}`}>
           <Icon className="w-5 h-5" />

@@ -18,7 +18,7 @@ function DashboardHeader({ title }) {
             disabled
             aria-label="Search students and courses"
             placeholder="Search students, courses..."
-            className="pl-9 pr-4 py-2 text-sm bg-slate-100 border border-transparent focus:border-indigo-500 focus:bg-white rounded-lg outline-none transition w-64 disabled:opacity-60 disabled:pointer-events-none"
+            className="pl-9 pr-4 py-2 text-sm bg-slate-100 border border-transparent focus:border-indigo-500 focus:bg-white rounded-lg outline-hidden transition w-64 disabled:opacity-60 disabled:pointer-events-none"
           />
         </div>
 

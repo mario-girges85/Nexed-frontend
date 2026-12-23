@@ -1,5 +1,5 @@
 const CONTROL_CLASS =
-  "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+  "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal outline-hidden transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
 
 function Field({ label, hint, isOptional, className = "", children }) {
   return (

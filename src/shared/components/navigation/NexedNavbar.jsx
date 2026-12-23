@@ -125,7 +125,7 @@ function NexedNavbar({ links, menu, account, isAccountReady }) {
   return (
     <nav
       aria-label="Main"
-      className="block w-full rounded-xl border border-white/80 bg-white/80 shadow-md backdrop-blur-2xl backdrop-saturate-200 sticky top-0 z-50 mx-auto max-w-screen-xl p-2 lg:rounded-full lg:pl-6"
+      className="block w-full rounded-xl border border-white/80 bg-white/80 shadow-md backdrop-blur-2xl backdrop-saturate-200 sticky top-0 z-50 mx-auto max-w-(--breakpoint-xl) p-2 lg:rounded-full lg:pl-6"
     >
       <div className="relative mx-auto flex items-center justify-between text-blue-gray-900">
         <Link

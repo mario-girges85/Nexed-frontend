@@ -4,7 +4,7 @@ import Page from "../../shared/ui/Page.jsx";
 function NotFoundPage() {
   return (
     <Page title="Page not found" width="narrow">
-      <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-xs">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
           404
         </p>
