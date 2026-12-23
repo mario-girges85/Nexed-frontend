@@ -155,18 +155,20 @@ export function createHttpClient({
       return payload as T;
     } catch (error) {
       if (error instanceof ApiError || signal?.aborted) throw error;
+      // While offline, the request never left this device.
+      const mayHaveBeenSaved = auth && method !== "GET" && navigator.onLine;
+      const advice = mayHaveBeenSaved
+        ? "Check the list before trying again, because this may have been saved."
+        : null;
       if (didTimeOut) {
-        // A change may have been saved even though the answer never arrived.
         throw new ApiError(
-          auth && method !== "GET"
-            ? "The server took too long to respond. Check the list before trying again, because this may have been saved."
-            : "The server took too long to respond. Try again.",
-          { code: "timeout", cause: error },
+          `The server took too long to respond. ${advice ?? "Try again."}`,
+          { code: "timeout", mayHaveBeenSaved, cause: error },
         );
       }
       throw new ApiError(
-        "Could not reach the server. Check your connection and try again.",
-        { code: "network", cause: error },
+        `Could not reach the server. ${advice ?? "Check your connection and try again."}`,
+        { code: "network", mayHaveBeenSaved, cause: error },
       );
     } finally {
       clearTimeout(timer);

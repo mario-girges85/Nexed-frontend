@@ -12,7 +12,7 @@ export function createQueryClient({ onForbidden }) {
       onError: (error) => {
         if (error.status === 403) onForbidden();
         // The change may have been saved, so show what the server has now.
-        if (error.code === "timeout") queryClient.invalidateQueries();
+        if (error.mayHaveBeenSaved) queryClient.invalidateQueries();
       },
     }),
     defaultOptions: {

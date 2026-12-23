@@ -18,9 +18,20 @@ function Field({ label, hint, isOptional, className = "", children }) {
   );
 }
 
-export function TextField({ label, hint, className, ...inputProps }) {
+export function TextField({
+  label,
+  hint,
+  isOptional,
+  className,
+  ...inputProps
+}) {
   return (
-    <Field label={label} hint={hint} className={className}>
+    <Field
+      label={label}
+      hint={hint}
+      isOptional={isOptional}
+      className={className}
+    >
       <input {...inputProps} className={CONTROL_CLASS} />
     </Field>
   );

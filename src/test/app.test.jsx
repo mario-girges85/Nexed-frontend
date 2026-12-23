@@ -164,6 +164,37 @@ describe("courses", () => {
     expect(screen.queryByText(/No other courses/)).toBeNull();
   });
 
+  it("does not let two courses require each other", async () => {
+    const course = (id, name, prerequisites = []) => ({
+      id,
+      name,
+      course_code: `C${id}`,
+      prerequisites,
+    });
+    installFakeApi({
+      handlers: {
+        "GET /course": () => [
+          200,
+          {
+            courseData: [
+              course(1, "Algorithms"),
+              course(2, "Compilers", [{ id: 1, name: "Algorithms" }]),
+              course(3, "Databases"),
+            ],
+          },
+        ],
+      },
+    });
+    const user = await openApp("/courses/1");
+    await user.click(await button("Edit course"));
+    expect(
+      (await screen.findByRole("checkbox", { name: /Compilers/ })).disabled,
+    ).toBe(true);
+    expect(screen.getByRole("checkbox", { name: /Databases/ }).disabled).toBe(
+      false,
+    );
+  });
+
   it("sends only the changed fields", async () => {
     const api = installFakeApi();
     const user = await openApp("/courses/1");
@@ -226,15 +257,29 @@ describe("navigation", () => {
 
 describe("users", () => {
   it("does not ask about unsaved changes after creating a user", async () => {
-    installFakeApi();
+    const api = installFakeApi();
     const user = await openApp("/users/create");
     await user.type(await field("Full name"), "Sam");
     await user.type(await field("Email"), "sam@test.dev");
     await user.type(await field("Password"), "password1");
     await user.type(await field(/National ID/), "12345678901234");
     await user.type(await field(/Phone number/), "01234567890");
+    fireEvent.change(await field(/Birth date/), {
+      target: { value: "2002-08-05" },
+    });
     await user.click(await button("Create user"));
     expect(await screen.findByText("User created successfully.")).toBeTruthy();
+    expect(api.last("POST /user/signup").body).toEqual({
+      name: "Sam",
+      email: "sam@test.dev",
+      password: "password1",
+      national_id: "12345678901234",
+      phonenumber: "01234567890",
+      role: "student",
+      birth_day: 5,
+      birth_month: 8,
+      birth_year: 2002,
+    });
     expect(screen.queryByText("Leave without saving?")).toBeNull();
   });
 

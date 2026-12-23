@@ -17,6 +17,9 @@ const EMPTY_USER = {
   nationalId: "",
   phone: "",
   role: "student",
+  gender: "",
+  birthDate: "",
+  address: "",
 };
 
 const FIELDS = [
@@ -53,6 +56,21 @@ const ROLE_OPTIONS = [
   { value: "employee", label: "Employee" },
   { value: "student", label: "Student" },
 ];
+
+const GENDER_OPTIONS = [
+  { value: "male", label: "Male" },
+  { value: "female", label: "Female" },
+];
+
+/** Today in the user's time zone, as `YYYY-MM-DD`. */
+function getToday() {
+  const now = new Date();
+  return [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+}
 
 function CreateUserPage() {
   const navigate = useNavigate();
@@ -107,6 +125,34 @@ function CreateUserPage() {
             options={ROLE_OPTIONS}
             value={form.role}
             onChange={setField}
+          />
+          <SelectField
+            label="Gender"
+            name="gender"
+            isOptional
+            placeholder="Not specified"
+            options={GENDER_OPTIONS}
+            value={form.gender}
+            onChange={setField}
+          />
+          <TextField
+            label="Birth date"
+            name="birthDate"
+            type="date"
+            isOptional
+            min="1900-01-01"
+            max={getToday()}
+            value={form.birthDate}
+            onChange={setField}
+          />
+          <TextField
+            label="Address"
+            name="address"
+            isOptional
+            autoComplete="off"
+            value={form.address}
+            onChange={setField}
+            className="sm:col-span-2"
           />
           {createUser.isError && (
             <Alert tone="error" className="sm:col-span-2">

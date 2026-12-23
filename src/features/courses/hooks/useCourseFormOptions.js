@@ -1,5 +1,6 @@
 import { useDoctors } from "../../doctors/hooks/useDoctors.js";
 import { useMajors } from "../../majors/hooks/useMajors.js";
+import { findDependentIds } from "../components/prerequisites.js";
 import { useCourses } from "./useCourses.js";
 
 const toOptions = (items, describe = ({ name }) => name) =>
@@ -25,6 +26,15 @@ export function useCourseFormOptions(course) {
     ({ isError }) => isError,
   );
 
+  const dependentIds = course
+    ? findDependentIds(courses.data ?? [], course.id)
+    : new Set();
+  const prerequisiteCourses = (
+    courses.data ??
+    course?.prerequisites ??
+    []
+  ).filter(({ id }) => id !== course?.id);
+
   return {
     majorOptions: includeCurrent(
       toOptions(majors.data),
@@ -36,11 +46,11 @@ export function useCourseFormOptions(course) {
       course?.doctorId,
       course?.doctorName,
     ),
-    prerequisiteOptions: toOptions(
-      (courses.data ?? course?.prerequisites)?.filter(
-        ({ id }) => id !== course?.id,
-      ),
-    ),
+    prerequisiteOptions: prerequisiteCourses.map(({ id, name }) => ({
+      value: String(id),
+      label: name,
+      isDependent: dependentIds.has(id),
+    })),
     prerequisitesStatus: courses.status,
     hasFailed: failedQueries.length > 0,
     retry: () => failedQueries.forEach((query) => query.refetch()),

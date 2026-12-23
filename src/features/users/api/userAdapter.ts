@@ -33,6 +33,10 @@ export interface NewUser {
   nationalId: string;
   phone: string;
   role: string;
+  gender: string;
+  /** `YYYY-MM-DD`, or empty. */
+  birthDate: string;
+  address: string;
 }
 
 export function toUser(dto: UserDto): User {
@@ -49,7 +53,10 @@ export function toUser(dto: UserDto): User {
   };
 }
 
+/** Leaves out the optional details that were not filled in. */
 export function toNewUserDto(user: NewUser) {
+  const [year, month, day] = user.birthDate.split("-").map(Number);
+  const address = user.address.trim();
   return {
     name: user.name.trim(),
     email: user.email.trim(),
@@ -57,5 +64,12 @@ export function toNewUserDto(user: NewUser) {
     national_id: user.nationalId,
     phonenumber: user.phone,
     role: user.role,
+    ...(user.gender && { gender: user.gender }),
+    ...(user.birthDate && {
+      birth_day: day,
+      birth_month: month,
+      birth_year: year,
+    }),
+    ...(address && { address }),
   };
 }

@@ -9,6 +9,7 @@ export type ApiErrorCode =
 interface ApiErrorOptions {
   code: ApiErrorCode;
   status?: number;
+  mayHaveBeenSaved?: boolean;
   cause?: unknown;
 }
 
@@ -16,12 +17,18 @@ interface ApiErrorOptions {
 export class ApiError extends Error {
   readonly code: ApiErrorCode;
   readonly status?: number;
+  /** A change was sent but not answered, so it may have taken effect. */
+  readonly mayHaveBeenSaved: boolean;
 
-  constructor(message: string, { code, status, cause }: ApiErrorOptions) {
+  constructor(
+    message: string,
+    { code, status, mayHaveBeenSaved = false, cause }: ApiErrorOptions,
+  ) {
     super(message, { cause });
     this.name = "ApiError";
     this.code = code;
     this.status = status;
+    this.mayHaveBeenSaved = mayHaveBeenSaved;
   }
 
   /** The server did not give a verdict, so trying again may succeed. */

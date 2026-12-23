@@ -117,4 +117,20 @@ describe("httpClient", () => {
       message: expect.stringMatching(message),
     });
   });
+
+  it("warns that a change may have been saved when the connection drops", async () => {
+    const { client, fetch } = setup();
+    const change = () => client.request("/a", { method: "DELETE" });
+    fetch.mockRejectedValue(new TypeError("Failed to fetch"));
+    await expect(change()).rejects.toMatchObject({
+      code: "network",
+      mayHaveBeenSaved: true,
+      message: expect.stringMatching(/may have been saved/),
+    });
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    await expect(change()).rejects.toMatchObject({
+      mayHaveBeenSaved: false,
+      message: expect.stringMatching(/Check your connection/),
+    });
+  });
 });
