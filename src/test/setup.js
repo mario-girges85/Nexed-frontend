@@ -10,9 +10,4 @@ HTMLDialogElement.prototype.showModal ??= function showModal() {
 HTMLDialogElement.prototype.close ??= function close() {
   this.open = false;
 };
-// Used by the button ripple effect.
-Element.prototype.animate ??= () => ({
-  cancel() {},
-  finished: Promise.resolve(),
-});
 window.scrollTo = () => {};

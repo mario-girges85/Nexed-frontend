@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const VARIANTS = {
   filled: "bg-gray-900 text-white shadow-md shadow-gray-900/10 hover:shadow-lg",
   primary:
-    "bg-blue-500 text-white shadow-md shadow-blue-500/20 hover:shadow-lg",
+    "bg-blue-800 text-white shadow-md shadow-blue-800/20 hover:shadow-lg",
   outlined: "border border-gray-900 text-gray-900 hover:opacity-75",
 };
 

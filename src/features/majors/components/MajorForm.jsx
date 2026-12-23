@@ -7,7 +7,8 @@ import {
   TextAreaField,
   TextField,
 } from "../../../shared/ui/FormField.jsx";
-import { Card, Typography } from "../../../shared/ui/material.js";
+import Card from "../../../shared/ui/Card.jsx";
+import Heading from "../../../shared/ui/Heading.jsx";
 import UnsavedChangesGuard from "../../../shared/ui/UnsavedChangesGuard.jsx";
 import { toMajorInput } from "../api/majorAdapter.ts";
 import { useSaveMajor } from "../hooks/useMajors.js";
@@ -20,7 +21,7 @@ const TYPE_OPTIONS = [
 ];
 
 /** Edits `major`, or creates a new one when it is null. */
-function MajorForm({ major, onSaved, onCancel }) {
+function MajorForm({ major, onSaved, onCancel, onDirtyChange }) {
   const [original] = useState(() =>
     major ? toMajorInput(major) : EMPTY_MAJOR,
   );
@@ -53,10 +54,13 @@ function MajorForm({ major, onSaved, onCancel }) {
 
   return (
     <Card className="mb-6 p-5 sm:p-7">
-      <UnsavedChangesGuard isDirty={hasChanges(original, form)} />
-      <Typography as="h2" variant="h5" color="blue-gray" className="mb-5">
+      <UnsavedChangesGuard
+        isDirty={hasChanges(original, form)}
+        onDirtyChange={onDirtyChange}
+      />
+      <Heading as="h2" size="md" className="mb-5">
         {major ? "Edit major" : "Create a major"}
-      </Typography>
+      </Heading>
       <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
         <TextField
           label="Major name"

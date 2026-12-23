@@ -156,10 +156,13 @@ export function createHttpClient({
     } catch (error) {
       if (error instanceof ApiError || signal?.aborted) throw error;
       if (didTimeOut) {
-        throw new ApiError("The server took too long to respond. Try again.", {
-          code: "timeout",
-          cause: error,
-        });
+        // A change may have been saved even though the answer never arrived.
+        throw new ApiError(
+          auth && method !== "GET"
+            ? "The server took too long to respond. Check the list before trying again, because this may have been saved."
+            : "The server took too long to respond. Try again.",
+          { code: "timeout", cause: error },
+        );
       }
       throw new ApiError(
         "Could not reach the server. Check your connection and try again.",

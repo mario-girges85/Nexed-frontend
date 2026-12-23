@@ -2,16 +2,8 @@ import { useEffect, useState } from "react";
 import { Bars2Icon, ChevronDownIcon } from "@heroicons/react/24/solid";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import nexedLogo from "../../assets/brand/logo.svg";
-import {
-  Button,
-  Collapse,
-  IconButton,
-  Menu,
-  MenuHandler,
-  MenuItem,
-  MenuList,
-  Navbar,
-} from "../../ui/material.js";
+import Button from "../../ui/Button.jsx";
+import Menu from "../../ui/Menu.jsx";
 import UserAvatar from "../../ui/UserAvatar.jsx";
 
 const NAV_ITEM_CLASS =
@@ -25,39 +17,18 @@ function MenuChevron({ isOpen }) {
   );
 }
 
-/** A menu whose items each carry their own `to` or `onSelect` behaviour. */
-function ActionMenu({ items, placement, renderTrigger, onNavigate }) {
-  const [isOpen, setIsOpen] = useState(false);
+/** A menu whose items each carry their own `to`; without one it is disabled. */
+function LinkMenu({ items, onNavigate, ...menuProps }) {
   const navigate = useNavigate();
-
-  const select = ({ to, onSelect }) => {
-    setIsOpen(false);
-    if (to) navigate(to);
-    onSelect?.();
-    onNavigate?.();
-  };
-
   return (
-    <Menu open={isOpen} handler={setIsOpen} placement={placement}>
-      <MenuHandler>{renderTrigger(isOpen)}</MenuHandler>
-      <MenuList>
-        {items.map((item) => (
-          <MenuItem
-            key={item.label}
-            disabled={!item.to && !item.onSelect}
-            onClick={() => select(item)}
-            className={`flex items-center gap-2 ${
-              item.isDanger
-                ? "text-red-500 hover:bg-red-500/10 hover:text-red-500 focus:bg-red-500/10 focus:text-red-500"
-                : ""
-            }`}
-          >
-            <item.icon className="h-4 w-4" />
-            {item.label}
-          </MenuItem>
-        ))}
-      </MenuList>
-    </Menu>
+    <Menu
+      {...menuProps}
+      items={items.map((item) => ({ ...item, isDisabled: !item.to }))}
+      onSelect={({ to }) => {
+        navigate(to);
+        onNavigate?.();
+      }}
+    />
   );
 }
 
@@ -99,19 +70,16 @@ function NavList({ links, menu, onNavigate }) {
       ))}
       {menu.items.length > 0 && (
         <li>
-          <ActionMenu
+          <LinkMenu
             items={menu.items}
-            placement="bottom-start"
             onNavigate={onNavigate}
-            renderTrigger={(isOpen) => (
-              <button
-                type="button"
-                className={`${NAV_ITEM_CLASS} w-full hover:bg-blue-gray-50`}
-              >
+            triggerClassName={`${NAV_ITEM_CLASS} w-full hover:bg-blue-gray-50`}
+            trigger={(isOpen) => (
+              <>
                 <menu.icon className="h-[18px] w-[18px] text-blue-gray-500" />
                 {menu.label}
                 <MenuChevron isOpen={isOpen} />
-              </button>
+              </>
             )}
           />
         </li>
@@ -122,19 +90,16 @@ function NavList({ links, menu, onNavigate }) {
 
 function AccountMenu({ account }) {
   return (
-    <ActionMenu
+    <LinkMenu
       items={account.items}
-      placement="bottom-end"
-      renderTrigger={(isOpen) => (
-        <Button
-          aria-label="Open profile menu"
-          variant="text"
-          color="blue-gray"
-          className="flex items-center gap-1 rounded-full py-0.5 pl-0.5 pr-2"
-        >
+      align="end"
+      triggerLabel="Open profile menu"
+      triggerClassName="flex items-center gap-1 rounded-full py-0.5 pl-0.5 pr-2 text-blue-gray-500 transition-all hover:bg-blue-gray-500/10"
+      trigger={(isOpen) => (
+        <>
           <UserAvatar name={account.name} imageUrl={account.imageUrl} />
           <MenuChevron isOpen={isOpen} />
-        </Button>
+        </>
       )}
     />
   );
@@ -158,7 +123,10 @@ function NexedNavbar({ links, menu, account, isAccountReady }) {
   }, []);
 
   return (
-    <Navbar className="sticky top-0 z-50 mx-auto max-w-screen-xl p-2 lg:rounded-full lg:pl-6">
+    <nav
+      aria-label="Main"
+      className="block w-full rounded-xl border border-white/80 bg-white/80 shadow-md backdrop-blur-2xl backdrop-saturate-200 sticky top-0 z-50 mx-auto max-w-screen-xl p-2 lg:rounded-full lg:pl-6"
+    >
       <div className="relative mx-auto flex items-center justify-between text-blue-gray-900">
         <Link
           to="/"
@@ -170,19 +138,17 @@ function NexedNavbar({ links, menu, account, isAccountReady }) {
         <div className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
           <NavList links={links} menu={menu} />
         </div>
-        <IconButton
-          size="sm"
-          color="blue-gray"
-          variant="text"
+        <button
+          type="button"
           aria-label={
             isNavOpen ? "Close navigation menu" : "Open navigation menu"
           }
           aria-expanded={isNavOpen}
           onClick={() => setIsNavOpen((open) => !open)}
-          className="ml-auto mr-2 lg:hidden"
+          className="ml-auto mr-2 grid h-8 w-8 place-items-center rounded-lg text-blue-gray-500 transition-all hover:bg-blue-gray-500/10 lg:hidden"
         >
           <Bars2Icon className="h-6 w-6" />
-        </IconButton>
+        </button>
         <div className="flex items-center gap-2 lg:ml-auto">
           {isAccountReady &&
             (account ? (
@@ -198,14 +164,14 @@ function NexedNavbar({ links, menu, account, isAccountReady }) {
             ))}
         </div>
       </div>
-      <Collapse open={isNavOpen}>
+      {isNavOpen && (
         <NavList
           links={links}
           menu={menu}
           onNavigate={() => setIsNavOpen(false)}
         />
-      </Collapse>
-    </Navbar>
+      )}
+    </nav>
   );
 }
 

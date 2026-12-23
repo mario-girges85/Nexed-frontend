@@ -96,7 +96,11 @@ describe("httpClient", () => {
     });
   });
 
-  it("times out", async () => {
+  it.each([
+    [{}, /Try again/],
+    [{ method: "POST" as const }, /may have been saved/],
+    [{ method: "POST" as const, auth: false }, /Try again/],
+  ])("times out with %o", async (options, message) => {
     const { client, fetch } = setup();
     fetch.mockImplementationOnce(
       (_url, init) =>
@@ -106,8 +110,11 @@ describe("httpClient", () => {
           ),
         ),
     );
-    await expect(client.request("/a", { timeoutMs: 5 })).rejects.toMatchObject({
+    await expect(
+      client.request("/a", { ...options, timeoutMs: 5 }),
+    ).rejects.toMatchObject({
       code: "timeout",
+      message: expect.stringMatching(message),
     });
   });
 });

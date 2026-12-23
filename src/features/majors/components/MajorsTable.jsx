@@ -1,24 +1,34 @@
-import { useState } from "react";
 import {
   AcademicCapIcon,
   PencilSquareIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
-import { matchesSearch } from "../../../shared/lib/matchesSearch.ts";
+import { useSearchableList } from "../../../shared/hooks/useSearchableList.js";
 import { pluralize } from "../../../shared/lib/pluralize.ts";
 import DataTable from "../../../shared/ui/DataTable.jsx";
-import { Button, Card, Chip, Typography } from "../../../shared/ui/material.js";
+import Button from "../../../shared/ui/Button.jsx";
+import Card from "../../../shared/ui/Card.jsx";
+import Heading from "../../../shared/ui/Heading.jsx";
+import Pagination from "../../../shared/ui/Pagination.jsx";
 import SearchField from "../../../shared/ui/SearchField.jsx";
+import Tag from "../../../shared/ui/Tag.jsx";
+
+const getSearchValues = ({ id, name, type, description }) => [
+  id,
+  name,
+  type,
+  description,
+];
 
 function MajorSummary({ major }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-800">
         <AcademicCapIcon className="h-5 w-5" />
       </span>
       <div className="min-w-0">
-        <p className="font-medium">{major.name}</p>
-        <p className="mt-1 max-w-xl text-gray-700">
+        <p className="wrap-anywhere font-medium">{major.name}</p>
+        <p className="mt-1 max-w-xl text-gray-700 wrap-anywhere">
           {major.description || "No description"}
         </p>
       </div>
@@ -31,10 +41,10 @@ function RowActions({ major, onEdit, onDelete }) {
     <div className="flex justify-end gap-1">
       <Button
         variant="text"
-        size="sm"
+        size="compact"
         aria-label={`Edit ${major.name}`}
         onClick={() => onEdit(major)}
-        className="flex items-center gap-1 px-2"
+        className="flex items-center gap-1"
       >
         <PencilSquareIcon className="h-4 w-4" />
         <span className="hidden sm:inline">Edit</span>
@@ -42,10 +52,10 @@ function RowActions({ major, onEdit, onDelete }) {
       <Button
         variant="text"
         color="red"
-        size="sm"
+        size="compact"
         aria-label={`Delete ${major.name}`}
         onClick={() => onDelete(major)}
-        className="flex items-center gap-1 px-2"
+        className="flex items-center gap-1"
       >
         <TrashIcon className="h-4 w-4" />
         <span className="hidden sm:inline">Delete</span>
@@ -55,10 +65,7 @@ function RowActions({ major, onEdit, onDelete }) {
 }
 
 function MajorsTable({ majors, onEdit, onDelete }) {
-  const [search, setSearch] = useState("");
-  const visibleMajors = majors.filter(({ id, name, type, description }) =>
-    matchesSearch([id, name, type, description], search),
-  );
+  const list = useSearchableList(majors, getSearchValues);
 
   const columns = [
     {
@@ -70,13 +77,9 @@ function MajorsTable({ majors, onEdit, onDelete }) {
       key: "type",
       label: "Program type",
       render: ({ type }) => (
-        <Chip
-          variant="ghost"
-          size="sm"
-          value={type || "Unknown"}
-          color={type === "credit" ? "purple" : "blue"}
-          className="w-max capitalize"
-        />
+        <Tag color={type === "credit" ? "purple" : "blue"}>
+          {type || "Unknown"}
+        </Tag>
       ),
     },
     { key: "id", label: "ID", render: ({ id }) => `#${id}` },
@@ -94,28 +97,36 @@ function MajorsTable({ majors, onEdit, onDelete }) {
     <Card className="w-full">
       <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
-          <Typography as="h2" variant="h5" color="blue-gray">
+          <Heading as="h2" size="md">
             All majors
-          </Typography>
-          <Typography color="gray" className="mt-1 text-sm font-normal">
+          </Heading>
+          <p className="mt-1 text-sm leading-relaxed">
             {pluralize(majors.length, "major")}
-          </Typography>
+          </p>
         </div>
         <SearchField
           label="Search majors"
-          value={search}
-          onChange={setSearch}
+          value={list.search}
+          onChange={list.setSearch}
         />
       </div>
       <DataTable
         columns={columns}
-        rows={visibleMajors}
+        rows={list.visibleItems}
         emptyMessage={
           majors.length
             ? "No majors match your search."
             : "No majors have been added yet."
         }
       />
+      {list.totalPages > 1 && (
+        <Pagination
+          page={list.page}
+          totalPages={list.totalPages}
+          onPageChange={list.setPage}
+          className="border-t border-blue-gray-50 p-4"
+        />
+      )}
     </Card>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ArrowLeftIcon,
   EyeIcon,
@@ -6,33 +6,33 @@ import {
 } from "@heroicons/react/24/outline";
 import { useMutation } from "@tanstack/react-query";
 import { Link, Navigate, useLocation } from "react-router-dom";
+import { usePageMain } from "../../../shared/hooks/usePageMain.js";
 import nexedLogo from "../../../shared/assets/brand/logo.svg";
 import Alert from "../../../shared/ui/Alert.jsx";
-import { Button, Typography } from "../../../shared/ui/material.js";
+import Button from "../../../shared/ui/Button.jsx";
+import Heading from "../../../shared/ui/Heading.jsx";
+import LoadingState from "../../../shared/ui/LoadingState.jsx";
+import Page from "../../../shared/ui/Page.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 
-function LoginPage() {
-  const { isAuthenticated, login } = useAuth();
-  const { state } = useLocation();
+function LoginForm() {
+  const { login } = useAuth();
+  const mainProps = usePageMain("Log in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const loginMutation = useMutation({ mutationFn: login });
-
-  useEffect(() => {
-    document.title = "Log in | Nexed Edu";
-  }, []);
 
   const handleSubmit = (event) => {
     event.preventDefault();
     loginMutation.mutate({ email: email.trim(), password });
   };
 
-  // Covers both a successful login and visiting while already signed in.
-  if (isAuthenticated) return <Navigate to={state?.from ?? "/"} replace />;
-
   return (
-    <main className="relative isolate flex min-h-[calc(100vh-5rem)] items-center overflow-hidden bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
+    <main
+      {...mainProps}
+      className="outline-none relative isolate flex min-h-[calc(100vh-5rem)] items-center overflow-hidden bg-slate-50 px-4 py-12 sm:px-6 lg:px-8"
+    >
       <div
         aria-hidden="true"
         className="absolute -right-32 -top-40 -z-10 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl"
@@ -44,7 +44,7 @@ function LoginPage() {
             alt="Nexed"
             className="mb-8 h-20 w-28 object-contain object-left"
           />
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-800">
             Nexed Edu
           </p>
           <h1 className="max-w-lg text-5xl font-semibold leading-tight text-slate-900">
@@ -58,7 +58,7 @@ function LoginPage() {
         <section className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-10">
           <Link
             to="/"
-            className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600"
+            className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-900"
           >
             <ArrowLeftIcon className="h-4 w-4" />
             Back to home
@@ -69,14 +69,9 @@ function LoginPage() {
             alt="Nexed"
             className="mb-6 h-14 w-20 object-contain lg:hidden"
           />
-          <Typography
-            as="h2"
-            variant="h3"
-            color="blue-gray"
-            className="font-semibold"
-          >
+          <Heading as="h2" size="xl">
             Welcome back
-          </Typography>
+          </Heading>
           <p className="mt-2 text-sm leading-6 text-slate-500">
             Enter your email and password to sign in.
           </p>
@@ -125,7 +120,7 @@ function LoginPage() {
                   type="button"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   onClick={() => setShowPassword((visible) => !visible)}
-                  className="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 transition hover:text-slate-700"
+                  className="absolute inset-y-0 right-0 flex items-center px-4 text-slate-500 transition hover:text-slate-700"
                 >
                   {showPassword ? (
                     <EyeSlashIcon className="h-5 w-5" />
@@ -143,9 +138,8 @@ function LoginPage() {
             <Button
               type="submit"
               color="blue"
-              fullWidth
+              size="form"
               disabled={loginMutation.isPending}
-              className="rounded-xl py-3 text-sm font-semibold normal-case shadow-md shadow-blue-500/20"
             >
               {loginMutation.isPending ? "Signing in…" : "Sign in"}
             </Button>
@@ -154,6 +148,24 @@ function LoginPage() {
       </div>
     </main>
   );
+}
+
+function LoginPage() {
+  const { status } = useAuth();
+  const { state } = useLocation();
+
+  // Covers both a successful login and visiting while already signed in.
+  if (status === "authenticated") {
+    return <Navigate to={state?.from ?? "/"} replace />;
+  }
+  if (status === "restoring") {
+    return (
+      <Page title="Log in">
+        <LoadingState label="Checking your session…" />
+      </Page>
+    );
+  }
+  return <LoginForm />;
 }
 
 export default LoginPage;

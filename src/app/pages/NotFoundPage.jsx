@@ -5,7 +5,7 @@ function NotFoundPage() {
   return (
     <Page title="Page not found" width="narrow">
       <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-600">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
           404
         </p>
         <h1 className="mt-3 text-3xl font-semibold text-slate-900">

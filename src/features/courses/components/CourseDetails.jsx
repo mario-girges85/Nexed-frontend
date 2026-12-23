@@ -1,5 +1,6 @@
 import { AcademicCapIcon } from "@heroicons/react/24/outline";
-import { Card, Typography } from "../../../shared/ui/material.js";
+import Card from "../../../shared/ui/Card.jsx";
+import Heading from "../../../shared/ui/Heading.jsx";
 
 const FACTS = [
   { label: "Course code", getValue: ({ code }) => code },
@@ -22,23 +23,21 @@ function CourseDetails({ course, actions }) {
   return (
     <Card className="max-w-3xl p-6 sm:p-8">
       <div className="flex items-start gap-4">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-700">
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-800">
           <AcademicCapIcon className="h-7 w-7" />
         </span>
         <div>
-          <Typography as="h2" variant="h4" color="blue-gray">
+          <Heading as="h2" size="lg">
             {course.name}
-          </Typography>
-          <Typography color="gray" className="mt-1 font-normal">
-            Course #{course.id}
-          </Typography>
+          </Heading>
+          <p className="mt-1 leading-relaxed">Course #{course.id}</p>
         </div>
       </div>
       <dl className="mt-8 grid gap-5 border-t border-slate-100 pt-6 sm:grid-cols-2">
         {FACTS.map(({ label, getValue }) => (
           <div key={label}>
             <dt className="text-sm text-slate-500">{label}</dt>
-            <dd className="mt-1 font-medium text-slate-900">
+            <dd className="wrap-anywhere mt-1 font-medium text-slate-900">
               {getValue(course) ?? "—"}
             </dd>
           </div>

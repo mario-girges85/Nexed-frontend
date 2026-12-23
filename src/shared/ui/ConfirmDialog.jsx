@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import Alert from "./Alert.jsx";
-import { Button } from "./material.js";
+import Button from "./Button.jsx";
 
 /** Mount it to ask; unmount it to dismiss. Failures stay visible inside it. */
 function ConfirmDialog({
@@ -43,7 +43,10 @@ function ConfirmDialog({
       onClose={handleClose}
       className="w-full max-w-md rounded-2xl p-6 shadow-xl backdrop:bg-slate-900/40"
     >
-      <h2 id={titleId} className="text-lg font-semibold text-slate-900">
+      <h2
+        id={titleId}
+        className="wrap-anywhere text-lg font-semibold text-slate-900"
+      >
         {title}
       </h2>
       <p className="mt-2 text-sm text-slate-600">{message}</p>

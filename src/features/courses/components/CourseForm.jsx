@@ -3,7 +3,8 @@ import { getChanges, hasChanges } from "../../../shared/lib/getChanges.ts";
 import Alert from "../../../shared/ui/Alert.jsx";
 import FormActions from "../../../shared/ui/FormActions.jsx";
 import { SelectField, TextField } from "../../../shared/ui/FormField.jsx";
-import { Card, Typography } from "../../../shared/ui/material.js";
+import Card from "../../../shared/ui/Card.jsx";
+import Heading from "../../../shared/ui/Heading.jsx";
 import QueryBoundary from "../../../shared/ui/QueryBoundary.jsx";
 import UnsavedChangesGuard from "../../../shared/ui/UnsavedChangesGuard.jsx";
 import { toCourseInput } from "../api/courseAdapter.ts";
@@ -13,7 +14,7 @@ import { fromFormValues, toFormValues, validateCourse } from "./courseForm.js";
 import PrerequisitesField from "./PrerequisitesField.jsx";
 
 /** Edits `course`, or creates a new one when it is null. */
-function CourseForm({ course, onSaved, onCancel }) {
+function CourseForm({ course, onSaved, onCancel, onDirtyChange }) {
   // Compare with what the user started from, even if `course` is refetched.
   const [original] = useState(course);
   const [form, setForm] = useState(() => toFormValues(course));
@@ -56,10 +57,10 @@ function CourseForm({ course, onSaved, onCancel }) {
 
   return (
     <Card className="mb-6 p-5 sm:p-7">
-      <UnsavedChangesGuard isDirty={isDirty} />
-      <Typography as="h2" variant="h5" color="blue-gray" className="mb-5">
+      <UnsavedChangesGuard isDirty={isDirty} onDirtyChange={onDirtyChange} />
+      <Heading as="h2" size="md" className="mb-5">
         {original ? "Edit course" : "Create a course"}
-      </Typography>
+      </Heading>
       <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
         {options.hasFailed && (
           <Alert
@@ -146,14 +147,12 @@ function CourseForm({ course, onSaved, onCancel }) {
 }
 
 /** Loads the full course first, because list entries may omit fields. */
-export function EditCourseForm({ courseId, onSaved, onCancel }) {
+export function EditCourseForm({ courseId, ...formProps }) {
   const courseQuery = useCourse(courseId);
   return (
     <div className="mb-6">
       <QueryBoundary query={courseQuery} loadingLabel="Loading course…">
-        {(course) => (
-          <CourseForm course={course} onSaved={onSaved} onCancel={onCancel} />
-        )}
+        {(course) => <CourseForm course={course} {...formProps} />}
       </QueryBoundary>
     </div>
   );

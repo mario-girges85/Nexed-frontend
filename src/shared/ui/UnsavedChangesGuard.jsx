@@ -1,13 +1,21 @@
 import { useEffect } from "react";
 import { useBlocker } from "react-router-dom";
-import ConfirmDialog from "./ConfirmDialog.jsx";
+import DiscardChangesDialog from "./DiscardChangesDialog.jsx";
 
-/** While `isDirty`, asks before leaving the page or closing the tab. */
-function UnsavedChangesGuard({ isDirty }) {
+/**
+ * While `isDirty`, asks before leaving the page or closing the tab.
+ * `onDirtyChange` lets the page ask before it replaces the form itself.
+ */
+function UnsavedChangesGuard({ isDirty, onDirtyChange }) {
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
       isDirty && currentLocation.pathname !== nextLocation.pathname,
   );
+
+  useEffect(() => {
+    onDirtyChange?.(isDirty);
+    return () => onDirtyChange?.(false);
+  }, [isDirty, onDirtyChange]);
 
   useEffect(() => {
     if (!isDirty) return undefined;
@@ -19,11 +27,9 @@ function UnsavedChangesGuard({ isDirty }) {
 
   if (blocker.state !== "blocked") return null;
   return (
-    <ConfirmDialog
+    <DiscardChangesDialog
       title="Leave without saving?"
-      message="Your changes on this page will be lost."
       confirmLabel="Leave page"
-      cancelLabel="Keep editing"
       onConfirm={() => blocker.proceed()}
       onCancel={() => blocker.reset()}
     />

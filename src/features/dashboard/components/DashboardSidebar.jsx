@@ -13,7 +13,10 @@ function DashboardSidebar({ activeItem }) {
         </span>
       </div>
 
-      <nav className="flex-1 px-4 py-6 space-y-1.5">
+      <nav
+        aria-label="Dashboard sections"
+        className="flex-1 px-4 py-6 space-y-1.5"
+      >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeItem === item.name;

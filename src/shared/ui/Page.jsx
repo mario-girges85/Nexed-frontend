@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { Typography } from "./material.js";
+import { usePageMain } from "../hooks/usePageMain.js";
+import Heading from "./Heading.jsx";
 
 const WIDTHS = {
   narrow: "max-w-3xl",
@@ -8,12 +8,13 @@ const WIDTHS = {
 };
 
 function Page({ title, width = "wide", children }) {
-  useEffect(() => {
-    document.title = title ? `${title} | Nexed Edu` : "Nexed Edu";
-  }, [title]);
+  const mainProps = usePageMain(title);
 
   return (
-    <main className="min-h-[calc(100vh-5rem)] bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
+    <main
+      {...mainProps}
+      className="outline-none min-h-[calc(100vh-5rem)] bg-slate-50 px-4 py-10 sm:px-6 lg:px-8"
+    >
       <div className={`mx-auto ${WIDTHS[width]}`}>{children}</div>
     </main>
   );
@@ -23,15 +24,15 @@ function PageHeader({ eyebrow, title, description, actions }) {
   return (
     <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-blue-600">
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-blue-800">
           {eyebrow}
         </p>
-        <Typography as="h1" variant="h3" color="blue-gray" className="mt-2">
+        <Heading as="h1" size="xl" className="mt-2">
           {title}
-        </Typography>
-        <Typography color="gray" className="mt-2 max-w-2xl font-normal">
+        </Heading>
+        <p className="mt-2 max-w-2xl leading-relaxed text-gray-700">
           {description}
-        </Typography>
+        </p>
       </div>
       {actions}
     </header>

@@ -1,26 +1,94 @@
-const colors = require("tailwindcss/colors");
-const withMT = require("@material-tailwind/react/utils/withMT");
+// The Material Design palette the app is designed with. It replaces Tailwind's
+// own shades of the same names.
+const material = {
+  "blue-gray": {
+    50: "#eceff1",
+    100: "#cfd8dc",
+    200: "#b0bec5",
+    300: "#90a4ae",
+    400: "#78909c",
+    500: "#607d8b",
+    600: "#546e7a",
+    700: "#455a64",
+    800: "#37474f",
+    900: "#263238",
+  },
+  gray: {
+    50: "#fafafa",
+    100: "#f5f5f5",
+    200: "#eeeeee",
+    300: "#e0e0e0",
+    400: "#bdbdbd",
+    500: "#9e9e9e",
+    600: "#757575",
+    700: "#616161",
+    800: "#424242",
+    900: "#212121",
+  },
+  blue: {
+    50: "#e3f2fd",
+    100: "#bbdefb",
+    200: "#90caf9",
+    300: "#64b5f6",
+    400: "#42a5f5",
+    500: "#2196f3",
+    600: "#1e88e5",
+    700: "#1976d2",
+    800: "#1565c0",
+    900: "#0d47a1",
+  },
+  indigo: {
+    50: "#e8eaf6",
+    100: "#c5cae9",
+    200: "#9fa8da",
+    300: "#7986cb",
+    400: "#5c6bc0",
+    500: "#3f51b5",
+    600: "#3949ab",
+    700: "#303f9f",
+    800: "#283593",
+    900: "#1a237e",
+  },
+  purple: {
+    50: "#f3e5f5",
+    100: "#e1bee7",
+    200: "#ce93d8",
+    300: "#ba68c8",
+    400: "#ab47bc",
+    500: "#9c27b0",
+    600: "#8e24aa",
+    700: "#7b1fa2",
+    800: "#6a1b9a",
+    900: "#4a148c",
+  },
+  red: {
+    50: "#ffebee",
+    100: "#ffcdd2",
+    200: "#ef9a9a",
+    300: "#e57373",
+    400: "#ef5350",
+    500: "#f44336",
+    600: "#e53935",
+    700: "#d32f2f",
+    800: "#c62828",
+    900: "#b71c1c",
+  },
+};
 
-module.exports = withMT({
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-    "./node_modules/@material-tailwind/react/components/**/*.{js,ts,jsx,tsx}",
-    "./node_modules/@material-tailwind/react/theme/components/**/*.{js,ts,jsx,tsx}",
-  ],
+module.exports = {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
+    screens: {
+      sm: "540px",
+      md: "720px",
+      lg: "960px",
+      xl: "1140px",
+      "2xl": "1320px",
+    },
     extend: {
-      // withMT replaces Tailwind's palette and leaves these out, so classes such
-      // as bg-slate-50 would silently do nothing.
-      colors: {
-        slate: colors.slate,
-        emerald: colors.emerald,
-        rose: colors.rose,
-      },
-      fontFamily: {
-        sans: ["Poppins", "sans-serif"],
-      },
+      colors: material,
+      fontFamily: { sans: ["Poppins", "sans-serif"] },
     },
   },
   plugins: [],
-});
+};

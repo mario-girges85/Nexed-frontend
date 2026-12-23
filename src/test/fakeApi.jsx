@@ -1,3 +1,5 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 
 const jsonResponse = (status, body) =>
@@ -74,3 +76,20 @@ export function installFakeApi({ role = "admin", handlers = {} } = {}) {
   });
   return api;
 }
+
+/** Loads a fresh app, so no session or cache leaks between tests. */
+export async function openApp(path, state = null) {
+  window.history.replaceState(state, "", path);
+  const { default: App } = await import("../app/App.jsx");
+  const { default: AppProviders } =
+    await import("../app/providers/AppProviders.jsx");
+  render(
+    <AppProviders>
+      <App />
+    </AppProviders>,
+  );
+  return userEvent.setup();
+}
+
+export const button = (name) => screen.findByRole("button", { name });
+export const field = (name) => screen.findByLabelText(name);

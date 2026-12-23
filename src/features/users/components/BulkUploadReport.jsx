@@ -5,7 +5,8 @@ import {
   UsersIcon,
 } from "@heroicons/react/24/outline";
 import { pluralize } from "../../../shared/lib/pluralize.ts";
-import { Card, Typography } from "../../../shared/ui/material.js";
+import Card from "../../../shared/ui/Card.jsx";
+import Heading from "../../../shared/ui/Heading.jsx";
 import { getUploadOutcome } from "./bulkUploadOutcome.js";
 
 const WARNING_STYLE = {
@@ -20,7 +21,7 @@ const OUTCOMES = {
     title: "All users imported successfully",
     icon: CheckCircleIcon,
     container: "border-emerald-200 bg-emerald-50 text-emerald-900",
-    iconColor: "text-emerald-600",
+    iconColor: "text-emerald-700",
     bar: "bg-emerald-500",
   },
   partial: { title: "Upload processed with some issues", ...WARNING_STYLE },
@@ -28,7 +29,7 @@ const OUTCOMES = {
 };
 
 const METRIC_TONES = {
-  blue: "bg-blue-50 text-blue-700 ring-blue-100",
+  blue: "bg-blue-50 text-blue-800 ring-blue-100",
   green: "bg-emerald-50 text-emerald-700 ring-emerald-100",
   red: "bg-rose-50 text-rose-700 ring-rose-100",
   slate: "bg-slate-50 text-slate-700 ring-slate-200",
@@ -93,9 +94,9 @@ function ProblemRows({ rows }) {
     <Card className="overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b border-rose-100 bg-rose-50 px-5 py-4 sm:px-6">
         <div>
-          <Typography as="h3" variant="h6" color="blue-gray">
+          <Heading as="h3" size="sm">
             Rows to review
-          </Typography>
+          </Heading>
           <p className="mt-1 text-sm text-slate-600">
             Fix these entries in the workbook and upload it again.
           </p>
@@ -130,9 +131,9 @@ function AddedUsers({ entries }) {
   return (
     <Card className="overflow-hidden">
       <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
-        <Typography as="h3" variant="h6" color="blue-gray">
+        <Heading as="h3" size="sm">
           Successfully added
-        </Typography>
+        </Heading>
         <p className="mt-1 text-sm text-slate-600">
           Users created from this workbook.
         </p>

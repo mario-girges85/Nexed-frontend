@@ -1,6 +1,6 @@
 import { Component } from "react";
 import Page from "./Page.jsx";
-import { Button } from "./material.js";
+import Button from "./Button.jsx";
 
 class ErrorBoundary extends Component {
   state = { hasError: false };

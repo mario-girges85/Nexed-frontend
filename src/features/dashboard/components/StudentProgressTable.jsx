@@ -27,7 +27,8 @@ function StudentProgressTable({ students }) {
         </button>
       </div>
 
-      <div className="overflow-x-auto">
+      {/* `relative` keeps the visually hidden label inside the scroll area. */}
+      <div className="relative overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-100">
@@ -46,7 +47,7 @@ function StudentProgressTable({ students }) {
               <tr key={student.id} className="hover:bg-slate-50/70 transition">
                 <td className="py-3.5 px-6">
                   <p className="font-semibold text-slate-900">{student.name}</p>
-                  <p className="text-xs text-slate-400">{student.id}</p>
+                  <p className="text-xs text-slate-500">{student.id}</p>
                 </td>
                 <td className="py-3.5 px-6 text-slate-600">{student.grade}</td>
                 <td className="py-3.5 px-6 text-slate-600">{student.course}</td>
@@ -75,7 +76,7 @@ function StudentProgressTable({ students }) {
                     type="button"
                     disabled
                     aria-label={`More options for ${student.name}`}
-                    className="disabled:opacity-60 disabled:pointer-events-none p-1 text-slate-400 hover:text-slate-700 rounded"
+                    className="disabled:opacity-60 disabled:pointer-events-none p-1 text-slate-500 hover:text-slate-700 rounded"
                   >
                     <EllipsisVerticalIcon className="w-4 h-4" />
                   </button>

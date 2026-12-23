@@ -1,4 +1,4 @@
-import { Button } from "./material.js";
+import Button from "./Button.jsx";
 
 function FormActions({ submitLabel, savingLabel, isSaving, onCancel }) {
   return (

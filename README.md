@@ -1,6 +1,6 @@
 # Nexed Edu frontend
 
-The Nexed Edu frontend is a React application built with Vite, Tailwind CSS 3, and Material Tailwind.
+The Nexed Edu frontend is a React application built with Vite, and Tailwind CSS 3.
 
 ## Getting started
 
@@ -38,7 +38,9 @@ Dependencies point one way: `app` → `features` → `shared`. ESLint enforces t
 - **Backend field names** such as `describtion` or `phonenumber` appear only in the adapters in each feature's `api/` folder.
 - **Roles** are defined in `src/features/auth/permissions.ts`. Protect a route with `<RequireAccess action="…">` and a control with `useCan("…")`. This only affects the UI; the backend must enforce the same rules.
 - **Unsaved forms**: render `<UnsavedChangesGuard isDirty={…} />` in a form, and unmount it before navigating after a save.
-- **Material Tailwind** is imported only through `src/shared/ui/material.js`.
+- **Lists** that are fully loaded use `useSearchableList`, which keeps the search text and page number in the address.
+- **Pages that create, edit and delete** use `useEditorMode`, which asks before replacing a form with unsaved changes.
+- **UI components** such as `Button` accept a `className` for layout only. Add a size or variant to change how they look.
 - **TypeScript** is being adopted gradually. API, session and helper modules are `.ts`; write new non-component modules in TypeScript.
 
 The dashboard shows sample data from `src/features/dashboard/data/sampleData.js`.

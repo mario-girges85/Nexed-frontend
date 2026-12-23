@@ -1,0 +1,27 @@
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
+
+/**
+ * Sets the document title and returns props for the page's <main>, which takes
+ * focus after a navigation so screen readers announce the new page.
+ */
+export function usePageMain(title) {
+  const ref = useRef(null);
+  // The router's key for the page that was opened first.
+  const isFirstPage = useLocation().key === "default";
+
+  useEffect(() => {
+    document.title = title ? `${title} | Nexed Edu` : "Nexed Edu";
+  }, [title]);
+
+  useEffect(() => {
+    const main = ref.current;
+    if (!isFirstPage && !main.contains(document.activeElement)) {
+      main.focus({ preventScroll: true });
+    }
+    // Only when the page appears, not when its address parameters change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return { ref, tabIndex: -1, "aria-label": title };
+}

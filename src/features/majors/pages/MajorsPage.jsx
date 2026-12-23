@@ -1,31 +1,30 @@
-import { useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
+import { useEditorMode } from "../../../shared/hooks/useEditorMode.js";
 import { useFlashNotice } from "../../../shared/hooks/useFlashNotice.js";
 import Alert from "../../../shared/ui/Alert.jsx";
 import ConfirmDialog from "../../../shared/ui/ConfirmDialog.jsx";
-import { Button } from "../../../shared/ui/material.js";
+import Button from "../../../shared/ui/Button.jsx";
+import DiscardChangesDialog from "../../../shared/ui/DiscardChangesDialog.jsx";
 import Page from "../../../shared/ui/Page.jsx";
 import QueryBoundary from "../../../shared/ui/QueryBoundary.jsx";
 import MajorForm from "../components/MajorForm.jsx";
 import MajorsTable from "../components/MajorsTable.jsx";
 import { useDeleteMajor, useMajors } from "../hooks/useMajors.js";
 
-const IDLE = { type: "idle" };
-
 function MajorsPage() {
   const majorsQuery = useMajors();
   const deleteMajor = useDeleteMajor();
   const [notice, setNotice] = useFlashNotice();
-  // One value, so the page can never be creating, editing and deleting at once.
-  const [mode, setMode] = useState(IDLE);
+  const { mode, enterMode, exitMode, onDirtyChange, discardPrompt } =
+    useEditorMode({
+      onEnter() {
+        setNotice("");
+        deleteMajor.reset();
+      },
+    });
 
-  const enterMode = (nextMode) => {
-    setNotice("");
-    deleteMajor.reset();
-    setMode(nextMode);
-  };
   const finish = (message) => {
-    setMode(IDLE);
+    exitMode();
     setNotice(message);
   };
 
@@ -53,10 +52,11 @@ function MajorsPage() {
 
       {(mode.type === "create" || mode.type === "edit") && (
         <MajorForm
-          key={mode.major?.id ?? "new"}
-          major={mode.major ?? null}
+          key={mode.item?.id ?? "new"}
+          major={mode.item ?? null}
+          onDirtyChange={onDirtyChange}
           onSaved={finish}
-          onCancel={() => setMode(IDLE)}
+          onCancel={exitMode}
         />
       )}
 
@@ -64,25 +64,26 @@ function MajorsPage() {
         {(majors) => (
           <MajorsTable
             majors={majors}
-            onEdit={(major) => enterMode({ type: "edit", major })}
-            onDelete={(major) => enterMode({ type: "delete", major })}
+            onEdit={(major) => enterMode({ type: "edit", item: major })}
+            onDelete={(major) => enterMode({ type: "delete", item: major })}
           />
         )}
       </QueryBoundary>
 
+      {discardPrompt && <DiscardChangesDialog {...discardPrompt} />}
       {mode.type === "delete" && (
         <ConfirmDialog
-          title={`Delete ${mode.major.name}?`}
+          title={`Delete ${mode.item.name}?`}
           message="This action cannot be undone."
           confirmLabel="Delete"
           pendingLabel="Deleting…"
           isPending={deleteMajor.isPending}
           error={deleteMajor.error}
-          onCancel={() => setMode(IDLE)}
+          onCancel={exitMode}
           onConfirm={() =>
-            deleteMajor.mutate(mode.major.id, {
+            deleteMajor.mutate(mode.item.id, {
               onSuccess: () =>
-                finish(`${mode.major.name} deleted successfully.`),
+                finish(`${mode.item.name} deleted successfully.`),
             })
           }
         />

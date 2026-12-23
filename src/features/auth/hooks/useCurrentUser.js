@@ -3,10 +3,12 @@ import { getCurrentUser } from "../../users/api/usersApi.ts";
 import { can } from "../permissions.ts";
 import { useAuth } from "./useAuth.js";
 
+export const CURRENT_USER_KEY = ["currentUser"];
+
 export function useCurrentUser() {
   const { isAuthenticated } = useAuth();
   return useQuery({
-    queryKey: ["currentUser"],
+    queryKey: CURRENT_USER_KEY,
     queryFn: ({ signal }) => getCurrentUser(signal),
     enabled: isAuthenticated,
     // Read by the navbar, the route guards and pages, so avoid refetching.

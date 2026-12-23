@@ -7,7 +7,9 @@ function Fact({ label, className = "", children }) {
   return (
     <div className="rounded-2xl bg-slate-50 p-5">
       <dt className="text-sm font-medium text-slate-500">{label}</dt>
-      <dd className={`mt-1 font-medium text-slate-900 ${className}`}>
+      <dd
+        className={`wrap-anywhere mt-1 font-medium text-slate-900 ${className}`}
+      >
         {children}
       </dd>
     </div>
@@ -17,17 +19,17 @@ function Fact({ label, className = "", children }) {
 function AccountDetails({ user, children }) {
   return (
     <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-600">
+      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
         Your account
       </p>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold text-slate-900">
+          <h1 className="wrap-anywhere text-3xl font-semibold text-slate-900">
             Welcome, {user.name}
           </h1>
           <p className="mt-2 text-slate-600">Your Nexed Edu profile details.</p>
         </div>
-        <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-medium capitalize text-blue-700">
+        <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-medium capitalize text-blue-800">
           {user.role}
         </span>
       </div>

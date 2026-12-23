@@ -1,13 +1,23 @@
-import { Avatar } from "./material.js";
+import { useState } from "react";
 
 function UserAvatar({ name, imageUrl }) {
-  if (imageUrl) {
-    return <Avatar src={imageUrl} alt={name || "User"} size="sm" />;
+  // Remembers which address failed, so a new picture is still tried.
+  const [failedUrl, setFailedUrl] = useState(null);
+
+  if (imageUrl && imageUrl !== failedUrl) {
+    return (
+      <img
+        src={imageUrl}
+        alt={name || "User"}
+        onError={() => setFailedUrl(imageUrl)}
+        className="h-9 w-9 shrink-0 rounded-full object-cover object-center"
+      />
+    );
   }
   return (
     <span
       aria-hidden="true"
-      className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700"
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-50 text-sm font-semibold text-blue-800"
     >
       {(name || "U").slice(0, 1).toUpperCase()}
     </span>

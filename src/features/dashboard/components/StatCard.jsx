@@ -8,7 +8,7 @@ function StatCard({ stat }) {
         <div className={`p-2.5 rounded-lg ${stat.color}`}>
           <Icon className="w-5 h-5" />
         </div>
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
           <ArrowTrendingUpIcon className="w-3 h-3" />
           {stat.change}
         </span>

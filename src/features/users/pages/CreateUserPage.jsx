@@ -5,7 +5,7 @@ import Alert from "../../../shared/ui/Alert.jsx";
 import BackLink from "../../../shared/ui/BackLink.jsx";
 import FormActions from "../../../shared/ui/FormActions.jsx";
 import { SelectField, TextField } from "../../../shared/ui/FormField.jsx";
-import { Card } from "../../../shared/ui/material.js";
+import Card from "../../../shared/ui/Card.jsx";
 import Page from "../../../shared/ui/Page.jsx";
 import UnsavedChangesGuard from "../../../shared/ui/UnsavedChangesGuard.jsx";
 import { useCreateUser } from "../hooks/useUsers.js";

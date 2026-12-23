@@ -1,7 +1,20 @@
-import { QueryClient } from "@tanstack/react-query";
+import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
 
-export function createQueryClient() {
-  return new QueryClient({
+/** `onForbidden(query)` runs when the server refuses a request with a 403. */
+export function createQueryClient({ onForbidden }) {
+  const queryClient = new QueryClient({
+    queryCache: new QueryCache({
+      onError: (error, query) => {
+        if (error.status === 403) onForbidden(query);
+      },
+    }),
+    mutationCache: new MutationCache({
+      onError: (error) => {
+        if (error.status === 403) onForbidden();
+        // The change may have been saved, so show what the server has now.
+        if (error.code === "timeout") queryClient.invalidateQueries();
+      },
+    }),
     defaultOptions: {
       queries: {
         // Retry once, and only when the server gave no verdict. A timeout has
@@ -15,4 +28,5 @@ export function createQueryClient() {
       mutations: { networkMode: "always" },
     },
   });
+  return queryClient;
 }

@@ -17,7 +17,7 @@ function Alert({ tone, onRetry, className = "", children }) {
       role={role}
       className={`flex items-center justify-between gap-4 rounded-xl border px-4 py-3 text-sm ${toneClassName} ${className}`}
     >
-      <span>{children}</span>
+      <span className="wrap-anywhere">{children}</span>
       {onRetry && (
         <button
           type="button"

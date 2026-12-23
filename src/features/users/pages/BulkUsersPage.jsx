@@ -1,6 +1,6 @@
 import { useState } from "react";
 import BackLink from "../../../shared/ui/BackLink.jsx";
-import { Button } from "../../../shared/ui/material.js";
+import Button from "../../../shared/ui/Button.jsx";
 import Page from "../../../shared/ui/Page.jsx";
 import BulkUploadForm from "../components/BulkUploadForm.jsx";
 import BulkUploadReport from "../components/BulkUploadReport.jsx";

@@ -18,7 +18,7 @@ function AssignedCourses({ courses }) {
         </div>
         <Link
           to="/courses"
-          className="text-sm font-medium text-blue-700 hover:text-blue-800"
+          className="text-sm font-medium text-blue-800 hover:text-blue-900"
         >
           Browse all courses →
         </Link>

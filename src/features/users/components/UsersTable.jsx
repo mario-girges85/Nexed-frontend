@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useUrlSearch } from "../../../shared/hooks/useUrlSearch.js";
 import { matchesSearch } from "../../../shared/lib/matchesSearch.ts";
 import { pluralize } from "../../../shared/lib/pluralize.ts";
 import DataTable from "../../../shared/ui/DataTable.jsx";
 import LinkButton from "../../../shared/ui/LinkButton.jsx";
-import { Button, Card, Chip, Typography } from "../../../shared/ui/material.js";
+import Card from "../../../shared/ui/Card.jsx";
+import Heading from "../../../shared/ui/Heading.jsx";
+import Pagination from "../../../shared/ui/Pagination.jsx";
 import SearchField from "../../../shared/ui/SearchField.jsx";
+import Tag from "../../../shared/ui/Tag.jsx";
 import UserAvatar from "../../../shared/ui/UserAvatar.jsx";
 
 const COLUMNS = [
@@ -27,13 +30,9 @@ const COLUMNS = [
     label: "Role",
     isSortable: true,
     render: ({ role }) => (
-      <Chip
-        variant="ghost"
-        size="sm"
-        value={role || "Unknown"}
-        color={role === "admin" ? "blue" : "blue-gray"}
-        className="w-max capitalize"
-      />
+      <Tag color={role === "admin" ? "blue" : "neutral"}>
+        {role || "Unknown"}
+      </Tag>
     ),
   },
   {
@@ -46,7 +45,7 @@ const COLUMNS = [
 ];
 
 function UsersTable({ users, pagination, params, onSort, onPageChange }) {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useUrlSearch();
   const visibleUsers = users.filter(({ id, name, email, phone, role }) =>
     matchesSearch([id, name, email, phone, role], search),
   );
@@ -56,12 +55,12 @@ function UsersTable({ users, pagination, params, onSort, onPageChange }) {
       <div className="space-y-6 p-4 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <Typography as="h1" variant="h5" color="blue-gray">
+            <Heading as="h1" size="md">
               Users list
-            </Typography>
-            <Typography color="gray" className="mt-1 font-normal">
+            </Heading>
+            <p className="mt-1 leading-relaxed">
               See information about registered users
-            </Typography>
+            </p>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
             <LinkButton to="/users/bulk-upload" variant="outlined">
@@ -71,9 +70,9 @@ function UsersTable({ users, pagination, params, onSort, onPageChange }) {
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <Typography color="gray" className="text-sm font-normal">
+          <p className="text-sm leading-relaxed">
             {pluralize(pagination.totalUsers, "user")}
-          </Typography>
+          </p>
           <SearchField
             label="Search this page"
             value={search}
@@ -90,32 +89,12 @@ function UsersTable({ users, pagination, params, onSort, onPageChange }) {
           users.length ? "No users match your search." : "No users found."
         }
       />
-      <nav
-        aria-label="Pagination"
-        className="flex flex-col gap-3 border-t border-blue-gray-50 p-4 text-sm text-blue-gray-900 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <span>
-          Page {params.page} of {Math.max(pagination.totalPages, 1)}
-        </span>
-        <div className="flex gap-2">
-          <Button
-            variant="outlined"
-            size="sm"
-            disabled={params.page <= 1}
-            onClick={() => onPageChange(params.page - 1)}
-          >
-            Previous
-          </Button>
-          <Button
-            variant="outlined"
-            size="sm"
-            disabled={params.page >= pagination.totalPages}
-            onClick={() => onPageChange(params.page + 1)}
-          >
-            Next
-          </Button>
-        </div>
-      </nav>
+      <Pagination
+        page={params.page}
+        totalPages={Math.max(pagination.totalPages, 1)}
+        onPageChange={onPageChange}
+        className="border-t border-blue-gray-50 p-4"
+      />
     </Card>
   );
 }

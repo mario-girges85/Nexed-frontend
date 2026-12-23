@@ -6,16 +6,21 @@ import {
 import { useMutation } from "@tanstack/react-query";
 import { downloadBlob } from "../../../shared/lib/downloadBlob.ts";
 import Alert from "../../../shared/ui/Alert.jsx";
-import { Button, Card, Typography } from "../../../shared/ui/material.js";
+import Button from "../../../shared/ui/Button.jsx";
+import Card from "../../../shared/ui/Card.jsx";
+import Heading from "../../../shared/ui/Heading.jsx";
 import { downloadBulkUsersTemplate } from "../api/usersApi.ts";
+import { getWorkbookProblem } from "./workbookFile.js";
 
 function BulkUploadForm({ isUploading, uploadError, onUpload, onFileChange }) {
   const [file, setFile] = useState(null);
+  const [fileProblem, setFileProblem] = useState("");
   const downloadTemplate = useMutation({
     mutationFn: downloadBulkUsersTemplate,
     onSuccess: (blob) => downloadBlob(blob, "users_template.xlsx"),
   });
-  const error = uploadError ?? downloadTemplate.error;
+  const error =
+    fileProblem || uploadError?.message || downloadTemplate.error?.message;
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -24,7 +29,10 @@ function BulkUploadForm({ isUploading, uploadError, onUpload, onFileChange }) {
   };
 
   const handleFileChange = (event) => {
-    setFile(event.target.files?.[0] ?? null);
+    const chosenFile = event.target.files?.[0] ?? null;
+    const problem = chosenFile ? getWorkbookProblem(chosenFile) : "";
+    setFile(problem ? null : chosenFile);
+    setFileProblem(problem);
     // Clearing the input lets the same file be picked again after it is fixed.
     event.target.value = "";
     downloadTemplate.reset();
@@ -36,13 +44,13 @@ function BulkUploadForm({ isUploading, uploadError, onUpload, onFileChange }) {
       <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <div className="flex items-start gap-4">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-800">
               <ArrowUpTrayIcon className="h-6 w-6" />
             </div>
             <div>
-              <Typography as="h2" variant="h5" color="blue-gray">
+              <Heading as="h2" size="md">
                 Upload an Excel workbook
-              </Typography>
+              </Heading>
               <p className="mt-1 text-sm leading-6 text-slate-600">
                 Start with the official template so column names and required
                 fields match the import format.
@@ -68,7 +76,7 @@ function BulkUploadForm({ isUploading, uploadError, onUpload, onFileChange }) {
             Excel file (.xlsx)
           </span>
           <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-300 bg-white p-2 text-sm text-slate-600 focus-within:ring-2 focus-within:ring-blue-500">
-            <span className="shrink-0 rounded-lg bg-blue-50 px-3 py-2 font-medium text-blue-700">
+            <span className="shrink-0 rounded-lg bg-blue-50 px-3 py-2 font-medium text-blue-800">
               Choose file
             </span>
             <span className="truncate">{file?.name ?? "No file chosen"}</span>
@@ -92,7 +100,7 @@ function BulkUploadForm({ isUploading, uploadError, onUpload, onFileChange }) {
       </div>
       {error && (
         <Alert tone="error" className="mt-6">
-          {error.message}
+          {error}
         </Alert>
       )}
     </Card>

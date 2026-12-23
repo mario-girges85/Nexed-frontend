@@ -17,13 +17,16 @@ export function useUserListParams() {
   };
 
   const setParams = (updates, options) =>
-    setSearchParams((current) => {
-      const next = new URLSearchParams(current);
-      Object.entries(updates).forEach(([key, value]) =>
-        next.set(key, String(value)),
-      );
-      return next;
-    }, options);
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        Object.entries(updates).forEach(([key, value]) =>
+          next.set(key, String(value)),
+        );
+        return next;
+      },
+      { preventScrollReset: true, ...options },
+    );
 
   const toggleSort = (key) => {
     const isReversing = key === params.sortBy && params.sortOrder === "asc";

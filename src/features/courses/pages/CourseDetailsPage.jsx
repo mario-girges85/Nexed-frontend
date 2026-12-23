@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { PencilSquareIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useEditorMode } from "../../../shared/hooks/useEditorMode.js";
 import Alert from "../../../shared/ui/Alert.jsx";
 import BackLink from "../../../shared/ui/BackLink.jsx";
-import { Button } from "../../../shared/ui/material.js";
+import Button from "../../../shared/ui/Button.jsx";
+import DiscardChangesDialog from "../../../shared/ui/DiscardChangesDialog.jsx";
 import Page from "../../../shared/ui/Page.jsx";
 import QueryBoundary from "../../../shared/ui/QueryBoundary.jsx";
 import { useCan } from "../../auth/hooks/useCurrentUser.js";
@@ -15,15 +17,12 @@ import { useCourse } from "../hooks/useCourses.js";
 function CourseDetailsPage() {
   const { courseId } = useParams();
   const navigate = useNavigate();
+  const { state } = useLocation();
   const courseQuery = useCourse(courseId);
   const canManage = useCan("courses.manage");
-  const [mode, setMode] = useState("viewing");
   const [notice, setNotice] = useState("");
-
-  const enterMode = (nextMode) => {
-    setNotice("");
-    setMode(nextMode);
-  };
+  const { mode, enterMode, exitMode, onDirtyChange, discardPrompt } =
+    useEditorMode({ onEnter: () => setNotice("") });
 
   return (
     <Page title={courseQuery.data?.name ?? "Course details"}>
@@ -32,7 +31,7 @@ function CourseDetailsPage() {
         title="Course details"
         description="Course information, credit hours, and prerequisites."
       />
-      <BackLink to="/courses">All courses</BackLink>
+      <BackLink to={`/courses${state?.listSearch ?? ""}`}>All courses</BackLink>
 
       {notice && (
         <Alert tone="success" className="mb-4">
@@ -43,20 +42,22 @@ function CourseDetailsPage() {
       <QueryBoundary query={courseQuery} loadingLabel="Loading course…">
         {(course) => (
           <>
-            {mode === "editing" && (
+            {canManage && mode.type === "edit" && (
               <CourseForm
                 course={course}
-                onCancel={() => setMode("viewing")}
+                onDirtyChange={onDirtyChange}
+                onCancel={exitMode}
                 onSaved={(message) => {
-                  setMode("viewing");
+                  exitMode();
                   setNotice(message);
                 }}
               />
             )}
-            {mode === "deleting" && (
+            {discardPrompt && <DiscardChangesDialog {...discardPrompt} />}
+            {canManage && mode.type === "delete" && (
               <DeleteCourseDialog
                 course={course}
-                onCancel={() => setMode("viewing")}
+                onCancel={exitMode}
                 onDeleted={(message) =>
                   navigate("/courses", {
                     replace: true,
@@ -71,7 +72,7 @@ function CourseDetailsPage() {
                 canManage && (
                   <>
                     <Button
-                      onClick={() => enterMode("editing")}
+                      onClick={() => enterMode({ type: "edit" })}
                       className="flex items-center gap-2"
                     >
                       <PencilSquareIcon className="h-4 w-4" /> Edit course
@@ -79,7 +80,7 @@ function CourseDetailsPage() {
                     <Button
                       variant="outlined"
                       color="red"
-                      onClick={() => enterMode("deleting")}
+                      onClick={() => enterMode({ type: "delete" })}
                       className="flex items-center gap-2"
                     >
                       <TrashIcon className="h-4 w-4" /> Delete course

@@ -1,30 +1,6 @@
-import {
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-  within,
-} from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { installFakeApi } from "./fakeApi.js";
-
-/** Loads a fresh app, so no session or cache leaks between tests. */
-async function openApp(path, state = null) {
-  window.history.replaceState(state, "", path);
-  const { default: App } = await import("../app/App.jsx");
-  const { default: AppProviders } =
-    await import("../app/providers/AppProviders.jsx");
-  render(
-    <AppProviders>
-      <App />
-    </AppProviders>,
-  );
-  return userEvent.setup();
-}
-
-const button = (name) => screen.findByRole("button", { name });
-const field = (name) => screen.findByLabelText(name);
+import { button, field, installFakeApi, openApp } from "./fakeApi.jsx";
 
 beforeEach(() => vi.resetModules());
 

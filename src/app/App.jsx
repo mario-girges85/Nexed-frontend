@@ -2,6 +2,7 @@ import { Suspense, useEffect } from "react";
 import {
   createBrowserRouter,
   RouterProvider,
+  ScrollRestoration,
   useLocation,
 } from "react-router-dom";
 import { session } from "../features/auth/api/authApi.ts";
@@ -15,6 +16,7 @@ function AppLayout() {
   const { pathname } = useLocation();
   return (
     <>
+      <ScrollRestoration />
       <AppNavbar />
       {/* The key lets users leave a broken page by navigating elsewhere. */}
       <ErrorBoundary key={pathname}>

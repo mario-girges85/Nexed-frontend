@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { usePageMain } from "../../../shared/hooks/usePageMain.js";
 import Alert from "../../../shared/ui/Alert.jsx";
 import DashboardHeader from "../components/DashboardHeader.jsx";
 import DashboardSidebar from "../components/DashboardSidebar.jsx";
@@ -14,16 +14,17 @@ import {
 } from "../data/sampleData.js";
 
 function DashboardPage() {
-  useEffect(() => {
-    document.title = "Dashboard | Nexed Edu";
-  }, []);
+  const mainProps = usePageMain("Dashboard");
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-800 font-sans">
       <DashboardSidebar activeItem="Dashboard" />
       <div className="flex-1 flex flex-col min-w-0">
         <DashboardHeader title="Dashboard" />
-        <main className="p-6 space-y-6 max-w-7xl w-full mx-auto">
+        <main
+          {...mainProps}
+          className="outline-none p-6 space-y-6 max-w-7xl w-full mx-auto"
+        >
           <Alert tone="warning">
             <strong>Sample data.</strong> The figures, classes and students on
             this page are examples, not real records.

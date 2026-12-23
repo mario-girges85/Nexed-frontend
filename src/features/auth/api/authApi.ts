@@ -26,6 +26,17 @@ export const session = createSession({
   },
 });
 
+const SIGNED_OUT = "signed-out";
+
+// Tells the browser's other tabs when the user signs out.
+const tabs =
+  typeof BroadcastChannel === "undefined"
+    ? null
+    : new BroadcastChannel("nexed-session");
+tabs?.addEventListener("message", ({ data }) => {
+  if (data === SIGNED_OUT) session.end();
+});
+
 export async function login(credentials: { email: string; password: string }) {
   const payload = await httpClient.request<TokenResponse | null>(
     "/user/login",
@@ -52,5 +63,6 @@ export async function logout() {
     // End the local session even if the logout service is unreachable.
   } finally {
     session.end();
+    tabs?.postMessage(SIGNED_OUT);
   }
 }
