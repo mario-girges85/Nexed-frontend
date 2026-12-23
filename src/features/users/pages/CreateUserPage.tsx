@@ -1,10 +1,10 @@
+import { useFormFields } from "../../../shared/hooks/useFormFields.ts";
+import { GENDER_LABELS } from "../genders.ts";
+import { ROLE_LABELS } from "../../auth/permissions.ts";
+import { toOptions } from "../../../shared/lib/labels.ts";
+import { PATHS } from "../../../shared/paths.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
-import {
-  type ChangeEvent,
-  type ComponentProps,
-  type SubmitEvent,
-  useState,
-} from "react";
+import type { ComponentProps, SubmitEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { hasChanges } from "../../../shared/lib/getChanges.ts";
 import Alert from "../../../shared/ui/Alert.tsx";
@@ -29,6 +29,11 @@ const EMPTY_USER: NewUser = {
   address: "",
 };
 
+const NATIONAL_ID_LENGTH = 14;
+const PHONE_LENGTH = 11;
+const PHONE_PREFIX = "01";
+const TITLE = t("Add a user");
+
 const FIELDS: (ComponentProps<typeof TextField> & { name: keyof NewUser })[] = [
   { name: "name", label: t("Full name"), autoComplete: "off" },
   { name: "email", label: t("Email"), type: "email", autoComplete: "off" },
@@ -42,31 +47,22 @@ const FIELDS: (ComponentProps<typeof TextField> & { name: keyof NewUser })[] = [
   {
     name: "nationalId",
     label: t("National ID"),
-    pattern: "\\d{14}",
-    maxLength: 14,
+    pattern: `\\d{${NATIONAL_ID_LENGTH}}`,
+    maxLength: NATIONAL_ID_LENGTH,
     inputMode: "numeric",
-    hint: t("Enter 14 digits."),
+    hint: t("Enter {length} digits.", { length: NATIONAL_ID_LENGTH }),
   },
   {
     name: "phone",
     label: t("Phone number"),
-    pattern: "01\\d{9}",
-    maxLength: 11,
+    pattern: `${PHONE_PREFIX}\\d{${PHONE_LENGTH - PHONE_PREFIX.length}}`,
+    maxLength: PHONE_LENGTH,
     inputMode: "tel",
-    hint: t("Enter 11 digits starting with 01."),
+    hint: t("Enter {length} digits starting with {prefix}.", {
+      length: PHONE_LENGTH,
+      prefix: PHONE_PREFIX,
+    }),
   },
-];
-
-const ROLE_OPTIONS = [
-  { value: "admin", label: t("Admin") },
-  { value: "staff", label: t("Staff") },
-  { value: "employee", label: t("Employee") },
-  { value: "student", label: t("Student") },
-];
-
-const GENDER_OPTIONS = [
-  { value: "male", label: t("Male") },
-  { value: "female", label: t("Female") },
 ];
 
 /** Today in the user's time zone, as `YYYY-MM-DD`. */
@@ -81,13 +77,8 @@ function getToday() {
 
 function CreateUserPage() {
   const navigate = useNavigate();
-  const [form, setForm] = useState(EMPTY_USER);
+  const { form, setField } = useFormFields(EMPTY_USER);
   const createUser = useCreateUser();
-
-  const setField = ({
-    target,
-  }: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
-    setForm((current) => ({ ...current, [target.name]: target.value }));
 
   const handleSubmit = (event: SubmitEvent) => {
     event.preventDefault();
@@ -98,7 +89,7 @@ function CreateUserPage() {
   if (createUser.isSuccess) {
     return (
       <Navigate
-        to="/users"
+        to={PATHS.users}
         replace
         state={{ notice: t("User created successfully.") }}
       />
@@ -106,13 +97,13 @@ function CreateUserPage() {
   }
 
   return (
-    <Page title={t("Add a user")} width="narrow">
+    <Page title={TITLE} width="narrow">
       <UnsavedChangesGuard isDirty={hasChanges(EMPTY_USER, form)} />
-      <BackLink to="/users">{t("Back to users")}</BackLink>
+      <BackLink to={PATHS.users}>{t("Back to users")}</BackLink>
       <Card className="p-6 sm:p-8">
         <Page.Header
           eyebrow={t("User management")}
-          title={t("Add a user")}
+          title={TITLE}
           description={t("Enter the required account details below.")}
         />
         <form
@@ -131,7 +122,7 @@ function CreateUserPage() {
           <SelectField
             label={t("Role")}
             name="role"
-            options={ROLE_OPTIONS}
+            options={toOptions(ROLE_LABELS)}
             value={form.role}
             onChange={setField}
           />
@@ -140,7 +131,7 @@ function CreateUserPage() {
             name="gender"
             isOptional
             placeholder={t("Not specified")}
-            options={GENDER_OPTIONS}
+            options={toOptions(GENDER_LABELS)}
             value={form.gender}
             onChange={setField}
           />
@@ -172,7 +163,7 @@ function CreateUserPage() {
             submitLabel={t("Create user")}
             savingLabel={t("Creating…")}
             isSaving={createUser.isPending}
-            onCancel={() => navigate("/users")}
+            onCancel={() => navigate(PATHS.users)}
           />
         </form>
       </Card>

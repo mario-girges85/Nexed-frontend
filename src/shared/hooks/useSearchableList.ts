@@ -1,3 +1,4 @@
+import { withParams } from "../lib/searchParams.ts";
 import { useSearchParams } from "react-router-dom";
 import { matchesSearch } from "../lib/matchesSearch.ts";
 import { useUrlSearch } from "./useUrlSearch.ts";
@@ -20,11 +21,7 @@ export function useSearchableList<T>(
   const page = Math.min(Math.max(requestedPage, 1), totalPages);
 
   const setPage = (nextPage: number) =>
-    setSearchParams((current) => {
-      const next = new URLSearchParams(current);
-      next.set("page", String(nextPage));
-      return next;
-    });
+    setSearchParams((current) => withParams(current, { page: nextPage }));
 
   return {
     search,

@@ -1,14 +1,11 @@
+import { APP_NAME } from "../../../shared/brand.ts";
+import Eyebrow from "../../../shared/ui/Eyebrow.tsx";
+import { GENDER_LABELS } from "../../users/genders.ts";
+import { ROLE_LABELS } from "../../auth/permissions.ts";
+import { getLabel } from "../../../shared/lib/labels.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
 import type { ReactNode } from "react";
 import type { User } from "../../users/api/userAdapter.ts";
-const OPTIONAL_FACTS: {
-  label: string;
-  key: "phone" | "gender";
-  className?: string;
-}[] = [
-  { label: t("Phone"), key: "phone" },
-  { label: t("Gender"), key: "gender", className: "capitalize" },
-];
 
 interface FactProps {
   label: string;
@@ -37,20 +34,18 @@ interface AccountDetailsProps {
 function AccountDetails({ user, children }: AccountDetailsProps) {
   return (
     <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
-        {t("Your account")}
-      </p>
+      <Eyebrow spacing="wide">{t("Your account")}</Eyebrow>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="wrap-anywhere text-3xl font-semibold text-slate-900">
             {t("Welcome, {name}", { name: user.name })}
           </h1>
           <p className="mt-2 text-slate-600">
-            {t("Your Nexed Edu profile details.")}
+            {t("Your {app} profile details.", { app: APP_NAME })}
           </p>
         </div>
         <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-medium capitalize text-blue-800">
-          {t(user.role)}
+          {getLabel(ROLE_LABELS, user.role)}
         </span>
       </div>
 
@@ -59,12 +54,11 @@ function AccountDetails({ user, children }: AccountDetailsProps) {
         <Fact label={t("Email")} className="break-all">
           {user.email}
         </Fact>
-        {OPTIONAL_FACTS.filter(({ key }) => user[key]).map(
-          ({ label, key, className }) => (
-            <Fact key={key} label={label} className={className}>
-              {t(user[key])}
-            </Fact>
-          ),
+        {user.phone && <Fact label={t("Phone")}>{user.phone}</Fact>}
+        {user.gender && (
+          <Fact label={t("Gender")} className="capitalize">
+            {getLabel(GENDER_LABELS, user.gender)}
+          </Fact>
         )}
       </dl>
       {children}

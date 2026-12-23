@@ -1,5 +1,9 @@
+import SessionUnreachable from "../../auth/components/SessionUnreachable.tsx";
+import MessagePanel from "../../../shared/ui/MessagePanel.tsx";
+import { APP_NAME } from "../../../shared/brand.ts";
+import { can } from "../../auth/permissions.ts";
+import { PATHS } from "../../../shared/paths.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
-import Alert from "../../../shared/ui/Alert.tsx";
 import LinkButton from "../../../shared/ui/LinkButton.tsx";
 import LoadingState from "../../../shared/ui/LoadingState.tsx";
 import Page from "../../../shared/ui/Page.tsx";
@@ -15,7 +19,7 @@ function Account() {
     <QueryBoundary query={userQuery} loadingLabel={t("Loading your account…")}>
       {(user) => (
         <AccountDetails user={user}>
-          {user.role === "staff" && (
+          {can(user, "courses.teach") && (
             <AssignedCourses courses={user.assignedCourses} />
           )}
         </AccountDetails>
@@ -26,36 +30,28 @@ function Account() {
 
 function Welcome() {
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-xs">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
-        Nexed Edu
-      </p>
-      <h1 className="mt-3 text-3xl font-semibold text-slate-900">
-        {t("Welcome to your learning space")}
-      </h1>
-      <p className="mb-6 mt-3 text-slate-600">
-        {t("Log in to see your account details.")}
-      </p>
-      <LinkButton to="/login" variant="primary">
-        {t("Log in")}
-      </LinkButton>
-    </section>
+    <MessagePanel
+      eyebrow={APP_NAME}
+      title={t("Welcome to your learning space")}
+      message={t("Log in to see your account details.")}
+      action={
+        <LinkButton to={PATHS.login} variant="primary">
+          {t("Log in")}
+        </LinkButton>
+      }
+    />
   );
 }
 
 function HomeContent() {
-  const { status, retry } = useAuth();
+  const { status } = useAuth();
   switch (status) {
     case "authenticated":
       return <Account />;
     case "restoring":
       return <LoadingState label={t("Loading your account…")} />;
     case "unreachable":
-      return (
-        <Alert tone="error" onRetry={retry}>
-          {t("Could not reach the server to check your session.")}
-        </Alert>
-      );
+      return <SessionUnreachable />;
     default:
       return <Welcome />;
   }

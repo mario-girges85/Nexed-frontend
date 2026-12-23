@@ -1,3 +1,4 @@
+import { COURSE_LABELS } from "../courseLabels.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
 const EMPTY_MESSAGES = {
   pending: t("Loading courses…"),
@@ -28,7 +29,7 @@ function PrerequisitesField({
   return (
     <fieldset className="text-sm font-medium text-slate-700">
       <legend>
-        {t("Prerequisites")}{" "}
+        {COURSE_LABELS.prerequisites}{" "}
         <span className="font-normal text-slate-500">
           {t("(optional, select any courses)")}
         </span>

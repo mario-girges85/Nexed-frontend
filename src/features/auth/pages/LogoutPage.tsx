@@ -1,3 +1,4 @@
+import { PATHS } from "../../../shared/paths.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
 import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
@@ -14,7 +15,7 @@ function LogoutPage() {
   }, [status, logout]);
 
   if (status === "anonymous" || status === "unreachable")
-    return <Navigate to="/login" replace />;
+    return <Navigate to={PATHS.login} replace />;
   return (
     <Page title={t("Signing out")}>
       <LoadingState label={t("Signing out…")} />

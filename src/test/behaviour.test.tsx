@@ -4,12 +4,18 @@ import { button, field, installFakeApi, openApp } from "./fakeApi.tsx";
 
 beforeEach(() => vi.resetModules());
 
+/** Leaves the majors page with an edited, unsaved form. */
+async function changeMajorName() {
+  const user = await openApp("/majors");
+  await user.click(await button("Edit Computing"));
+  await user.type(await field("Major name"), "!");
+  return user;
+}
+
 describe("replacing an unsaved form", () => {
   it("asks first and keeps the form when told to", async () => {
     installFakeApi();
-    const user = await openApp("/majors");
-    await user.click(await button("Edit Computing"));
-    await user.type(await field("Major name"), "!");
+    const user = await changeMajorName();
     await user.click(await button("Delete Computing"));
     await user.click(await button("Keep editing"));
     expect((await field("Major name")).value).toBe("Computing!");
@@ -38,9 +44,7 @@ describe("replacing an unsaved form", () => {
 
   it("does nothing when the same row is edited again", async () => {
     installFakeApi();
-    const user = await openApp("/majors");
-    await user.click(await button("Edit Computing"));
-    await user.type(await field("Major name"), "!");
+    const user = await changeMajorName();
     await user.click(await button("Edit Computing"));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect((await field("Major name")).value).toBe("Computing!");

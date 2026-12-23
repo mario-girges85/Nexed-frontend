@@ -1,3 +1,4 @@
+import SectionTitle from "./SectionTitle.tsx";
 import { t } from "../../../shared/i18n/i18n.ts";
 import type { Student } from "../data/sampleData.ts";
 import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
@@ -8,6 +9,14 @@ const STATUS_STYLES = {
   "Needs Review": "bg-amber-50 text-amber-700",
 };
 
+const HEADINGS = [
+  t("Student"),
+  t("Grade Level"),
+  t("Primary Track"),
+  t("Course Progress"),
+  t("Status"),
+];
+
 interface StudentProgressTableProps {
   students: Student[];
 }
@@ -16,14 +25,10 @@ function StudentProgressTable({ students }: StudentProgressTableProps) {
   return (
     <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
       <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-        <div>
-          <h2 className="text-base font-bold text-slate-900">
-            {t("Student Progress Overview")}
-          </h2>
-          <p className="text-xs text-slate-500">
-            {t("Recent term coursework completion and standing")}
-          </p>
-        </div>
+        <SectionTitle
+          title={t("Student Progress Overview")}
+          description={t("Recent term coursework completion and standing")}
+        />
         <button
           type="button"
           disabled
@@ -38,13 +43,11 @@ function StudentProgressTable({ students }: StudentProgressTableProps) {
         <table className="w-full text-start border-collapse">
           <thead>
             <tr className="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-100">
-              <th className="py-3 px-6 font-semibold">{t("Student")}</th>
-              <th className="py-3 px-6 font-semibold">{t("Grade Level")}</th>
-              <th className="py-3 px-6 font-semibold">{t("Primary Track")}</th>
-              <th className="py-3 px-6 font-semibold">
-                {t("Course Progress")}
-              </th>
-              <th className="py-3 px-6 font-semibold">{t("Status")}</th>
+              {HEADINGS.map((heading) => (
+                <th key={heading} className="py-3 px-6 font-semibold">
+                  {heading}
+                </th>
+              ))}
               <th className="py-3 px-6">
                 <span className="sr-only">{t("Actions")}</span>
               </th>

@@ -1,3 +1,4 @@
+import { APP_NAME } from "../brand.ts";
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -11,7 +12,7 @@ export function usePageMain(title?: string) {
   const isFirstPage = useLocation().key === "default";
 
   useEffect(() => {
-    document.title = title ? `${title} | Nexed Edu` : "Nexed Edu";
+    document.title = title ? `${title} | ${APP_NAME}` : APP_NAME;
   }, [title]);
 
   useEffect(() => {

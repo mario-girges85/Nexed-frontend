@@ -1,9 +1,5 @@
-import {
-  keepPreviousData,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useInvalidatingMutation } from "../../../shared/hooks/useInvalidatingMutation.ts";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
   type UserListParams,
   createUser,
@@ -22,15 +18,8 @@ export function useUsers(params: UserListParams) {
   });
 }
 
-function useUsersMutation<Variables, Data>(
-  mutationFn: (variables: Variables) => Promise<Data>,
-) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: USERS_KEY }),
-  });
-}
+export const useCreateUser = () =>
+  useInvalidatingMutation(createUser, USERS_KEY);
 
-export const useCreateUser = () => useUsersMutation(createUser);
-export const useUploadBulkUsers = () => useUsersMutation(uploadBulkUsers);
+export const useUploadBulkUsers = () =>
+  useInvalidatingMutation(uploadBulkUsers, USERS_KEY);

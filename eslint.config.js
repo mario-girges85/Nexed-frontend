@@ -28,6 +28,20 @@ export default defineConfig([
   },
   { files: ["**/*.{ts,tsx}"], extends: [tseslint.configs.recommended] },
   {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/test/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            ":matches(JSXAttribute[name.name=/^(to|path)$/], Property[key.name='to'], CallExpression[callee.name='navigate']) > Literal[value=/^\\u002F/]",
+          message: "Use PATHS from src/shared/paths.ts.",
+        },
+      ],
+    },
+  },
+  {
     files: ["src/features/**"],
     rules: restrictImports(notFrom("app", "Features must not depend on app.")),
   },

@@ -1,3 +1,6 @@
+import Eyebrow from "../../../shared/ui/Eyebrow.tsx";
+import { APP_NAME, SHORT_APP_NAME } from "../../../shared/brand.ts";
+import { PATHS } from "../../../shared/paths.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
 import { type SubmitEvent, useState } from "react";
 import {
@@ -16,9 +19,14 @@ import LoadingState from "../../../shared/ui/LoadingState.tsx";
 import Page from "../../../shared/ui/Page.tsx";
 import { useAuth } from "../hooks/useAuth.ts";
 
+const TITLE = t("Log in");
+const LABEL_CLASS = "mb-2 block text-sm font-medium text-slate-700";
+const INPUT_CLASS =
+  "block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-hidden transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
+
 function LoginForm() {
   const { login } = useAuth();
-  const mainProps = usePageMain(t("Log in"));
+  const mainProps = usePageMain(TITLE);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -42,12 +50,12 @@ function LoginForm() {
         <section className="hidden lg:block">
           <img
             src={nexedLogo}
-            alt="Nexed"
+            alt={SHORT_APP_NAME}
             className="mb-8 h-20 w-28 object-contain object-left"
           />
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-800">
-            Nexed Edu
-          </p>
+          <Eyebrow spacing="wider" className="mb-4">
+            {APP_NAME}
+          </Eyebrow>
           <h1 className="max-w-lg text-5xl font-semibold leading-tight text-slate-900">
             {t("Keep learning. Keep moving forward.")}
           </h1>
@@ -58,7 +66,7 @@ function LoginForm() {
 
         <section className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-10">
           <Link
-            to="/"
+            to={PATHS.home}
             className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-900"
           >
             <ArrowLeftIcon className="h-4 w-4 rtl:rotate-180" />
@@ -67,7 +75,7 @@ function LoginForm() {
 
           <img
             src={nexedLogo}
-            alt="Nexed"
+            alt={SHORT_APP_NAME}
             className="mb-6 h-14 w-20 object-contain lg:hidden"
           />
           <Heading as="h2" size="xl">
@@ -79,10 +87,7 @@ function LoginForm() {
 
           <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
             <div>
-              <label
-                htmlFor="email"
-                className="mb-2 block text-sm font-medium text-slate-700"
-              >
+              <label htmlFor="email" className={LABEL_CLASS}>
                 {t("Email address")}
               </label>
               <input
@@ -94,15 +99,12 @@ function LoginForm() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
-                className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-hidden transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label
-                htmlFor="password"
-                className="mb-2 block text-sm font-medium text-slate-700"
-              >
+              <label htmlFor="password" className={LABEL_CLASS}>
                 {t("Password")}
               </label>
               <div className="relative">
@@ -115,7 +117,7 @@ function LoginForm() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder={t("Enter your password")}
-                  className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pe-12 text-sm text-slate-900 outline-hidden transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                  className={`${INPUT_CLASS} pe-12`}
                 />
                 <button
                   type="button"
@@ -159,11 +161,11 @@ function LoginPage() {
 
   // Covers both a successful login and visiting while already signed in.
   if (status === "authenticated") {
-    return <Navigate to={state?.from ?? "/"} replace />;
+    return <Navigate to={state?.from ?? PATHS.home} replace />;
   }
   if (status === "restoring") {
     return (
-      <Page title={t("Log in")}>
+      <Page title={TITLE}>
         <LoadingState label={t("Checking your session…")} />
       </Page>
     );

@@ -1,9 +1,10 @@
+import SuccessNotice from "../../../shared/ui/SuccessNotice.tsx";
+import { PATHS } from "../../../shared/paths.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
 import { useState } from "react";
 import { PencilSquareIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useEditorMode } from "../../../shared/hooks/useEditorMode.ts";
-import Alert from "../../../shared/ui/Alert.tsx";
 import BackLink from "../../../shared/ui/BackLink.tsx";
 import Button from "../../../shared/ui/Button.tsx";
 import DiscardChangesDialog from "../../../shared/ui/DiscardChangesDialog.tsx";
@@ -16,6 +17,8 @@ import CourseForm from "../components/CourseForm.tsx";
 import DeleteCourseDialog from "../components/DeleteCourseDialog.tsx";
 import { useCourse } from "../hooks/useCourses.ts";
 
+const TITLE = t("Course details");
+
 function CourseDetailsPage() {
   const { courseId = "" } = useParams();
   const navigate = useNavigate();
@@ -27,21 +30,17 @@ function CourseDetailsPage() {
     useEditorMode<Course>({ onEnter: () => setNotice("") });
 
   return (
-    <Page title={courseQuery.data?.name ?? t("Course details")}>
+    <Page title={courseQuery.data?.name ?? TITLE}>
       <Page.Header
         eyebrow={t("Initialization")}
-        title={t("Course details")}
+        title={TITLE}
         description={t("Course information, credit hours, and prerequisites.")}
       />
-      <BackLink to={`/courses${state?.listSearch ?? ""}`}>
+      <BackLink to={`${PATHS.courses}${state?.listSearch ?? ""}`}>
         {t("All courses")}
       </BackLink>
 
-      {notice && (
-        <Alert tone="success" className="mb-4">
-          {notice}
-        </Alert>
-      )}
+      <SuccessNotice message={notice} />
 
       <QueryBoundary query={courseQuery} loadingLabel={t("Loading course…")}>
         {(course) => (
@@ -60,10 +59,10 @@ function CourseDetailsPage() {
             {discardPrompt && <DiscardChangesDialog {...discardPrompt} />}
             {canManage && mode.type === "delete" && (
               <DeleteCourseDialog
-                course={course}
+                item={course}
                 onCancel={exitMode}
                 onDeleted={(message) =>
-                  navigate("/courses", {
+                  navigate(PATHS.courses, {
                     replace: true,
                     state: { notice: message },
                   })

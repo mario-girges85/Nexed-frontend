@@ -1,7 +1,9 @@
+import { APP_NAME } from "../../brand.ts";
+import { PATHS } from "../../paths.ts";
 import { t } from "../../i18n/i18n.ts";
 import type { ReactNode } from "react";
 import type { IconType } from "../../ui/types.ts";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bars2Icon, ChevronDownIcon } from "@heroicons/react/24/solid";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import nexedLogo from "../../assets/brand/logo.svg";
@@ -11,6 +13,7 @@ import UserAvatar from "../../ui/UserAvatar.tsx";
 
 const NAV_ITEM_CLASS =
   "flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-blue-gray-900 transition";
+const NAV_ICON_CLASS = "h-[18px] w-[18px] text-blue-gray-500";
 
 export interface NavbarLink {
   label: string;
@@ -79,7 +82,7 @@ function NavItem({
 }: NavItemProps) {
   const content = (
     <>
-      <Icon className="h-[18px] w-[18px] text-blue-gray-500" />
+      <Icon className={NAV_ICON_CLASS} />
       {label}
     </>
   );
@@ -126,7 +129,7 @@ function NavList({ links, menu, onNavigate }: NavListProps) {
             triggerClassName={`${NAV_ITEM_CLASS} w-full hover:bg-blue-gray-50`}
             trigger={(isOpen) => (
               <>
-                <menu.icon className="h-[18px] w-[18px] text-blue-gray-500" />
+                <menu.icon className={NAV_ICON_CLASS} />
                 {menu.label}
                 <MenuChevron isOpen={isOpen} />
               </>
@@ -186,11 +189,16 @@ function NexedNavbar({
   isAccountReady,
 }: NexedNavbarProps) {
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
+    // The stylesheet hides the toggle on screens that show the links anyway.
     const closeOnDesktop = () => {
-      if (window.innerWidth >= 960) setIsNavOpen(false);
+      const toggle = toggleRef.current;
+      if (toggle && getComputedStyle(toggle).display === "none") {
+        setIsNavOpen(false);
+      }
     };
 
     window.addEventListener("resize", closeOnDesktop);
@@ -204,8 +212,8 @@ function NexedNavbar({
     >
       <div className="relative mx-auto flex items-center justify-between text-blue-gray-900">
         <Link
-          to="/"
-          aria-label={t("Nexed Edu home")}
+          to={PATHS.home}
+          aria-label={t("{app} home", { app: APP_NAME })}
           className="ms-2 me-4 flex cursor-pointer items-center py-1.5"
         >
           <img src={nexedLogo} alt="" className="h-10 w-14 object-contain" />
@@ -214,6 +222,7 @@ function NexedNavbar({
           <NavList links={links} menu={menu} />
         </div>
         <button
+          ref={toggleRef}
           type="button"
           aria-label={
             isNavOpen ? t("Close navigation menu") : t("Open navigation menu")
@@ -240,7 +249,7 @@ function NexedNavbar({
               <Button
                 size="sm"
                 variant="text"
-                onClick={() => navigate("/login")}
+                onClick={() => navigate(PATHS.login)}
               >
                 {t("Log In")}
               </Button>

@@ -1,4 +1,14 @@
-export type Role = "admin" | "staff" | "employee" | "student";
+import { t } from "../../shared/i18n/i18n.ts";
+
+/** Every role, with its display name. */
+export const ROLE_LABELS = {
+  admin: t("Admin"),
+  staff: t("Staff"),
+  employee: t("Employee"),
+  student: t("Student"),
+};
+
+export type Role = keyof typeof ROLE_LABELS;
 
 /**
  * Single source of truth for what the UI offers each role. This only hides
@@ -9,6 +19,7 @@ const PERMISSIONS = {
   "majors.manage": ["admin", "employee"],
   "courses.view": ["admin", "employee", "staff", "student"],
   "courses.manage": ["admin", "employee"],
+  "courses.teach": ["staff"],
 } satisfies Record<string, Role[]>;
 
 export type Action = keyof typeof PERMISSIONS;

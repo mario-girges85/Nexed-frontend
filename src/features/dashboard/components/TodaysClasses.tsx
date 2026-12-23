@@ -1,3 +1,4 @@
+import SectionTitle from "./SectionTitle.tsx";
 import { t } from "../../../shared/i18n/i18n.ts";
 import type { ScheduledClass } from "../data/sampleData.ts";
 import { ClockIcon } from "@heroicons/react/24/outline";
@@ -15,9 +16,7 @@ function TodaysClasses({ classes }: TodaysClassesProps) {
   return (
     <div className="bg-white p-6 rounded-xl border border-slate-200/80 shadow-xs flex flex-col">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-base font-bold text-slate-900">
-          {t("Today's Classes")}
-        </h2>
+        <SectionTitle title={t("Today's Classes")} />
         <button
           type="button"
           disabled

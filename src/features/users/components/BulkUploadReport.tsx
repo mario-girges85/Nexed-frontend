@@ -1,3 +1,5 @@
+import { ROLE_LABELS } from "../../auth/permissions.ts";
+import { getLabel } from "../../../shared/lib/labels.ts";
 import { formatCount, t } from "../../../shared/i18n/i18n.ts";
 import type { IconType } from "../../../shared/ui/types.ts";
 import type { BulkUploadReport as Report } from "../api/usersApi.ts";
@@ -182,7 +184,7 @@ function AddedUsers({ entries }: AddedUsersProps) {
                   </span>
                 </td>
                 <td className="px-5 py-3 capitalize text-slate-600">
-                  {t(user?.role || "—")}
+                  {user?.role ? getLabel(ROLE_LABELS, user.role) : "—"}
                 </td>
                 <td className="px-5 py-3 text-slate-600">
                   {t("{sheet}, row {row}", { sheet, row })}

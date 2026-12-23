@@ -8,7 +8,8 @@ import {
   toUser,
 } from "./userAdapter.ts";
 
-const SORT_FIELDS = {
+/** The API field behind each key the list can be sorted by. */
+export const SORT_FIELDS = {
   name: "name",
   role: "role",
   phone: "phonenumber",

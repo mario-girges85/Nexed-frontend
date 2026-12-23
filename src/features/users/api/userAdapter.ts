@@ -1,3 +1,4 @@
+import type { Role } from "../../auth/permissions.ts";
 import {
   type CourseDto,
   type Course,
@@ -32,7 +33,7 @@ export interface NewUser {
   password: string;
   nationalId: string;
   phone: string;
-  role: string;
+  role: Role;
   gender: string;
   /** `YYYY-MM-DD`, or empty. */
   birthDate: string;

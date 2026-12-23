@@ -1,3 +1,4 @@
+import { PATHS } from "../../../shared/paths.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
 import type { Course } from "../../courses/api/courseAdapter.ts";
 import { Link } from "react-router-dom";
@@ -23,7 +24,7 @@ function AssignedCourses({ courses }: AssignedCoursesProps) {
           </p>
         </div>
         <Link
-          to="/courses"
+          to={PATHS.courses}
           className="text-sm font-medium text-blue-800 hover:text-blue-900"
         >
           {t("Browse all courses →")}

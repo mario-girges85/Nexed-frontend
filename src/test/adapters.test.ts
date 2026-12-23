@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   toCourse,
   toCourseDto,
-  toCourseInput,
 } from "../features/courses/api/courseAdapter.ts";
 import {
   toMajor,
@@ -42,7 +41,7 @@ describe("adapters", () => {
   });
 
   it("can unassign a doctor", () => {
-    const course = toCourseInput(toCourse({ id: 1, doctorId: 4 }));
+    const course = toCourse({ id: 1, doctorId: 4 });
     const changes = getChanges(course, { ...course, doctorId: null });
     expect(toCourseDto(changes)).toEqual({ doctorId: null });
   });

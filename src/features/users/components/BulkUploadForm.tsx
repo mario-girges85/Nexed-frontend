@@ -11,7 +11,11 @@ import Button from "../../../shared/ui/Button.tsx";
 import Card from "../../../shared/ui/Card.tsx";
 import Heading from "../../../shared/ui/Heading.tsx";
 import { downloadBulkUsersTemplate } from "../api/usersApi.ts";
-import { getWorkbookProblem } from "./workbookFile.ts";
+import {
+  ACCEPTED_FILES,
+  TEMPLATE_FILE_NAME,
+  getWorkbookProblem,
+} from "./workbookFile.ts";
 
 interface BulkUploadFormProps {
   isUploading: boolean;
@@ -30,7 +34,7 @@ function BulkUploadForm({
   const [fileProblem, setFileProblem] = useState("");
   const downloadTemplate = useMutation({
     mutationFn: downloadBulkUsersTemplate,
-    onSuccess: (blob) => downloadBlob(blob, "users_template.xlsx"),
+    onSuccess: (blob) => downloadBlob(blob, TEMPLATE_FILE_NAME),
   });
   const error =
     fileProblem || uploadError?.message || downloadTemplate.error?.message;
@@ -98,7 +102,7 @@ function BulkUploadForm({
             </span>
             <input
               type="file"
-              accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              accept={ACCEPTED_FILES}
               disabled={isUploading}
               onChange={handleFileChange}
               className="sr-only"

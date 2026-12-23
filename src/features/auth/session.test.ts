@@ -23,6 +23,11 @@ function setup() {
   };
 }
 
+function startRefresh(session: ReturnType<typeof createSession>) {
+  session.start("t1");
+  return session.refresh();
+}
+
 const denied = new ApiError("No", { code: "http", status: 401 });
 const offline = new ApiError("Offline", { code: "network" });
 
@@ -46,8 +51,7 @@ describe("session", () => {
 
   it("does not sign back in when a refresh finishes after logout", async () => {
     const { session, resolve } = setup();
-    session.start("t1");
-    const refreshing = session.refresh();
+    const refreshing = startRefresh(session);
     session.end();
     resolve("t2");
     await expect(refreshing).resolves.toBeNull();
@@ -56,8 +60,7 @@ describe("session", () => {
 
   it("ends the session when the server rejects the refresh", async () => {
     const { session, reject } = setup();
-    session.start("t1");
-    const refreshing = session.refresh();
+    const refreshing = startRefresh(session);
     reject(denied);
     await expect(refreshing).resolves.toBeNull();
     expect(session.getState().status).toBe("anonymous");
@@ -65,8 +68,7 @@ describe("session", () => {
 
   it("keeps the session when the refresh service is unreachable", async () => {
     const { session, reject } = setup();
-    session.start("t1");
-    const refreshing = session.refresh();
+    const refreshing = startRefresh(session);
     reject(offline);
     await expect(refreshing).rejects.toBe(offline);
     expect(session.getState().status).toBe("authenticated");

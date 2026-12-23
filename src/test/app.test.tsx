@@ -63,12 +63,30 @@ describe("access", () => {
   });
 });
 
+type AppUser = Awaited<ReturnType<typeof openApp>>;
+
+async function signOut(user: AppUser) {
+  await user.click(await button("Open profile menu"));
+  await user.click(await screen.findByRole("menuitem", { name: "Sign Out" }));
+}
+
+async function startNewUser() {
+  const user = await openApp("/users/create");
+  await user.type(await field("Full name"), "Sam");
+  return user;
+}
+
+async function fillNewMajor(name: string) {
+  const user = await openApp("/majors");
+  await user.click(await button("Add major"));
+  await user.type(await field("Major name"), name);
+  return user;
+}
+
 describe("majors", () => {
   it("shows the list again after saving with an expired token", async () => {
     const api = installFakeApi();
-    const user = await openApp("/majors");
-    await user.click(await button("Add major"));
-    await user.type(await field("Major name"), "  Physics ");
+    const user = await fillNewMajor("  Physics ");
     api.validToken = "expired";
     await user.click(await button("Create major"));
     expect(await screen.findByText("Major created successfully.")).toBeTruthy();
@@ -98,9 +116,7 @@ describe("majors", () => {
 
   it("rejects a blank name", async () => {
     const api = installFakeApi();
-    const user = await openApp("/majors");
-    await user.click(await button("Add major"));
-    await user.type(await field("Major name"), "   ");
+    const user = await fillNewMajor("   ");
     await user.click(await button("Create major"));
     expect((await screen.findByRole("alert")).textContent).toMatch(/empty/);
     expect(api.count("POST /major/new-major")).toBe(0);
@@ -248,16 +264,13 @@ describe("navigation", () => {
 
   it("asks before signing out of an unsaved form", async () => {
     const api = installFakeApi();
-    const user = await openApp("/users/create");
-    await user.type(await field("Full name"), "Sam");
-    await user.click(await button("Open profile menu"));
-    await user.click(await screen.findByRole("menuitem", { name: "Sign Out" }));
+    const user = await startNewUser();
+    await signOut(user);
     await user.click(await button("Keep editing"));
     expect((await field("Full name")).value).toBe("Sam");
     expect(api.count("POST /user/logout")).toBe(0);
 
-    await user.click(await button("Open profile menu"));
-    await user.click(await screen.findByRole("menuitem", { name: "Sign Out" }));
+    await signOut(user);
     await user.click(await button("Leave page"));
     expect(await field("Email address")).toBeTruthy();
     expect(api.count("POST /user/logout")).toBeGreaterThan(0);
@@ -276,8 +289,7 @@ describe("navigation", () => {
 describe("users", () => {
   it("does not ask about unsaved changes after creating a user", async () => {
     const api = installFakeApi();
-    const user = await openApp("/users/create");
-    await user.type(await field("Full name"), "Sam");
+    const user = await startNewUser();
     await user.type(await field("Email"), "sam@test.dev");
     await user.type(await field("Password"), "password1");
     await user.type(await field(/National ID/), "12345678901234");

@@ -14,14 +14,16 @@ import {
   TODAYS_CLASSES,
 } from "../data/sampleData.ts";
 
+const TITLE = t("Dashboard");
+
 function DashboardPage() {
-  const mainProps = usePageMain(t("Dashboard"));
+  const mainProps = usePageMain(TITLE);
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-800 font-sans">
       <DashboardSidebar activeItem="Dashboard" />
       <div className="flex-1 flex flex-col min-w-0">
-        <DashboardHeader title={t("Dashboard")} />
+        <DashboardHeader title={TITLE} />
         <main
           {...mainProps}
           className="outline-hidden p-6 space-y-6 max-w-7xl w-full mx-auto"

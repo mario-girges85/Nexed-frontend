@@ -1,3 +1,4 @@
+import { SHORT_APP_NAME } from "../../../shared/brand.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
 import { AcademicCapIcon } from "@heroicons/react/24/outline";
 import { NAV_ITEMS } from "../data/sampleData.ts";
@@ -14,7 +15,7 @@ function DashboardSidebar({ activeItem }: DashboardSidebarProps) {
           <AcademicCapIcon className="w-6 h-6" />
         </div>
         <span className="text-xl font-bold tracking-tight text-slate-900">
-          Nexed
+          {SHORT_APP_NAME}
         </span>
       </div>
 
@@ -28,7 +29,7 @@ function DashboardSidebar({ activeItem }: DashboardSidebarProps) {
           return (
             <button
               type="button"
-              key={t(item.name)}
+              key={item.name}
               aria-current={isActive ? "page" : undefined}
               disabled={!isActive}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-60 disabled:pointer-events-none ${

@@ -1,9 +1,8 @@
+import AddButton from "../../../shared/ui/AddButton.tsx";
+import SuccessNotice from "../../../shared/ui/SuccessNotice.tsx";
 import { t } from "../../../shared/i18n/i18n.ts";
-import { PlusIcon } from "@heroicons/react/24/outline";
 import { useEditorMode } from "../../../shared/hooks/useEditorMode.ts";
 import { useFlashNotice } from "../../../shared/hooks/useFlashNotice.ts";
-import Alert from "../../../shared/ui/Alert.tsx";
-import Button from "../../../shared/ui/Button.tsx";
 import DiscardChangesDialog from "../../../shared/ui/DiscardChangesDialog.tsx";
 import Page from "../../../shared/ui/Page.tsx";
 import QueryBoundary from "../../../shared/ui/QueryBoundary.tsx";
@@ -13,6 +12,8 @@ import CourseForm, { EditCourseForm } from "../components/CourseForm.tsx";
 import CourseList from "../components/CourseList.tsx";
 import DeleteCourseDialog from "../components/DeleteCourseDialog.tsx";
 import { useCourses } from "../hooks/useCourses.ts";
+
+const TITLE = t("Courses");
 
 function CoursesPage() {
   const coursesQuery = useCourses();
@@ -33,10 +34,10 @@ function CoursesPage() {
   const formProps = { onSaved: finish, onCancel: exitMode, onDirtyChange };
 
   return (
-    <Page title={t("Courses")}>
+    <Page title={TITLE}>
       <Page.Header
         eyebrow={t("Initialization")}
-        title={t("Courses")}
+        title={TITLE}
         description={
           canManage
             ? t("Browse and manage courses across academic majors.")
@@ -44,21 +45,14 @@ function CoursesPage() {
         }
         actions={
           canManage && (
-            <Button
-              onClick={() => enterMode({ type: "create" })}
-              className="flex items-center justify-center gap-2"
-            >
-              <PlusIcon className="h-4 w-4" /> {t("Add course")}
-            </Button>
+            <AddButton onClick={() => enterMode({ type: "create" })}>
+              {t("Add course")}
+            </AddButton>
           )
         }
       />
 
-      {notice && (
-        <Alert tone="success" className="mb-4">
-          {notice}
-        </Alert>
-      )}
+      <SuccessNotice message={notice} />
 
       {canManage && mode.type === "create" && (
         <CourseForm course={null} {...formProps} />
@@ -72,7 +66,7 @@ function CoursesPage() {
       )}
       {canManage && mode.type === "delete" && (
         <DeleteCourseDialog
-          course={mode.item}
+          item={mode.item}
           onDeleted={finish}
           onCancel={exitMode}
         />

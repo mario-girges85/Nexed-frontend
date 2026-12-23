@@ -1,7 +1,8 @@
+import SubjectIcon from "../../../shared/ui/SubjectIcon.tsx";
+import { COURSE_LABELS, NO_DOCTOR_LABEL } from "../courseLabels.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
 import type { ReactNode } from "react";
 import type { Course } from "../api/courseAdapter.ts";
-import { AcademicCapIcon } from "@heroicons/react/24/outline";
 import Card from "../../../shared/ui/Card.tsx";
 import Heading from "../../../shared/ui/Heading.tsx";
 
@@ -9,20 +10,20 @@ const FACTS: {
   label: string;
   getValue: (course: Course) => string | number | null;
 }[] = [
-  { label: t("Course code"), getValue: ({ code }) => code },
-  { label: t("Major"), getValue: ({ majorName }) => majorName },
+  { label: COURSE_LABELS.code, getValue: ({ code }) => code },
+  { label: COURSE_LABELS.major, getValue: ({ majorName }) => majorName },
   {
-    label: t("Doctor"),
+    label: COURSE_LABELS.doctor,
     getValue: ({ doctorName, doctorId }) =>
-      doctorName || (doctorId === null ? t("Unassigned") : `#${doctorId}`),
+      doctorName || (doctorId === null ? NO_DOCTOR_LABEL : `#${doctorId}`),
   },
-  { label: t("Credit hours"), getValue: ({ hours }) => hours },
+  { label: COURSE_LABELS.hours, getValue: ({ hours }) => hours },
   {
-    label: t("Required hours"),
+    label: COURSE_LABELS.requiredHours,
     getValue: ({ requiredHours }) => requiredHours,
   },
   {
-    label: t("Prerequisites"),
+    label: COURSE_LABELS.prerequisites,
     getValue: ({ prerequisites }) =>
       prerequisites.map(({ name }) => name).join(", ") || t("None"),
   },
@@ -37,9 +38,7 @@ function CourseDetails({ course, actions }: CourseDetailsProps) {
   return (
     <Card className="max-w-3xl p-6 sm:p-8">
       <div className="flex items-start gap-4">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-800">
-          <AcademicCapIcon className="h-7 w-7" />
-        </span>
+        <SubjectIcon size="lg" />
         <div>
           <Heading as="h2" size="lg">
             {course.name}

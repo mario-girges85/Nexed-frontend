@@ -1,3 +1,4 @@
+import { withParams } from "../lib/searchParams.ts";
 import { useState } from "react";
 import {
   useLocation,
@@ -24,13 +25,11 @@ export function useUrlSearch({ resetsPage = false } = {}) {
   const updateSearch = (value: string) => {
     setSearch(value);
     setSearchParams(
-      (current) => {
-        const next = new URLSearchParams(current);
-        if (value) next.set("search", value);
-        else next.delete("search");
-        if (resetsPage) next.delete("page");
-        return next;
-      },
+      (current) =>
+        withParams(current, {
+          search: value,
+          ...(resetsPage && { page: null }),
+        }),
       { replace: true, preventScrollReset: true },
     );
   };

@@ -1,13 +1,10 @@
+import SubjectIcon from "../../../shared/ui/SubjectIcon.tsx";
+import ItemActions from "../../../shared/ui/ItemActions.tsx";
+import { PATHS } from "../../../shared/paths.ts";
 import { formatCount, t } from "../../../shared/i18n/i18n.ts";
 import type { Course } from "../api/courseAdapter.ts";
-import {
-  AcademicCapIcon,
-  ClockIcon,
-  PencilSquareIcon,
-  TrashIcon,
-} from "@heroicons/react/24/outline";
-import { Link, useLocation } from "react-router-dom";
-import Button from "../../../shared/ui/Button.tsx";
+import { ClockIcon } from "@heroicons/react/24/outline";
+import { Link, generatePath, useLocation } from "react-router-dom";
 import Card from "../../../shared/ui/Card.tsx";
 
 interface CourseCardProps {
@@ -22,15 +19,13 @@ function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
   return (
     <Card elevation="interactive" className="h-full p-6">
       <Link
-        to={`/courses/${course.id}`}
+        to={generatePath(PATHS.course, { courseId: String(course.id) })}
         // Lets the details page link back to the same search and page.
-        state={pathname === "/courses" ? { listSearch: search } : undefined}
+        state={pathname === PATHS.courses ? { listSearch: search } : undefined}
         className="group block rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         <div className="mb-5 flex items-start justify-between gap-3">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-800">
-            <AcademicCapIcon className="h-6 w-6" />
-          </span>
+          <SubjectIcon size="md" />
           <span className="wrap-anywhere rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
             {course.code || `#${course.id}`}
           </span>
@@ -51,29 +46,11 @@ function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
       </Link>
       {(onEdit || onDelete) && (
         <div className="mt-4 flex gap-2 border-t border-slate-100 pt-3">
-          {onEdit && (
-            <Button
-              variant="text"
-              size="sm"
-              aria-label={t("Edit {name}", { name: course.name })}
-              onClick={() => onEdit(course)}
-              className="flex items-center gap-1"
-            >
-              <PencilSquareIcon className="h-4 w-4" /> {t("Edit")}
-            </Button>
-          )}
-          {onDelete && (
-            <Button
-              variant="text"
-              color="red"
-              size="sm"
-              aria-label={t("Delete {name}", { name: course.name })}
-              onClick={() => onDelete(course)}
-              className="flex items-center gap-1"
-            >
-              <TrashIcon className="h-4 w-4" /> {t("Delete")}
-            </Button>
-          )}
+          <ItemActions
+            name={course.name}
+            onEdit={onEdit && (() => onEdit(course))}
+            onDelete={onDelete && (() => onDelete(course))}
+          />
         </div>
       )}
     </Card>

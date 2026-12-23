@@ -1,3 +1,6 @@
+import { ROLE_LABELS } from "../../auth/permissions.ts";
+import { getLabel } from "../../../shared/lib/labels.ts";
+import { PATHS } from "../../../shared/paths.ts";
 import { formatCount, t } from "../../../shared/i18n/i18n.ts";
 import type { User } from "../api/userAdapter.ts";
 import type { UserListParams } from "../api/usersApi.ts";
@@ -33,7 +36,7 @@ const COLUMNS: Column<User>[] = [
     isSortable: true,
     render: ({ role }) => (
       <Tag color={role === "admin" ? "blue" : "neutral"}>
-        {t(role || "Unknown")}
+        {getLabel(ROLE_LABELS, role)}
       </Tag>
     ),
   },
@@ -63,7 +66,10 @@ function UsersTable({
 }: UsersTableProps) {
   const [search, setSearch] = useUrlSearch();
   const visibleUsers = users.filter(({ id, name, email, phone, role }) =>
-    matchesSearch([id, name, email, phone, role, t(role)], search),
+    matchesSearch(
+      [id, name, email, phone, role, getLabel(ROLE_LABELS, role)],
+      search,
+    ),
   );
 
   return (
@@ -79,10 +85,10 @@ function UsersTable({
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-            <LinkButton to="/users/bulk-upload" variant="outlined">
+            <LinkButton to={PATHS.bulkUsers} variant="outlined">
               {t("Bulk upload")}
             </LinkButton>
-            <LinkButton to="/users/create">{t("Add user")}</LinkButton>
+            <LinkButton to={PATHS.createUser}>{t("Add user")}</LinkButton>
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">

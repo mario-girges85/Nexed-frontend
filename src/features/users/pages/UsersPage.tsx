@@ -1,7 +1,7 @@
+import SuccessNotice from "../../../shared/ui/SuccessNotice.tsx";
 import { t } from "../../../shared/i18n/i18n.ts";
 import { useEffect } from "react";
 import { useFlashNotice } from "../../../shared/hooks/useFlashNotice.ts";
-import Alert from "../../../shared/ui/Alert.tsx";
 import Page from "../../../shared/ui/Page.tsx";
 import QueryBoundary from "../../../shared/ui/QueryBoundary.tsx";
 import UsersTable from "../components/UsersTable.tsx";
@@ -32,11 +32,7 @@ function UsersPage() {
 
   return (
     <Page title={t("Users")}>
-      {notice && (
-        <Alert tone="success" className="mb-5">
-          {notice}
-        </Alert>
-      )}
+      <SuccessNotice message={notice} className="mb-5" />
       <QueryBoundary query={usersQuery} loadingLabel={t("Loading users…")}>
         {({ users, pagination }) => (
           <UsersTable

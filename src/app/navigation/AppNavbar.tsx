@@ -1,3 +1,4 @@
+import { PATHS } from "../../shared/paths.ts";
 import { language, switchLanguage, t } from "../../shared/i18n/i18n.ts";
 import {
   AcademicCapIcon,
@@ -23,10 +24,10 @@ import NexedNavbar, {
 
 // Items without a `to` or `onSelect` are not built yet and render disabled.
 const LINKS: (NavbarLink & { requiresAuth?: boolean })[] = [
-  { label: t("Home"), to: "/", icon: HomeIcon },
+  { label: t("Home"), to: PATHS.home, icon: HomeIcon },
   {
     label: t("Dashboard"),
-    to: "/dashboard",
+    to: PATHS.dashboard,
     icon: Squares2X2Icon,
     requiresAuth: true,
   },
@@ -36,19 +37,19 @@ const LINKS: (NavbarLink & { requiresAuth?: boolean })[] = [
 const INITIALIZATION_ITEMS: (NavbarLink & { action: Action })[] = [
   {
     label: t("Users"),
-    to: "/users",
+    to: PATHS.users,
     icon: UserGroupIcon,
     action: "users.manage",
   },
   {
     label: t("Majors"),
-    to: "/majors",
+    to: PATHS.majors,
     icon: AcademicCapIcon,
     action: "majors.manage",
   },
   {
     label: t("Courses"),
-    to: "/courses",
+    to: PATHS.courses,
     icon: BookOpenIcon,
     action: "courses.view",
   },
@@ -79,7 +80,7 @@ function AppNavbar() {
           name: user?.name,
           imageUrl: user?.avatarUrl,
           items: [
-            { label: t("My Profile"), to: "/", icon: UserCircleIcon },
+            { label: t("My Profile"), to: PATHS.home, icon: UserCircleIcon },
             { label: t("Edit Profile"), icon: Cog6ToothIcon },
             { label: t("Inbox"), icon: InboxArrowDownIcon },
             { label: t("Help"), icon: LifebuoyIcon },
@@ -87,7 +88,7 @@ function AppNavbar() {
               label: t("Sign Out"),
               icon: PowerIcon,
               isDanger: true,
-              to: "/logout",
+              to: PATHS.logout,
             },
           ],
         }

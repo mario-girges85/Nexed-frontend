@@ -1,13 +1,11 @@
+import SubjectIcon from "../../../shared/ui/SubjectIcon.tsx";
+import ItemActions from "../../../shared/ui/ItemActions.tsx";
+import { MAJOR_TYPE_LABELS } from "../majorTypes.ts";
+import { getLabel } from "../../../shared/lib/labels.ts";
 import { formatCount, t } from "../../../shared/i18n/i18n.ts";
 import type { Major } from "../api/majorAdapter.ts";
-import {
-  AcademicCapIcon,
-  PencilSquareIcon,
-  TrashIcon,
-} from "@heroicons/react/24/outline";
 import { useSearchableList } from "../../../shared/hooks/useSearchableList.ts";
 import DataTable, { type Column } from "../../../shared/ui/DataTable.tsx";
-import Button from "../../../shared/ui/Button.tsx";
 import Card from "../../../shared/ui/Card.tsx";
 import Heading from "../../../shared/ui/Heading.tsx";
 import Pagination from "../../../shared/ui/Pagination.tsx";
@@ -18,7 +16,7 @@ const getSearchValues = ({ id, name, type, description }: Major) => [
   id,
   name,
   type,
-  t(type),
+  getLabel(MAJOR_TYPE_LABELS, type),
   description,
 ];
 
@@ -29,49 +27,13 @@ interface MajorSummaryProps {
 function MajorSummary({ major }: MajorSummaryProps) {
   return (
     <div className="flex items-start gap-3">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-800">
-        <AcademicCapIcon className="h-5 w-5" />
-      </span>
+      <SubjectIcon size="sm" />
       <div className="min-w-0">
         <p className="wrap-anywhere font-medium">{major.name}</p>
         <p className="mt-1 max-w-xl text-gray-700 wrap-anywhere">
           {major.description || t("No description")}
         </p>
       </div>
-    </div>
-  );
-}
-
-interface RowActionsProps {
-  major: Major;
-  onEdit: (major: Major) => void;
-  onDelete: (major: Major) => void;
-}
-
-function RowActions({ major, onEdit, onDelete }: RowActionsProps) {
-  return (
-    <div className="flex justify-end gap-1">
-      <Button
-        variant="text"
-        size="compact"
-        aria-label={t("Edit {name}", { name: major.name })}
-        onClick={() => onEdit(major)}
-        className="flex items-center gap-1"
-      >
-        <PencilSquareIcon className="h-4 w-4" />
-        <span className="hidden sm:inline">{t("Edit")}</span>
-      </Button>
-      <Button
-        variant="text"
-        color="red"
-        size="compact"
-        aria-label={t("Delete {name}", { name: major.name })}
-        onClick={() => onDelete(major)}
-        className="flex items-center gap-1"
-      >
-        <TrashIcon className="h-4 w-4" />
-        <span className="hidden sm:inline">{t("Delete")}</span>
-      </Button>
     </div>
   );
 }
@@ -96,7 +58,7 @@ function MajorsTable({ majors, onEdit, onDelete }: MajorsTableProps) {
       label: t("Program type"),
       render: ({ type }) => (
         <Tag color={type === "credit" ? "purple" : "blue"}>
-          {t(type || "Unknown")}
+          {getLabel(MAJOR_TYPE_LABELS, type)}
         </Tag>
       ),
     },
@@ -106,7 +68,14 @@ function MajorsTable({ majors, onEdit, onDelete }: MajorsTableProps) {
       label: t("Actions"),
       className: "text-end",
       render: (major) => (
-        <RowActions major={major} onEdit={onEdit} onDelete={onDelete} />
+        <div className="flex justify-end gap-1">
+          <ItemActions
+            name={major.name}
+            isCompact
+            onEdit={() => onEdit(major)}
+            onDelete={() => onDelete(major)}
+          />
+        </div>
       ),
     },
   ];

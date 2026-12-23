@@ -1,5 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { CourseInput } from "../api/courseAdapter.ts";
+import { createOrUpdate } from "../../../shared/lib/recordChange.ts";
+import { useInvalidatingMutation } from "../../../shared/hooks/useInvalidatingMutation.ts";
+import { useQuery } from "@tanstack/react-query";
 import {
   createCourse,
   deleteCourse,
@@ -8,12 +9,9 @@ import {
   updateCourse,
 } from "../api/coursesApi.ts";
 
-type CourseChange =
-  | { id?: undefined; values: CourseInput }
-  | { id: number; values: Partial<CourseInput> };
-
-const LIST_KEY = ["courses", "list"];
-const DETAILS_KEY = ["courses", "details"];
+const COURSES_KEY = ["courses"];
+const LIST_KEY = [...COURSES_KEY, "list"];
+const DETAILS_KEY = [...COURSES_KEY, "details"];
 
 export function useCourses() {
   return useQuery({
@@ -32,22 +30,12 @@ export function useCourse(id: number | string) {
 }
 
 /** Creates a course, or updates one when `id` is given. */
-export function useSaveCourse() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (change: CourseChange) =>
-      change.id === undefined
-        ? createCourse(change.values)
-        : updateCourse(change.id, change.values),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["courses"] }),
-  });
-}
+export const useSaveCourse = () =>
+  useInvalidatingMutation(
+    createOrUpdate(createCourse, updateCourse),
+    COURSES_KEY,
+  );
 
-export function useDeleteCourse() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: deleteCourse,
-    // Only the list: refetching the deleted course's details would be a 404.
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: LIST_KEY }),
-  });
-}
+// Only the list: refetching the deleted course's details would be a 404.
+export const useDeleteCourse = () =>
+  useInvalidatingMutation(deleteCourse, LIST_KEY);

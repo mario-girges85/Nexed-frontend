@@ -1,3 +1,5 @@
+import SessionUnreachable from "./SessionUnreachable.tsx";
+import { PATHS } from "../../../shared/paths.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import Alert from "../../../shared/ui/Alert.tsx";
@@ -14,12 +16,12 @@ interface RequireAccessProps {
 
 /** Layout route that requires a session and, with `action`, a permission. */
 function RequireAccess({ action }: RequireAccessProps) {
-  const { status, retry } = useAuth();
+  const { status } = useAuth();
   const userQuery = useCurrentUser();
   const location = useLocation();
 
   if (status === "anonymous") {
-    return <Navigate to="/login" replace state={{ from: location }} />;
+    return <Navigate to={PATHS.login} replace state={{ from: location }} />;
   }
   if (status === "restoring") {
     return (
@@ -31,9 +33,7 @@ function RequireAccess({ action }: RequireAccessProps) {
   if (status === "unreachable") {
     return (
       <Page>
-        <Alert tone="error" onRetry={retry}>
-          {t("Could not reach the server to check your session.")}
-        </Alert>
+        <SessionUnreachable />
       </Page>
     );
   }

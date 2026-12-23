@@ -1,170 +1,116 @@
-import { t } from "../../../shared/i18n/i18n.ts";
-import type { Course } from "../api/courseAdapter.ts";
-import type { ChangeEvent, SubmitEvent } from "react";
 import { useState } from "react";
-import { getChanges, hasChanges } from "../../../shared/lib/getChanges.ts";
+import {
+  type RecordFormProps,
+  useRecordForm,
+} from "../../../shared/hooks/useRecordForm.ts";
+import { t } from "../../../shared/i18n/i18n.ts";
 import Alert from "../../../shared/ui/Alert.tsx";
-import FormActions from "../../../shared/ui/FormActions.tsx";
 import { SelectField, TextField } from "../../../shared/ui/FormField.tsx";
-import Card from "../../../shared/ui/Card.tsx";
-import Heading from "../../../shared/ui/Heading.tsx";
 import QueryBoundary from "../../../shared/ui/QueryBoundary.tsx";
-import UnsavedChangesGuard from "../../../shared/ui/UnsavedChangesGuard.tsx";
-import { toCourseInput } from "../api/courseAdapter.ts";
+import RecordForm from "../../../shared/ui/RecordForm.tsx";
+import type { Course } from "../api/courseAdapter.ts";
+import { COURSE_LABELS, NO_DOCTOR_LABEL } from "../courseLabels.ts";
 import { useCourseFormOptions } from "../hooks/useCourseFormOptions.ts";
 import { useCourse, useSaveCourse } from "../hooks/useCourses.ts";
 import { fromFormValues, toFormValues, validateCourse } from "./courseForm.ts";
 import PrerequisitesField from "./PrerequisitesField.tsx";
 
-interface CourseFormProps {
+interface CourseFormProps extends RecordFormProps {
   course: Course | null;
-  onSaved: (message: string) => void;
-  onCancel: () => void;
-  onDirtyChange?: (isDirty: boolean) => void;
 }
 
 /** Edits `course`, or creates a new one when it is null. */
-function CourseForm({
-  course,
-  onSaved,
-  onCancel,
-  onDirtyChange,
-}: CourseFormProps) {
-  // Compare with what the user started from, even if `course` is refetched.
+function CourseForm({ course, onSaved, ...frameProps }: CourseFormProps) {
   const [original] = useState(course);
-  const [form, setForm] = useState(() => toFormValues(course));
-  const [validationError, setValidationError] = useState("");
   const options = useCourseFormOptions(original);
-  const saveCourse = useSaveCourse();
-  // Compared as parsed values, so the order prerequisites are ticked in does not
-  // count as a change.
-  const isDirty = hasChanges(
-    fromFormValues(toFormValues(original)),
-    fromFormValues(form),
-  );
-  const error = validationError || saveCourse.error?.message;
-
-  const setField = ({
-    target,
-  }: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-    setForm((current) => ({ ...current, [target.name]: target.value }));
-
-  const handleSubmit = (event: SubmitEvent) => {
-    event.preventDefault();
-    const input = fromFormValues(form);
-    const change = original
-      ? { id: original.id, values: getChanges(toCourseInput(original), input) }
-      : { values: input };
-
-    const problem =
-      validateCourse(input) ||
-      (Object.keys(change.values).length === 0 &&
-        t("Change at least one field before saving."));
-    setValidationError(problem || "");
-    if (problem) return;
-
-    saveCourse.mutate(change, {
-      onSuccess: () =>
-        onSaved(
-          original
-            ? t("Course updated successfully.")
-            : t("Course created successfully."),
-        ),
-    });
-  };
+  const state = useRecordForm({
+    original,
+    initialForm: toFormValues(original),
+    toInput: fromFormValues,
+    validate: validateCourse,
+    // As parsed values, so the order prerequisites are ticked in does not
+    // count as a change.
+    toComparable: fromFormValues,
+    mutation: useSaveCourse(),
+    onSuccess: () =>
+      onSaved(
+        original
+          ? t("Course updated successfully.")
+          : t("Course created successfully."),
+      ),
+  });
+  const { form, setForm, setField } = state;
 
   return (
-    <Card className="mb-6 p-5 sm:p-7">
-      <UnsavedChangesGuard isDirty={isDirty} onDirtyChange={onDirtyChange} />
-      <Heading as="h2" size="md" className="mb-5">
-        {original ? t("Edit course") : t("Create a course")}
-      </Heading>
-      <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
-        {options.hasFailed && (
-          <Alert
-            tone="warning"
-            onRetry={options.retry}
-            className="sm:col-span-2"
-          >
-            {t("Some majors, doctors or courses could not be loaded.")}
-          </Alert>
-        )}
+    <RecordForm
+      {...frameProps}
+      state={state}
+      title={original ? t("Edit course") : t("Create a course")}
+      submitLabel={original ? t("Save changes") : t("Create course")}
+    >
+      {options.hasFailed && (
+        <Alert tone="warning" onRetry={options.retry} className="sm:col-span-2">
+          {t("Some majors, doctors or courses could not be loaded.")}
+        </Alert>
+      )}
+      <TextField
+        label={COURSE_LABELS.name}
+        name="name"
+        required
+        value={form.name}
+        onChange={setField}
+        className="sm:col-span-2"
+      />
+      <TextField
+        label={COURSE_LABELS.code}
+        name="code"
+        required
+        value={form.code}
+        onChange={setField}
+      />
+      {(["hours", "requiredHours"] as const).map((name) => (
         <TextField
-          label={t("Course name")}
-          name="name"
-          required
-          value={form.name}
-          onChange={setField}
-          className="sm:col-span-2"
-        />
-        <TextField
-          label={t("Course code")}
-          name="code"
-          required
-          value={form.code}
-          onChange={setField}
-        />
-        <TextField
-          label={t("Credit hours")}
-          name="hours"
+          key={name}
+          label={COURSE_LABELS[name]}
+          name={name}
           type="number"
           min="0"
           required
-          value={form.hours}
+          value={form[name]}
           onChange={setField}
         />
-        <TextField
-          label={t("Required hours")}
-          name="requiredHours"
-          type="number"
-          min="0"
-          required
-          value={form.requiredHours}
-          onChange={setField}
-        />
-        <SelectField
-          label={t("Major")}
-          name="majorId"
-          required
-          placeholder={t("Choose a major")}
-          options={options.majorOptions}
-          value={form.majorId}
-          onChange={setField}
-        />
-        <SelectField
-          label={t("Doctor")}
-          name="doctorId"
-          isOptional
-          placeholder={t("Unassigned")}
-          options={options.doctorOptions}
-          value={form.doctorId}
-          onChange={setField}
-        />
-        <PrerequisitesField
-          options={options.prerequisiteOptions}
-          status={options.prerequisitesStatus}
-          selectedIds={form.prerequisiteIds}
-          onChange={(prerequisiteIds) =>
-            setForm((current) => ({ ...current, prerequisiteIds }))
-          }
-        />
-        {error && (
-          <Alert tone="error" className="sm:col-span-2">
-            {error}
-          </Alert>
-        )}
-        <FormActions
-          submitLabel={original ? t("Save changes") : t("Create course")}
-          savingLabel={t("Saving…")}
-          isSaving={saveCourse.isPending}
-          onCancel={onCancel}
-        />
-      </form>
-    </Card>
+      ))}
+      <SelectField
+        label={COURSE_LABELS.major}
+        name="majorId"
+        required
+        placeholder={t("Choose a major")}
+        options={options.majorOptions}
+        value={form.majorId}
+        onChange={setField}
+      />
+      <SelectField
+        label={COURSE_LABELS.doctor}
+        name="doctorId"
+        isOptional
+        placeholder={NO_DOCTOR_LABEL}
+        options={options.doctorOptions}
+        value={form.doctorId}
+        onChange={setField}
+      />
+      <PrerequisitesField
+        options={options.prerequisiteOptions}
+        status={options.prerequisitesStatus}
+        selectedIds={form.prerequisiteIds}
+        onChange={(prerequisiteIds) =>
+          setForm((current) => ({ ...current, prerequisiteIds }))
+        }
+      />
+    </RecordForm>
   );
 }
 
-interface EditCourseFormProps extends Omit<CourseFormProps, "course"> {
+interface EditCourseFormProps extends RecordFormProps {
   courseId: number;
 }
 

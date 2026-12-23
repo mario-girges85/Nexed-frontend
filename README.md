@@ -42,6 +42,8 @@ Dependencies point one way: `app` → `features` → `shared`. ESLint enforces t
 - **Pages that create, edit and delete** use `useEditorMode`, which asks before replacing a form with unsaved changes.
 - **UI components** such as `Button` accept a `className` for layout only. Add a size or variant to change how they look.
 - **TypeScript** is used everywhere, in strict mode. Components declare their props as an interface.
+- **One source for each fact**: page addresses are in `src/shared/paths.ts`, the app's name in `src/shared/brand.ts`, roles and permissions in `src/features/auth/permissions.ts`, and the backend's field names only in the `*Adapter.ts` and `*Api.ts` files. Forms that create or edit a record use `useRecordForm` with `RecordForm`.
+- **Text** goes through `t("English text")` from `src/shared/i18n/i18n.ts`. Add its Arabic to `src/shared/i18n/ar.ts`; a test fails if one is missing. Use `ms-`/`me-`/`start-`/`end-` classes instead of left and right, so that the layout mirrors.
 
 The dashboard shows sample data from `src/features/dashboard/data/sampleData.ts`.
 

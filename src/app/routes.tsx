@@ -1,3 +1,4 @@
+import { PATHS } from "../shared/paths.ts";
 import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import RequireAccess from "../features/auth/components/RequireAccess.tsx";
@@ -29,23 +30,23 @@ const CourseDetailsPage = lazy(
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/logout" element={<LogoutPage />} />
+      <Route path={PATHS.home} element={<HomePage />} />
+      <Route path={PATHS.login} element={<LoginPage />} />
+      <Route path={PATHS.logout} element={<LogoutPage />} />
       <Route element={<RequireAccess />}>
-        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path={PATHS.dashboard} element={<DashboardPage />} />
       </Route>
       <Route element={<RequireAccess action="users.manage" />}>
-        <Route path="/users" element={<UsersPage />} />
-        <Route path="/users/create" element={<CreateUserPage />} />
-        <Route path="/users/bulk-upload" element={<BulkUsersPage />} />
+        <Route path={PATHS.users} element={<UsersPage />} />
+        <Route path={PATHS.createUser} element={<CreateUserPage />} />
+        <Route path={PATHS.bulkUsers} element={<BulkUsersPage />} />
       </Route>
       <Route element={<RequireAccess action="majors.manage" />}>
-        <Route path="/majors" element={<MajorsPage />} />
+        <Route path={PATHS.majors} element={<MajorsPage />} />
       </Route>
       <Route element={<RequireAccess action="courses.view" />}>
-        <Route path="/courses" element={<CoursesPage />} />
-        <Route path="/courses/:courseId" element={<CourseDetailsPage />} />
+        <Route path={PATHS.courses} element={<CoursesPage />} />
+        <Route path={PATHS.course} element={<CourseDetailsPage />} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

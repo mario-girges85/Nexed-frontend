@@ -1,4 +1,9 @@
 import { t } from "../../../shared/i18n/i18n.ts";
+const EXTENSION = ".xlsx";
+export const TEMPLATE_FILE_NAME = `users_template${EXTENSION}`;
+/** For the `accept` attribute of a file input. */
+export const ACCEPTED_FILES = `${EXTENSION},application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`;
+
 // The hosting platform rejects request bodies over 4.5 MB.
 const MAX_MEGABYTES = 4;
 
@@ -7,7 +12,7 @@ export function getWorkbookProblem({
   name,
   size,
 }: Pick<File, "name" | "size">) {
-  if (!name.toLowerCase().endsWith(".xlsx")) {
+  if (!name.toLowerCase().endsWith(EXTENSION)) {
     return t("{name} is not an Excel workbook. Choose an .xlsx file.", {
       name,
     });

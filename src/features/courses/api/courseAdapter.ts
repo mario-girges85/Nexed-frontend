@@ -1,3 +1,4 @@
+import { type DoctorDto, getDoctorName } from "../../doctors/api/doctorsApi.ts";
 interface Reference {
   id: number;
   name: string;
@@ -17,8 +18,7 @@ export interface CourseDto {
   majorId?: number | null;
   major?: ReferenceDto | null;
   doctorId?: number | null;
-  doctor?:
-    (ReferenceDto & { fullName?: string | null; email?: string | null }) | null;
+  doctor?: DoctorDto | null;
   prerequisites?: ReferenceDto[] | null;
 }
 
@@ -59,23 +59,9 @@ export function toCourse(dto: CourseDto): Course {
     majorId: toNumber(dto.majorId ?? dto.major?.id),
     majorName: dto.major?.name ?? "",
     doctorId: toNumber(dto.doctorId ?? dto.doctor?.id),
-    doctorName:
-      dto.doctor?.name || dto.doctor?.fullName || dto.doctor?.email || "",
+    doctorName: getDoctorName(dto.doctor ?? {}),
     prerequisites,
     prerequisiteIds: sortIds(prerequisites.map(({ id }) => Number(id))),
-  };
-}
-
-export function toCourseInput(course: CourseInput): CourseInput {
-  const { name, code, hours, requiredHours, majorId, doctorId } = course;
-  return {
-    name,
-    code,
-    hours,
-    requiredHours,
-    majorId,
-    doctorId,
-    prerequisiteIds: course.prerequisiteIds,
   };
 }
 

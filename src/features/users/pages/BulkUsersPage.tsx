@@ -1,3 +1,4 @@
+import { PATHS } from "../../../shared/paths.ts";
 import { t } from "../../../shared/i18n/i18n.ts";
 import { useState } from "react";
 import BackLink from "../../../shared/ui/BackLink.tsx";
@@ -6,6 +7,8 @@ import Page from "../../../shared/ui/Page.tsx";
 import BulkUploadForm from "../components/BulkUploadForm.tsx";
 import BulkUploadReport from "../components/BulkUploadReport.tsx";
 import { useUploadBulkUsers } from "../hooks/useUsers.ts";
+
+const TITLE = t("Bulk upload");
 
 function BulkUsersPage() {
   const upload = useUploadBulkUsers();
@@ -17,11 +20,11 @@ function BulkUsersPage() {
   };
 
   return (
-    <Page title={t("Bulk upload")} width="medium">
-      <BackLink to="/users">{t("Back to users")}</BackLink>
+    <Page title={TITLE} width="medium">
+      <BackLink to={PATHS.users}>{t("Back to users")}</BackLink>
       <Page.Header
         eyebrow={t("User management")}
-        title={t("Bulk upload")}
+        title={TITLE}
         description={t(
           "Import multiple users from the Excel template. The report will show which rows were accepted and which need attention.",
         )}
