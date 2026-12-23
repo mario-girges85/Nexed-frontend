@@ -78,7 +78,6 @@ export async function createUser(user: NewUser) {
 
 export function downloadBulkUsersTemplate() {
   return httpClient.request<Blob>("/init/bulkusersdownload", {
-    auth: false,
     responseType: "blob",
     errorMessage: "Unable to download the user template.",
   });

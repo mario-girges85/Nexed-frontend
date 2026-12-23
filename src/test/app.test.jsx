@@ -37,6 +37,26 @@ describe("access", () => {
     expect(window.location.pathname).toBe("/majors");
   });
 
+  it("sends signed-out visitors from the dashboard to login", async () => {
+    installFakeApi({ handlers: signedOut });
+    await openApp("/dashboard");
+    expect(await field("Email address")).toBeTruthy();
+    expect(window.location.pathname).toBe("/login");
+  });
+
+  it("sends signed-in users away from the login page", async () => {
+    installFakeApi();
+    await openApp("/login");
+    expect(await screen.findByText("Welcome, Ann")).toBeTruthy();
+    expect(window.location.pathname).toBe("/");
+  });
+
+  it("recognises a role whatever its letter case", async () => {
+    installFakeApi({ role: "Admin" });
+    await openApp("/majors");
+    expect(await screen.findByText("All majors")).toBeTruthy();
+  });
+
   it("blocks pages and hides controls a role may not use", async () => {
     installFakeApi({ role: "student" });
     await openApp("/users");
@@ -134,5 +154,27 @@ describe("courses", () => {
     expect(
       await screen.findByText("Course updated successfully."),
     ).toBeTruthy();
+  });
+});
+
+describe("users", () => {
+  it("downloads the bulk template as the signed-in user", async () => {
+    const api = installFakeApi();
+    URL.createObjectURL = vi.fn(() => "blob:template");
+    URL.revokeObjectURL = vi.fn();
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockReturnValue();
+    const user = await openApp("/users/bulk-upload");
+    await user.click(await button("Download Excel template"));
+    // The fake API answers 401 unless the access token was sent.
+    await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalledOnce());
+    expect(api.count("GET /init/bulkusersdownload")).toBe(1);
+  });
+
+  it("shows a user's initial when they have no picture", async () => {
+    installFakeApi();
+    await openApp("/");
+    const trigger = await button("Open profile menu");
+    await waitFor(() => expect(trigger.textContent).toBe("A"));
+    expect(within(trigger).queryByRole("img")).toBeNull();
   });
 });

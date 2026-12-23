@@ -40,7 +40,8 @@ export function toUser(dto: UserDto): User {
     id: dto.id,
     name: dto.name ?? "",
     email: dto.email ?? "",
-    role: dto.role ?? "",
+    // Permissions compare roles exactly, so do not depend on the API's casing.
+    role: dto.role?.toLowerCase() ?? "",
     phone: dto.phonenumber ?? "",
     gender: dto.gender ?? "",
     avatarUrl: dto.profil_image ?? "",
