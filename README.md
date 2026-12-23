@@ -56,3 +56,11 @@ The dashboard shows sample data from `src/features/dashboard/data/sampleData.ts`
 - `npm run typecheck` checks the TypeScript files.
 - `npm test` runs the tests.
 - `npm run format` formats the code with Prettier.
+
+## Deployment
+
+Pushing or merging does not deploy: `vercel.json` turns off Vercel's automatic deployments, previews included. To deploy the code you have checked out:
+
+- `npx vercel link` connects the folder to the Vercel project, once per computer.
+- `npx vercel` creates a preview deployment.
+- `npx vercel --prod` updates the live site. Run it on an up-to-date `main` with no local changes.
