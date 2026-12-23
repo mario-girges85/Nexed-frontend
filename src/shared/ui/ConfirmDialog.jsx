@@ -1,0 +1,56 @@
+import { useEffect, useId, useRef } from "react";
+import Alert from "./Alert.jsx";
+import { Button } from "./material.js";
+
+/** Mount it to ask; unmount it to dismiss. Failures stay visible inside it. */
+function ConfirmDialog({
+  title,
+  message,
+  confirmLabel,
+  pendingLabel,
+  isPending,
+  error,
+  onConfirm,
+  onCancel,
+}) {
+  const dialogRef = useRef(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        if (!isPending) onCancel();
+      }}
+      className="w-full max-w-md rounded-2xl p-6 shadow-xl backdrop:bg-slate-900/40"
+    >
+      <h2 id={titleId} className="text-lg font-semibold text-slate-900">
+        {title}
+      </h2>
+      <p className="mt-2 text-sm text-slate-600">{message}</p>
+      {error && (
+        <Alert tone="error" className="mt-4">
+          {error.message}
+        </Alert>
+      )}
+      <div className="mt-6 flex justify-end gap-2">
+        <Button variant="text" onClick={onCancel} disabled={isPending}>
+          Cancel
+        </Button>
+        <Button color="red" onClick={onConfirm} disabled={isPending}>
+          {isPending ? pendingLabel : confirmLabel}
+        </Button>
+      </div>
+    </dialog>
+  );
+}
+
+export default ConfirmDialog;

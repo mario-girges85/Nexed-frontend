@@ -1,0 +1,153 @@
+import { useState } from "react";
+import { getChanges } from "../../../shared/lib/getChanges.ts";
+import Alert from "../../../shared/ui/Alert.jsx";
+import FormActions from "../../../shared/ui/FormActions.jsx";
+import { SelectField, TextField } from "../../../shared/ui/FormField.jsx";
+import { Card, Typography } from "../../../shared/ui/material.js";
+import QueryBoundary from "../../../shared/ui/QueryBoundary.jsx";
+import { toCourseInput } from "../api/courseAdapter.ts";
+import { useCourseFormOptions } from "../hooks/useCourseFormOptions.js";
+import { useCourse, useSaveCourse } from "../hooks/useCourses.js";
+import { fromFormValues, toFormValues, validateCourse } from "./courseForm.js";
+import PrerequisitesField from "./PrerequisitesField.jsx";
+
+/** Edits `course`, or creates a new one when it is null. */
+function CourseForm({ course, onSaved, onCancel }) {
+  // Compare with what the user started from, even if `course` is refetched.
+  const [original] = useState(course);
+  const [form, setForm] = useState(() => toFormValues(course));
+  const [validationError, setValidationError] = useState("");
+  const options = useCourseFormOptions(original);
+  const saveCourse = useSaveCourse();
+  const error = validationError || saveCourse.error?.message;
+
+  const setField = ({ target }) =>
+    setForm((current) => ({ ...current, [target.name]: target.value }));
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const input = fromFormValues(form);
+    const values = original
+      ? getChanges(toCourseInput(original), input)
+      : input;
+
+    const problem =
+      validateCourse(input) ||
+      (Object.keys(values).length === 0 &&
+        "Change at least one field before saving.");
+    setValidationError(problem || "");
+    if (problem) return;
+
+    saveCourse.mutate(
+      { id: original?.id, values },
+      {
+        onSuccess: () =>
+          onSaved(`Course ${original ? "updated" : "created"} successfully.`),
+      },
+    );
+  };
+
+  return (
+    <Card className="mb-6 p-5 sm:p-7">
+      <Typography as="h2" variant="h5" color="blue-gray" className="mb-5">
+        {original ? "Edit course" : "Create a course"}
+      </Typography>
+      <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+        {options.hasFailed && (
+          <Alert
+            tone="warning"
+            onRetry={options.retry}
+            className="sm:col-span-2"
+          >
+            Some majors, doctors or courses could not be loaded.
+          </Alert>
+        )}
+        <TextField
+          label="Course name"
+          name="name"
+          required
+          value={form.name}
+          onChange={setField}
+          className="sm:col-span-2"
+        />
+        <TextField
+          label="Course code"
+          name="code"
+          required
+          value={form.code}
+          onChange={setField}
+        />
+        <TextField
+          label="Credit hours"
+          name="hours"
+          type="number"
+          min="0"
+          required
+          value={form.hours}
+          onChange={setField}
+        />
+        <TextField
+          label="Required hours"
+          name="requiredHours"
+          type="number"
+          min="0"
+          required
+          value={form.requiredHours}
+          onChange={setField}
+        />
+        <SelectField
+          label="Major"
+          name="majorId"
+          required
+          placeholder="Choose a major"
+          options={options.majorOptions}
+          value={form.majorId}
+          onChange={setField}
+        />
+        <SelectField
+          label="Doctor"
+          name="doctorId"
+          isOptional
+          placeholder="Unassigned"
+          options={options.doctorOptions}
+          value={form.doctorId}
+          onChange={setField}
+        />
+        <PrerequisitesField
+          options={options.prerequisiteOptions}
+          selectedIds={form.prerequisiteIds}
+          onChange={(prerequisiteIds) =>
+            setForm((current) => ({ ...current, prerequisiteIds }))
+          }
+        />
+        {error && (
+          <Alert tone="error" className="sm:col-span-2">
+            {error}
+          </Alert>
+        )}
+        <FormActions
+          submitLabel={original ? "Save changes" : "Create course"}
+          savingLabel="Saving…"
+          isSaving={saveCourse.isPending}
+          onCancel={onCancel}
+        />
+      </form>
+    </Card>
+  );
+}
+
+/** Loads the full course first, because list entries may omit fields. */
+export function EditCourseForm({ courseId, onSaved, onCancel }) {
+  const courseQuery = useCourse(courseId);
+  return (
+    <div className="mb-6">
+      <QueryBoundary query={courseQuery} loadingLabel="Loading course…">
+        {(course) => (
+          <CourseForm course={course} onSaved={onSaved} onCancel={onCancel} />
+        )}
+      </QueryBoundary>
+    </div>
+  );
+}
+
+export default CourseForm;

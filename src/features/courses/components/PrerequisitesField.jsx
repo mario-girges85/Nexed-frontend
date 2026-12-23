@@ -1,0 +1,43 @@
+function PrerequisitesField({ options, selectedIds, onChange }) {
+  const toggle = (id) =>
+    onChange(
+      selectedIds.includes(id)
+        ? selectedIds.filter((selectedId) => selectedId !== id)
+        : [...selectedIds, id],
+    );
+
+  return (
+    <fieldset className="text-sm font-medium text-slate-700">
+      <legend>
+        Prerequisites{" "}
+        <span className="font-normal text-slate-500">
+          (optional, select any courses)
+        </span>
+      </legend>
+      <div className="mt-1.5 max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-300 bg-white p-2">
+        {options.map(({ value, label }) => (
+          <label
+            key={value}
+            className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 font-normal hover:bg-blue-50"
+          >
+            <input
+              type="checkbox"
+              checked={selectedIds.includes(value)}
+              onChange={() => toggle(value)}
+              className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+            />
+            <span className="text-slate-800">{label}</span>
+            <span className="ml-auto text-xs text-slate-500">#{value}</span>
+          </label>
+        ))}
+        {options.length === 0 && (
+          <p className="px-2 py-3 font-normal text-slate-500">
+            No other courses are available yet.
+          </p>
+        )}
+      </div>
+    </fieldset>
+  );
+}
+
+export default PrerequisitesField;

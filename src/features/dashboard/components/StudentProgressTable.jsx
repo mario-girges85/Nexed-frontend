@@ -1,0 +1,87 @@
+import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
+
+const STATUS_STYLES = {
+  "Honor Roll": "bg-indigo-50 text-indigo-700",
+  Active: "bg-emerald-50 text-emerald-700",
+  "Needs Review": "bg-amber-50 text-amber-700",
+};
+
+function StudentProgressTable({ students }) {
+  return (
+    <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h2 className="text-base font-bold text-slate-900">
+            Student Progress Overview
+          </h2>
+          <p className="text-xs text-slate-500">
+            Recent term coursework completion and standing
+          </p>
+        </div>
+        <button className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">
+          Export CSV
+        </button>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-100">
+              <th className="py-3 px-6 font-semibold">Student</th>
+              <th className="py-3 px-6 font-semibold">Grade Level</th>
+              <th className="py-3 px-6 font-semibold">Primary Track</th>
+              <th className="py-3 px-6 font-semibold">Course Progress</th>
+              <th className="py-3 px-6 font-semibold">Status</th>
+              <th className="py-3 px-6">
+                <span className="sr-only">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100 text-sm">
+            {students.map((student) => (
+              <tr key={student.id} className="hover:bg-slate-50/70 transition">
+                <td className="py-3.5 px-6">
+                  <p className="font-semibold text-slate-900">{student.name}</p>
+                  <p className="text-xs text-slate-400">{student.id}</p>
+                </td>
+                <td className="py-3.5 px-6 text-slate-600">{student.grade}</td>
+                <td className="py-3.5 px-6 text-slate-600">{student.course}</td>
+                <td className="py-3.5 px-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-24 h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-indigo-600 rounded-full"
+                        style={{ width: `${student.progress}%` }}
+                      />
+                    </div>
+                    <span className="text-xs font-semibold text-slate-700">
+                      {student.progress}%
+                    </span>
+                  </div>
+                </td>
+                <td className="py-3.5 px-6">
+                  <span
+                    className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold ${STATUS_STYLES[student.status]}`}
+                  >
+                    {student.status}
+                  </span>
+                </td>
+                <td className="py-3.5 px-6 text-right">
+                  <button
+                    type="button"
+                    aria-label={`More options for ${student.name}`}
+                    className="p-1 text-slate-400 hover:text-slate-700 rounded"
+                  >
+                    <EllipsisVerticalIcon className="w-4 h-4" />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export default StudentProgressTable;

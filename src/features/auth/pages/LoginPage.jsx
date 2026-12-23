@@ -1,38 +1,35 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Button, Typography } from "@material-tailwind/react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeftIcon,
   EyeIcon,
   EyeSlashIcon,
 } from "@heroicons/react/24/outline";
-import { loginUser } from "../api/authApi.js";
+import { useMutation } from "@tanstack/react-query";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import nexedLogo from "../../../shared/assets/brand/logo.svg";
+import Alert from "../../../shared/ui/Alert.jsx";
+import { Button, Typography } from "../../../shared/ui/material.js";
+import { useAuth } from "../hooks/useAuth.js";
 
 function LoginPage() {
-  const navigate = useNavigate();
+  const { isAuthenticated, login } = useAuth();
+  const { state } = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const loginMutation = useMutation({ mutationFn: login });
 
-  const handleSubmit = async (event) => {
+  useEffect(() => {
+    document.title = "Log in | Nexed Edu";
+  }, []);
+
+  const handleSubmit = (event) => {
     event.preventDefault();
-    setError("");
-    setSuccess("");
-    setIsSubmitting(true);
-
-    try {
-      await loginUser({ email: email.trim(), password });
-      navigate("/", { replace: true });
-    } catch (loginError) {
-      setError(loginError.message || "Something went wrong. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
+    loginMutation.mutate({ email: email.trim(), password });
   };
+
+  // Covers both a successful login and visiting while already signed in.
+  if (isAuthenticated) return <Navigate to={state?.from ?? "/"} replace />;
 
   return (
     <main className="relative isolate flex min-h-[calc(100vh-5rem)] items-center overflow-hidden bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
@@ -139,31 +136,18 @@ function LoginPage() {
               </div>
             </div>
 
-            {error && (
-              <p
-                role="alert"
-                className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"
-              >
-                {error}
-              </p>
-            )}
-            {success && (
-              <p
-                role="status"
-                className="rounded-xl bg-green-50 px-4 py-3 text-sm text-green-700"
-              >
-                {success}
-              </p>
+            {loginMutation.isError && (
+              <Alert tone="error">{loginMutation.error.message}</Alert>
             )}
 
             <Button
               type="submit"
               color="blue"
               fullWidth
-              disabled={isSubmitting}
+              disabled={loginMutation.isPending}
               className="rounded-xl py-3 text-sm font-semibold normal-case shadow-md shadow-blue-500/20"
             >
-              {isSubmitting ? "Signing in…" : "Sign in"}
+              {loginMutation.isPending ? "Signing in…" : "Sign in"}
             </Button>
           </form>
         </section>
