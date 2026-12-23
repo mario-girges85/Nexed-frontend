@@ -41,9 +41,9 @@ Dependencies point one way: `app` → `features` → `shared`. ESLint enforces t
 - **Lists** that are fully loaded use `useSearchableList`, which keeps the search text and page number in the address.
 - **Pages that create, edit and delete** use `useEditorMode`, which asks before replacing a form with unsaved changes.
 - **UI components** such as `Button` accept a `className` for layout only. Add a size or variant to change how they look.
-- **TypeScript** is being adopted gradually. API, session and helper modules are `.ts`; write new non-component modules in TypeScript.
+- **TypeScript** is used everywhere, in strict mode. Components declare their props as an interface.
 
-The dashboard shows sample data from `src/features/dashboard/data/sampleData.js`.
+The dashboard shows sample data from `src/features/dashboard/data/sampleData.ts`.
 
 ## Available scripts
 

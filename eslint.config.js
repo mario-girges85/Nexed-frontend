@@ -15,7 +15,7 @@ const restrictImports = (...patterns) => ({
 export default defineConfig([
   globalIgnores(["dist"]),
   {
-    files: ["**/*.{js,jsx,ts}"],
+    files: ["**/*.{js,ts,tsx}"],
     extends: [
       js.configs.recommended,
       reactHooks.configs.flat.recommended,
@@ -26,7 +26,7 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
-  { files: ["**/*.ts"], extends: [tseslint.configs.recommended] },
+  { files: ["**/*.{ts,tsx}"], extends: [tseslint.configs.recommended] },
   {
     files: ["src/features/**"],
     rules: restrictImports(notFrom("app", "Features must not depend on app.")),

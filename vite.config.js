@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   test: {
     environment: "jsdom",
-    setupFiles: "./src/test/setup.js",
+    setupFiles: "./src/test/setup.ts",
     env: { VITE_API_BASE_URL: "http://api.test" },
     restoreMocks: true,
     unstubGlobals: true,

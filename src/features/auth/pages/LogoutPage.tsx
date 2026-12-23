@@ -1,0 +1,24 @@
+import { useEffect } from "react";
+import { Navigate } from "react-router-dom";
+import LoadingState from "../../../shared/ui/LoadingState.tsx";
+import Page from "../../../shared/ui/Page.tsx";
+import { useAuth } from "../hooks/useAuth.ts";
+
+/** Signing out is a navigation, so unsaved forms can ask before it happens. */
+function LogoutPage() {
+  const { status, logout } = useAuth();
+
+  useEffect(() => {
+    if (status === "authenticated") logout();
+  }, [status, logout]);
+
+  if (status === "anonymous" || status === "unreachable")
+    return <Navigate to="/login" replace />;
+  return (
+    <Page title="Signing out">
+      <LoadingState label="Signing out…" />
+    </Page>
+  );
+}
+
+export default LogoutPage;
