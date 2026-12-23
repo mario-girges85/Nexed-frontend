@@ -15,7 +15,7 @@ function StatCard({ stat }: StatCardProps) {
         </div>
         <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
           <ArrowTrendingUpIcon className="w-3 h-3" />
-          {stat.change}
+          <bdi dir="auto">{stat.change}</bdi>
         </span>
       </div>
       <div className="mt-4">

@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { useEffect } from "react";
 import { useFlashNotice } from "../../../shared/hooks/useFlashNotice.ts";
 import Alert from "../../../shared/ui/Alert.tsx";
@@ -30,13 +31,13 @@ function UsersPage() {
   };
 
   return (
-    <Page title="Users">
+    <Page title={t("Users")}>
       {notice && (
         <Alert tone="success" className="mb-5">
           {notice}
         </Alert>
       )}
-      <QueryBoundary query={usersQuery} loadingLabel="Loading users…">
+      <QueryBoundary query={usersQuery} loadingLabel={t("Loading users…")}>
         {({ users, pagination }) => (
           <UsersTable
             users={users}

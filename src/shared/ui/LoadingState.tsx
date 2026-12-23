@@ -1,8 +1,9 @@
+import { t } from "../i18n/i18n.ts";
 interface LoadingStateProps {
   label?: string;
 }
 
-function LoadingState({ label = "Loading…" }: LoadingStateProps) {
+function LoadingState({ label = t("Loading…") }: LoadingStateProps) {
   return (
     <div
       role="status"

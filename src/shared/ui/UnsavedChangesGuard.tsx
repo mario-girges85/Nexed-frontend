@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.ts";
 import { useEffect } from "react";
 import { useBlocker } from "react-router-dom";
 import DiscardChangesDialog from "./DiscardChangesDialog.tsx";
@@ -37,8 +38,8 @@ function UnsavedChangesGuard({
   if (blocker.state !== "blocked") return null;
   return (
     <DiscardChangesDialog
-      title="Leave without saving?"
-      confirmLabel="Leave page"
+      title={t("Leave without saving?")}
+      confirmLabel={t("Leave page")}
       onConfirm={() => blocker.proceed()}
       onCancel={() => blocker.reset()}
     />

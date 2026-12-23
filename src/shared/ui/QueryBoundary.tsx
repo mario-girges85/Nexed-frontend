@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.ts";
 import type { UseQueryResult } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import Alert from "./Alert.tsx";
@@ -27,7 +28,9 @@ function QueryBoundary<T>({
     <>
       {query.isRefetchError && (
         <Alert tone="error" className="mb-4" onRetry={() => query.refetch()}>
-          This may be out of date. {query.error.message}
+          {t("This may be out of date. {reason}", {
+            reason: query.error.message,
+          })}
         </Alert>
       )}
       {children(query.data)}

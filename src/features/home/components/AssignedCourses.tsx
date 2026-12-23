@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import type { Course } from "../../courses/api/courseAdapter.ts";
 import { Link } from "react-router-dom";
 import CourseCard from "../../courses/components/CourseCard.tsx";
@@ -15,17 +16,17 @@ function AssignedCourses({ courses }: AssignedCoursesProps) {
             id="staff-courses-heading"
             className="text-xl font-semibold text-slate-900"
           >
-            Your courses
+            {t("Your courses")}
           </h2>
           <p className="mt-1 text-sm text-slate-600">
-            Courses assigned to you.
+            {t("Courses assigned to you.")}
           </p>
         </div>
         <Link
           to="/courses"
           className="text-sm font-medium text-blue-800 hover:text-blue-900"
         >
-          Browse all courses →
+          {t("Browse all courses →")}
         </Link>
       </div>
       {courses.length ? (
@@ -36,7 +37,7 @@ function AssignedCourses({ courses }: AssignedCoursesProps) {
         </div>
       ) : (
         <p className="rounded-2xl bg-slate-50 p-5 text-sm text-slate-600">
-          No courses are assigned to you yet.
+          {t("No courses are assigned to you yet.")}
         </p>
       )}
     </section>

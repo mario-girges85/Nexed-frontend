@@ -1,7 +1,8 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 const EMPTY_MESSAGES = {
-  pending: "Loading courses…",
-  error: "Courses could not be loaded.",
-  success: "No other courses are available yet.",
+  pending: t("Loading courses…"),
+  error: t("Courses could not be loaded."),
+  success: t("No other courses are available yet."),
 };
 
 interface PrerequisitesFieldProps {
@@ -27,9 +28,9 @@ function PrerequisitesField({
   return (
     <fieldset className="text-sm font-medium text-slate-700">
       <legend>
-        Prerequisites{" "}
+        {t("Prerequisites")}{" "}
         <span className="font-normal text-slate-500">
-          (optional, select any courses)
+          {t("(optional, select any courses)")}
         </span>
       </legend>
       <div className="mt-1.5 max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-300 bg-white p-2">
@@ -57,11 +58,11 @@ function PrerequisitesField({
                 {label}
                 {isDependent && (
                   <span className="block text-xs text-slate-500">
-                    Already requires this course
+                    {t("Already requires this course")}
                   </span>
                 )}
               </span>
-              <span className="ml-auto text-xs text-slate-500">#{value}</span>
+              <span className="ms-auto text-xs text-slate-500">#{value}</span>
             </label>
           );
         })}

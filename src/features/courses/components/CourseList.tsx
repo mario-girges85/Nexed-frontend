@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import type { ReactNode } from "react";
 import type { Course } from "../api/courseAdapter.ts";
 import { useSearchableList } from "../../../shared/hooks/useSearchableList.ts";
@@ -37,19 +38,19 @@ function CourseList({ courses, onEdit, onDelete }: CourseListProps) {
   const list = useSearchableList(courses, getSearchValues);
 
   if (courses.length === 0) {
-    return <EmptyMessage>No courses have been added yet.</EmptyMessage>;
+    return <EmptyMessage>{t("No courses have been added yet.")}</EmptyMessage>;
   }
   return (
     <>
       <div className="mb-5 flex justify-end">
         <SearchField
-          label="Search courses"
+          label={t("Search courses")}
           value={list.search}
           onChange={list.setSearch}
         />
       </div>
       {list.visibleItems.length === 0 && (
-        <EmptyMessage>No courses match your search.</EmptyMessage>
+        <EmptyMessage>{t("No courses match your search.")}</EmptyMessage>
       )}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.visibleItems.map((course) => (

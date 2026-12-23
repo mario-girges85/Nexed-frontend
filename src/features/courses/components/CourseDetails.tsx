@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import type { ReactNode } from "react";
 import type { Course } from "../api/courseAdapter.ts";
 import { AcademicCapIcon } from "@heroicons/react/24/outline";
@@ -8,19 +9,22 @@ const FACTS: {
   label: string;
   getValue: (course: Course) => string | number | null;
 }[] = [
-  { label: "Course code", getValue: ({ code }) => code },
-  { label: "Major", getValue: ({ majorName }) => majorName },
+  { label: t("Course code"), getValue: ({ code }) => code },
+  { label: t("Major"), getValue: ({ majorName }) => majorName },
   {
-    label: "Doctor",
+    label: t("Doctor"),
     getValue: ({ doctorName, doctorId }) =>
-      doctorName || (doctorId === null ? "Unassigned" : `#${doctorId}`),
+      doctorName || (doctorId === null ? t("Unassigned") : `#${doctorId}`),
   },
-  { label: "Credit hours", getValue: ({ hours }) => hours },
-  { label: "Required hours", getValue: ({ requiredHours }) => requiredHours },
+  { label: t("Credit hours"), getValue: ({ hours }) => hours },
   {
-    label: "Prerequisites",
+    label: t("Required hours"),
+    getValue: ({ requiredHours }) => requiredHours,
+  },
+  {
+    label: t("Prerequisites"),
     getValue: ({ prerequisites }) =>
-      prerequisites.map(({ name }) => name).join(", ") || "None",
+      prerequisites.map(({ name }) => name).join(", ") || t("None"),
   },
 ];
 
@@ -40,7 +44,9 @@ function CourseDetails({ course, actions }: CourseDetailsProps) {
           <Heading as="h2" size="lg">
             {course.name}
           </Heading>
-          <p className="mt-1 leading-relaxed">Course #{course.id}</p>
+          <p className="mt-1 leading-relaxed">
+            {t("Course #{id}", { id: course.id })}
+          </p>
         </div>
       </div>
       <dl className="mt-8 grid gap-5 border-t border-slate-100 pt-6 sm:grid-cols-2">

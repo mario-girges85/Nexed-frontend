@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import type { ReactNode } from "react";
 import type { User } from "../../users/api/userAdapter.ts";
 const OPTIONAL_FACTS: {
@@ -5,8 +6,8 @@ const OPTIONAL_FACTS: {
   key: "phone" | "gender";
   className?: string;
 }[] = [
-  { label: "Phone", key: "phone" },
-  { label: "Gender", key: "gender", className: "capitalize" },
+  { label: t("Phone"), key: "phone" },
+  { label: t("Gender"), key: "gender", className: "capitalize" },
 ];
 
 interface FactProps {
@@ -37,29 +38,31 @@ function AccountDetails({ user, children }: AccountDetailsProps) {
   return (
     <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
-        Your account
+        {t("Your account")}
       </p>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="wrap-anywhere text-3xl font-semibold text-slate-900">
-            Welcome, {user.name}
+            {t("Welcome, {name}", { name: user.name })}
           </h1>
-          <p className="mt-2 text-slate-600">Your Nexed Edu profile details.</p>
+          <p className="mt-2 text-slate-600">
+            {t("Your Nexed Edu profile details.")}
+          </p>
         </div>
         <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-medium capitalize text-blue-800">
-          {user.role}
+          {t(user.role)}
         </span>
       </div>
 
       <dl className="mt-8 grid gap-4 sm:grid-cols-2">
-        <Fact label="Full name">{user.name}</Fact>
-        <Fact label="Email" className="break-all">
+        <Fact label={t("Full name")}>{user.name}</Fact>
+        <Fact label={t("Email")} className="break-all">
           {user.email}
         </Fact>
         {OPTIONAL_FACTS.filter(({ key }) => user[key]).map(
           ({ label, key, className }) => (
             <Fact key={key} label={label} className={className}>
-              {user[key]}
+              {t(user[key])}
             </Fact>
           ),
         )}

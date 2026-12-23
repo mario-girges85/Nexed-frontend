@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import Alert from "../../../shared/ui/Alert.tsx";
 import LinkButton from "../../../shared/ui/LinkButton.tsx";
 import LoadingState from "../../../shared/ui/LoadingState.tsx";
@@ -11,7 +12,7 @@ import AssignedCourses from "../components/AssignedCourses.tsx";
 function Account() {
   const userQuery = useCurrentUser();
   return (
-    <QueryBoundary query={userQuery} loadingLabel="Loading your account…">
+    <QueryBoundary query={userQuery} loadingLabel={t("Loading your account…")}>
       {(user) => (
         <AccountDetails user={user}>
           {user.role === "staff" && (
@@ -30,13 +31,13 @@ function Welcome() {
         Nexed Edu
       </p>
       <h1 className="mt-3 text-3xl font-semibold text-slate-900">
-        Welcome to your learning space
+        {t("Welcome to your learning space")}
       </h1>
       <p className="mb-6 mt-3 text-slate-600">
-        Log in to see your account details.
+        {t("Log in to see your account details.")}
       </p>
       <LinkButton to="/login" variant="primary">
-        Log in
+        {t("Log in")}
       </LinkButton>
     </section>
   );
@@ -48,11 +49,11 @@ function HomeContent() {
     case "authenticated":
       return <Account />;
     case "restoring":
-      return <LoadingState label="Loading your account…" />;
+      return <LoadingState label={t("Loading your account…")} />;
     case "unreachable":
       return (
         <Alert tone="error" onRetry={retry}>
-          Could not reach the server to check your session.
+          {t("Could not reach the server to check your session.")}
         </Alert>
       );
     default:

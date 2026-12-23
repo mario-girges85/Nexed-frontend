@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.ts";
 import Button from "./Button.tsx";
 
 interface FormActionsProps {
@@ -21,7 +22,7 @@ function FormActions({
         onClick={onCancel}
         disabled={isSaving}
       >
-        Cancel
+        {t("Cancel")}
       </Button>
       <Button type="submit" disabled={isSaving}>
         {isSaving ? savingLabel : submitLabel}

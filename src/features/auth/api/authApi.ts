@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { ApiError } from "../../../shared/api/ApiError.ts";
 import { httpClient } from "../../../shared/api/client.ts";
 import { createSession } from "../session.ts";
@@ -9,9 +10,12 @@ interface TokenResponse {
 function readAccessToken(payload: TokenResponse | null): string {
   const token = payload?.access_token;
   if (typeof token !== "string" || !token) {
-    throw new ApiError("The server response did not include an access token.", {
-      code: "invalid_response",
-    });
+    throw new ApiError(
+      t("The server response did not include an access token."),
+      {
+        code: "invalid_response",
+      },
+    );
   }
   return token;
 }
@@ -45,7 +49,7 @@ export async function login(credentials: { email: string; password: string }) {
       auth: false,
       credentials: "include",
       json: credentials,
-      errorMessage: "Unable to log in. Please try again.",
+      errorMessage: t("Unable to log in. Please try again."),
     },
   );
   session.start(readAccessToken(payload));

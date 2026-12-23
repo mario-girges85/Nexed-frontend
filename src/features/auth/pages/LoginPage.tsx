@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { type SubmitEvent, useState } from "react";
 import {
   ArrowLeftIcon,
@@ -17,7 +18,7 @@ import { useAuth } from "../hooks/useAuth.ts";
 
 function LoginForm() {
   const { login } = useAuth();
-  const mainProps = usePageMain("Log in");
+  const mainProps = usePageMain(t("Log in"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -35,7 +36,7 @@ function LoginForm() {
     >
       <div
         aria-hidden="true"
-        className="absolute -right-32 -top-40 -z-10 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl"
+        className="absolute -end-32 -top-40 -z-10 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl"
       />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <section className="hidden lg:block">
@@ -48,10 +49,10 @@ function LoginForm() {
             Nexed Edu
           </p>
           <h1 className="max-w-lg text-5xl font-semibold leading-tight text-slate-900">
-            Keep learning. Keep moving forward.
+            {t("Keep learning. Keep moving forward.")}
           </h1>
           <p className="mt-6 max-w-md text-lg leading-8 text-slate-600">
-            Sign in to continue to your learning space.
+            {t("Sign in to continue to your learning space.")}
           </p>
         </section>
 
@@ -60,8 +61,8 @@ function LoginForm() {
             to="/"
             className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-900"
           >
-            <ArrowLeftIcon className="h-4 w-4" />
-            Back to home
+            <ArrowLeftIcon className="h-4 w-4 rtl:rotate-180" />
+            {t("Back to home")}
           </Link>
 
           <img
@@ -70,10 +71,10 @@ function LoginForm() {
             className="mb-6 h-14 w-20 object-contain lg:hidden"
           />
           <Heading as="h2" size="xl">
-            Welcome back
+            {t("Welcome back")}
           </Heading>
           <p className="mt-2 text-sm leading-6 text-slate-500">
-            Enter your email and password to sign in.
+            {t("Enter your email and password to sign in.")}
           </p>
 
           <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
@@ -82,7 +83,7 @@ function LoginForm() {
                 htmlFor="email"
                 className="mb-2 block text-sm font-medium text-slate-700"
               >
-                Email address
+                {t("Email address")}
               </label>
               <input
                 id="email"
@@ -102,7 +103,7 @@ function LoginForm() {
                 htmlFor="password"
                 className="mb-2 block text-sm font-medium text-slate-700"
               >
-                Password
+                {t("Password")}
               </label>
               <div className="relative">
                 <input
@@ -113,14 +114,16 @@ function LoginForm() {
                   required
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  placeholder="Enter your password"
-                  className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-sm text-slate-900 outline-hidden transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                  placeholder={t("Enter your password")}
+                  className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pe-12 text-sm text-slate-900 outline-hidden transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
                 />
                 <button
                   type="button"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={
+                    showPassword ? t("Hide password") : t("Show password")
+                  }
                   onClick={() => setShowPassword((visible) => !visible)}
-                  className="absolute inset-y-0 right-0 flex items-center px-4 text-slate-500 transition hover:text-slate-700"
+                  className="absolute inset-y-0 end-0 flex items-center px-4 text-slate-500 transition hover:text-slate-700"
                 >
                   {showPassword ? (
                     <EyeSlashIcon className="h-5 w-5" />
@@ -141,7 +144,7 @@ function LoginForm() {
               size="form"
               disabled={loginMutation.isPending}
             >
-              {loginMutation.isPending ? "Signing in…" : "Sign in"}
+              {loginMutation.isPending ? t("Signing in…") : t("Sign in")}
             </Button>
           </form>
         </section>
@@ -160,8 +163,8 @@ function LoginPage() {
   }
   if (status === "restoring") {
     return (
-      <Page title="Log in">
-        <LoadingState label="Checking your session…" />
+      <Page title={t("Log in")}>
+        <LoadingState label={t("Checking your session…")} />
       </Page>
     );
   }

@@ -1,3 +1,4 @@
+import { formatCount, t } from "../../../shared/i18n/i18n.ts";
 import type { Course } from "../api/courseAdapter.ts";
 import {
   AcademicCapIcon,
@@ -38,12 +39,14 @@ function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
           {course.name}
         </h2>
         <p className="wrap-anywhere mt-2 min-h-6 text-sm text-gray-700">
-          {course.majorName || "Academic course"}
+          {course.majorName || t("Academic course")}
         </p>
         <div className="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-sm text-slate-600">
           <ClockIcon className="h-4 w-4 text-blue-800" />
-          {course.hours ?? 0} credit hours
-          <span className="ml-auto font-medium text-blue-800">Details →</span>
+          {formatCount(course.hours ?? 0, "credit hour")}
+          <span className="ms-auto font-medium text-blue-800">
+            {t("Details →")}
+          </span>
         </div>
       </Link>
       {(onEdit || onDelete) && (
@@ -52,11 +55,11 @@ function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
             <Button
               variant="text"
               size="sm"
-              aria-label={`Edit ${course.name}`}
+              aria-label={t("Edit {name}", { name: course.name })}
               onClick={() => onEdit(course)}
               className="flex items-center gap-1"
             >
-              <PencilSquareIcon className="h-4 w-4" /> Edit
+              <PencilSquareIcon className="h-4 w-4" /> {t("Edit")}
             </Button>
           )}
           {onDelete && (
@@ -64,11 +67,11 @@ function CourseCard({ course, onEdit, onDelete }: CourseCardProps) {
               variant="text"
               color="red"
               size="sm"
-              aria-label={`Delete ${course.name}`}
+              aria-label={t("Delete {name}", { name: course.name })}
               onClick={() => onDelete(course)}
               className="flex items-center gap-1"
             >
-              <TrashIcon className="h-4 w-4" /> Delete
+              <TrashIcon className="h-4 w-4" /> {t("Delete")}
             </Button>
           )}
         </div>

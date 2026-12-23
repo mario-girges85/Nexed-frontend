@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { useState } from "react";
 import BackLink from "../../../shared/ui/BackLink.tsx";
 import Button from "../../../shared/ui/Button.tsx";
@@ -16,12 +17,14 @@ function BulkUsersPage() {
   };
 
   return (
-    <Page title="Bulk upload" width="medium">
-      <BackLink to="/users">Back to users</BackLink>
+    <Page title={t("Bulk upload")} width="medium">
+      <BackLink to="/users">{t("Back to users")}</BackLink>
       <Page.Header
-        eyebrow="User management"
-        title="Bulk upload"
-        description="Import multiple users from the Excel template. The report will show which rows were accepted and which need attention."
+        eyebrow={t("User management")}
+        title={t("Bulk upload")}
+        description={t(
+          "Import multiple users from the Excel template. The report will show which rows were accepted and which need attention.",
+        )}
       />
       <BulkUploadForm
         key={uploadNumber}
@@ -35,7 +38,7 @@ function BulkUsersPage() {
           <BulkUploadReport report={upload.data} />
           <div className="mt-5 flex justify-end">
             <Button variant="outlined" onClick={startOver}>
-              Start another upload
+              {t("Start another upload")}
             </Button>
           </div>
         </>

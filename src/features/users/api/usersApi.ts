@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { httpClient } from "../../../shared/api/client.ts";
 import { expectArray, expectObject } from "../../../shared/api/expectField.ts";
 import {
@@ -44,7 +45,7 @@ export async function getCurrentUser(signal?: AbortSignal) {
   const payload = await httpClient.request("/user/me", {
     credentials: "include",
     signal,
-    errorMessage: "Unable to load your account details.",
+    errorMessage: t("Unable to load your account details."),
   });
   return toUser(expectObject<UserDto>(payload, "userData"));
 }
@@ -55,7 +56,7 @@ export async function getUsers(params: UserListParams, signal?: AbortSignal) {
   } | null>("/user/all-users", {
     query: { ...params, sortBy: SORT_FIELDS[params.sortBy] },
     signal,
-    errorMessage: "Unable to load users. Please try again.",
+    errorMessage: t("Unable to load users. Please try again."),
   });
   return {
     users: expectArray<UserDto>(payload, "userData").map(toUser),
@@ -72,14 +73,14 @@ export async function createUser(user: NewUser) {
   await httpClient.request("/user/signup", {
     method: "POST",
     json: toNewUserDto(user),
-    errorMessage: "Unable to create the user.",
+    errorMessage: t("Unable to create the user."),
   });
 }
 
 export function downloadBulkUsersTemplate() {
   return httpClient.request<Blob>("/init/bulkusersdownload", {
     responseType: "blob",
-    errorMessage: "Unable to download the user template.",
+    errorMessage: t("Unable to download the user template."),
   });
 }
 
@@ -92,7 +93,7 @@ export async function uploadBulkUsers(file: File) {
       method: "POST",
       formData,
       timeoutMs: BULK_UPLOAD_TIMEOUT_MS,
-      errorMessage: "Unable to upload users.",
+      errorMessage: t("Unable to upload users."),
     },
   );
   expectObject(report, "summary");

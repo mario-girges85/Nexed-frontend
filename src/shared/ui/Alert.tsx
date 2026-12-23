@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.ts";
 import type { ReactNode } from "react";
 const TONES = {
   success: {
@@ -32,7 +33,7 @@ function Alert({ tone, onRetry, className = "", children }: AlertProps) {
           onClick={onRetry}
           className="shrink-0 font-semibold underline"
         >
-          Try again
+          {t("Try again")}
         </button>
       )}
     </div>

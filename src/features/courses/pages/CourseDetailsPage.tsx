@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { useState } from "react";
 import { PencilSquareIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
@@ -26,13 +27,15 @@ function CourseDetailsPage() {
     useEditorMode<Course>({ onEnter: () => setNotice("") });
 
   return (
-    <Page title={courseQuery.data?.name ?? "Course details"}>
+    <Page title={courseQuery.data?.name ?? t("Course details")}>
       <Page.Header
-        eyebrow="Initialization"
-        title="Course details"
-        description="Course information, credit hours, and prerequisites."
+        eyebrow={t("Initialization")}
+        title={t("Course details")}
+        description={t("Course information, credit hours, and prerequisites.")}
       />
-      <BackLink to={`/courses${state?.listSearch ?? ""}`}>All courses</BackLink>
+      <BackLink to={`/courses${state?.listSearch ?? ""}`}>
+        {t("All courses")}
+      </BackLink>
 
       {notice && (
         <Alert tone="success" className="mb-4">
@@ -40,7 +43,7 @@ function CourseDetailsPage() {
         </Alert>
       )}
 
-      <QueryBoundary query={courseQuery} loadingLabel="Loading course…">
+      <QueryBoundary query={courseQuery} loadingLabel={t("Loading course…")}>
         {(course) => (
           <>
             {canManage && mode.type === "edit" && (
@@ -76,7 +79,8 @@ function CourseDetailsPage() {
                       onClick={() => enterMode({ type: "edit", item: course })}
                       className="flex items-center gap-2"
                     >
-                      <PencilSquareIcon className="h-4 w-4" /> Edit course
+                      <PencilSquareIcon className="h-4 w-4" />{" "}
+                      {t("Edit course")}
                     </Button>
                     <Button
                       variant="outlined"
@@ -86,7 +90,7 @@ function CourseDetailsPage() {
                       }
                       className="flex items-center gap-2"
                     >
-                      <TrashIcon className="h-4 w-4" /> Delete course
+                      <TrashIcon className="h-4 w-4" /> {t("Delete course")}
                     </Button>
                   </>
                 )

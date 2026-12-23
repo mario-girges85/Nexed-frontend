@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/cairo";
 
 @theme {
   /* The Material Design palette and breakpoints the app is designed with. */
@@ -75,7 +76,8 @@
   --color-red-800: #c62828;
   --color-red-900: #b71c1c;
 
-  --font-sans: Poppins, sans-serif;
+  /* Cairo is only downloaded for Arabic letters, which Poppins lacks. */
+  --font-sans: "Poppins", "Cairo Variable", sans-serif;
 }
 
 @layer base {
@@ -125,7 +127,17 @@
     color: var(--color-gray-400);
   }
 
+  /* Browsers centre headings unless they are aligned themselves. */
+  th {
+    text-align: start;
+  }
+
   button:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* Spacing would pull the joined Arabic letters apart. */
+:lang(ar) {
+  letter-spacing: 0 !important;
 }

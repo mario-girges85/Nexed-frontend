@@ -1,3 +1,4 @@
+import { formatCount, t } from "../../../shared/i18n/i18n.ts";
 import type { IconType } from "../../../shared/ui/types.ts";
 import type { BulkUploadReport as Report } from "../api/usersApi.ts";
 import {
@@ -6,7 +7,6 @@ import {
   ExclamationTriangleIcon,
   UsersIcon,
 } from "@heroicons/react/24/outline";
-import { pluralize } from "../../../shared/lib/pluralize.ts";
 import Card from "../../../shared/ui/Card.tsx";
 import Heading from "../../../shared/ui/Heading.tsx";
 import { getUploadOutcome } from "./bulkUploadOutcome.ts";
@@ -20,14 +20,14 @@ const WARNING_STYLE = {
 
 const OUTCOMES = {
   success: {
-    title: "All users imported successfully",
+    title: t("All users imported successfully"),
     icon: CheckCircleIcon,
     container: "border-emerald-200 bg-emerald-50 text-emerald-900",
     iconColor: "text-emerald-700",
     bar: "bg-emerald-500",
   },
-  partial: { title: "Upload processed with some issues", ...WARNING_STYLE },
-  empty: { title: "The workbook contained no users", ...WARNING_STYLE },
+  partial: { title: t("Upload processed with some issues"), ...WARNING_STYLE },
+  empty: { title: t("The workbook contained no users"), ...WARNING_STYLE },
 };
 
 const METRIC_TONES = {
@@ -76,19 +76,21 @@ function OutcomeBanner({ summary }: OutcomeBannerProps) {
           <div>
             <h2 className="text-lg font-semibold">{outcome.title}</h2>
             <p className="mt-1 text-sm">
-              Processed {pluralize(summary.totalRows, "row")} across{" "}
-              {pluralize(summary.sheetsProcessed, "sheet")}.
+              {t("Processed {rows} across {sheets}.", {
+                rows: formatCount(summary.totalRows, "row"),
+                sheets: formatCount(summary.sheetsProcessed, "sheet"),
+              })}
             </p>
           </div>
         </div>
         <div className="rounded-xl bg-white/70 px-4 py-2 text-sm font-semibold">
-          {successRate}% successful
+          {t("{rate}% successful", { rate: successRate })}
         </div>
       </div>
       <div
         className="h-2 bg-black/5"
         role="progressbar"
-        aria-label="Successful import rate"
+        aria-label={t("Successful import rate")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={successRate}
@@ -112,14 +114,14 @@ function ProblemRows({ rows }: ProblemRowsProps) {
       <div className="flex items-center justify-between gap-3 border-b border-rose-100 bg-rose-50 px-5 py-4 sm:px-6">
         <div>
           <Heading as="h3" size="sm">
-            Rows to review
+            {t("Rows to review")}
           </Heading>
           <p className="mt-1 text-sm text-slate-600">
-            Fix these entries in the workbook and upload it again.
+            {t("Fix these entries in the workbook and upload it again.")}
           </p>
         </div>
         <span className="rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-700">
-          {pluralize(rows.length, "issue")}
+          {formatCount(rows.length, "issue")}
         </span>
       </div>
       <ul className="divide-y divide-slate-100">
@@ -133,7 +135,7 @@ function ProblemRows({ rows }: ProblemRowsProps) {
                 {row.sheet}
               </span>
               <span className="text-xs font-medium text-slate-500">
-                Row {row.row}
+                {t("Row {row}", { row: row.row })}
               </span>
             </div>
             <p className="text-sm text-rose-800">{row.message}</p>
@@ -153,19 +155,19 @@ function AddedUsers({ entries }: AddedUsersProps) {
     <Card className="overflow-hidden">
       <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
         <Heading as="h3" size="sm">
-          Successfully added
+          {t("Successfully added")}
         </Heading>
         <p className="mt-1 text-sm text-slate-600">
-          Users created from this workbook.
+          {t("Users created from this workbook.")}
         </p>
       </div>
       <div className="max-h-80 overflow-auto">
-        <table className="w-full min-w-[560px] text-left text-sm">
+        <table className="w-full min-w-[560px] text-start text-sm">
           <thead className="sticky top-0 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
-              <th className="px-5 py-3 sm:px-6">User</th>
-              <th className="px-5 py-3">Role</th>
-              <th className="px-5 py-3">Source row</th>
+              <th className="px-5 py-3 sm:px-6">{t("User")}</th>
+              <th className="px-5 py-3">{t("Role")}</th>
+              <th className="px-5 py-3">{t("Source row")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -173,17 +175,17 @@ function AddedUsers({ entries }: AddedUsersProps) {
               <tr key={`${sheet}-${row}-${user?.id ?? index}`}>
                 <td className="px-5 py-3 sm:px-6">
                   <span className="font-medium text-slate-900">
-                    {user?.name || "Unnamed user"}
+                    {user?.name || t("Unnamed user")}
                   </span>
                   <span className="block text-xs text-slate-500">
                     {user?.email}
                   </span>
                 </td>
                 <td className="px-5 py-3 capitalize text-slate-600">
-                  {user?.role || "—"}
+                  {t(user?.role || "—")}
                 </td>
                 <td className="px-5 py-3 text-slate-600">
-                  {sheet}, row {row}
+                  {t("{sheet}, row {row}", { sheet, row })}
                 </td>
               </tr>
             ))}
@@ -205,25 +207,25 @@ function BulkUploadReport({ report }: BulkUploadReportProps) {
       <OutcomeBanner summary={summary} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard
-          label="Sheets processed"
+          label={t("Sheets processed")}
           value={summary.sheetsProcessed}
           icon={DocumentTextIcon}
           tone="blue"
         />
         <MetricCard
-          label="Rows checked"
+          label={t("Rows checked")}
           value={summary.totalRows}
           icon={UsersIcon}
           tone="slate"
         />
         <MetricCard
-          label="Users added"
+          label={t("Users added")}
           value={summary.successfullyAdded}
           icon={CheckCircleIcon}
           tone="green"
         />
         <MetricCard
-          label="Rows with issues"
+          label={t("Rows with issues")}
           value={summary.failedRows}
           icon={ExclamationTriangleIcon}
           tone={summary.failedRows ? "red" : "green"}

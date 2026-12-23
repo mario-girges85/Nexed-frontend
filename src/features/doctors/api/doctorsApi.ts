@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { httpClient } from "../../../shared/api/client.ts";
 import { expectArray } from "../../../shared/api/expectField.ts";
 
@@ -20,7 +21,7 @@ export function toDoctor(dto: DoctorDto): Doctor {
 export async function getDoctors(signal?: AbortSignal) {
   const payload = await httpClient.request("/doctor", {
     signal,
-    errorMessage: "Unable to load doctors. Please try again.",
+    errorMessage: t("Unable to load doctors. Please try again."),
   });
   return expectArray<DoctorDto>(payload, "doctorData").map(toDoctor);
 }

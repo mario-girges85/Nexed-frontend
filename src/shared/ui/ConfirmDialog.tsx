@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.ts";
 import { useEffect, useId, useRef } from "react";
 import Alert from "./Alert.tsx";
 import Button from "./Button.tsx";
@@ -20,7 +21,7 @@ function ConfirmDialog({
   message,
   confirmLabel,
   pendingLabel,
-  cancelLabel = "Cancel",
+  cancelLabel = t("Cancel"),
   isPending,
   error,
   onConfirm,

@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { usePageMain } from "../../../shared/hooks/usePageMain.ts";
 import Alert from "../../../shared/ui/Alert.tsx";
 import DashboardHeader from "../components/DashboardHeader.tsx";
@@ -14,20 +15,22 @@ import {
 } from "../data/sampleData.ts";
 
 function DashboardPage() {
-  const mainProps = usePageMain("Dashboard");
+  const mainProps = usePageMain(t("Dashboard"));
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-800 font-sans">
       <DashboardSidebar activeItem="Dashboard" />
       <div className="flex-1 flex flex-col min-w-0">
-        <DashboardHeader title="Dashboard" />
+        <DashboardHeader title={t("Dashboard")} />
         <main
           {...mainProps}
           className="outline-hidden p-6 space-y-6 max-w-7xl w-full mx-auto"
         >
           <Alert tone="warning">
-            <strong>Sample data.</strong> The figures, classes and students on
-            this page are examples, not real records.
+            <strong>{t("Sample data.")}</strong>{" "}
+            {t(
+              "The figures, classes and students on this page are examples, not real records.",
+            )}
           </Alert>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {STATS.map((stat) => (

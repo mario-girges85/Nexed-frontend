@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.ts";
 import ConfirmDialog from "./ConfirmDialog.tsx";
 
 interface DiscardChangesDialogProps {
@@ -16,9 +17,9 @@ function DiscardChangesDialog({
   return (
     <ConfirmDialog
       title={title}
-      message="Your unsaved changes will be lost."
+      message={t("Your unsaved changes will be lost.")}
       confirmLabel={confirmLabel}
-      cancelLabel="Keep editing"
+      cancelLabel={t("Keep editing")}
       onConfirm={onConfirm}
       onCancel={onCancel}
     />

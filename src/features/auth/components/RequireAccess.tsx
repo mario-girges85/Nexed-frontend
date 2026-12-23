@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import Alert from "../../../shared/ui/Alert.tsx";
 import LoadingState from "../../../shared/ui/LoadingState.tsx";
@@ -23,7 +24,7 @@ function RequireAccess({ action }: RequireAccessProps) {
   if (status === "restoring") {
     return (
       <Page>
-        <LoadingState label="Checking your session…" />
+        <LoadingState label={t("Checking your session…")} />
       </Page>
     );
   }
@@ -31,7 +32,7 @@ function RequireAccess({ action }: RequireAccessProps) {
     return (
       <Page>
         <Alert tone="error" onRetry={retry}>
-          Could not reach the server to check your session.
+          {t("Could not reach the server to check your session.")}
         </Alert>
       </Page>
     );
@@ -40,10 +41,13 @@ function RequireAccess({ action }: RequireAccessProps) {
 
   return (
     <Page>
-      <QueryBoundary query={userQuery} loadingLabel="Checking your access…">
+      <QueryBoundary
+        query={userQuery}
+        loadingLabel={t("Checking your access…")}
+      >
         {() => (
           <Alert tone="error">
-            Your account does not have access to this page.
+            {t("Your account does not have access to this page.")}
           </Alert>
         )}
       </QueryBoundary>

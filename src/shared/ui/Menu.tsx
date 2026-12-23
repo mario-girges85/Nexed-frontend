@@ -9,7 +9,7 @@ import {
 } from "react";
 import type { IconType } from "./types.ts";
 
-const ALIGNMENTS = { start: "left-0", end: "right-0" };
+const ALIGNMENTS = { start: "start-0", end: "end-0" };
 
 const ITEM =
   "flex w-full select-none items-center gap-2 rounded-md px-3 pb-2 pt-[9px] text-start leading-tight outline-hidden transition-all disabled:cursor-not-allowed disabled:opacity-50";

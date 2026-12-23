@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.ts";
 import { useState } from "react";
 
 interface Identified {
@@ -46,8 +47,8 @@ export function useEditorMode<Item extends Identified>({
     exitMode: () => change(IDLE),
     onDirtyChange: setIsDirty,
     discardPrompt: requestedMode && {
-      title: "Discard your changes?",
-      confirmLabel: "Discard changes",
+      title: t("Discard your changes?"),
+      confirmLabel: t("Discard changes"),
       onConfirm: () => enter(requestedMode),
       onCancel: () => setRequestedMode(null),
     },

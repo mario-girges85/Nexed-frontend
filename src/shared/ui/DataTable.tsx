@@ -27,7 +27,7 @@ function SortButton({ column, isActive, onSort }: SortButtonProps) {
     <button
       type="button"
       onClick={() => onSort?.(column.key)}
-      className="flex w-full items-center justify-between gap-2 text-left font-medium"
+      className="flex w-full items-center justify-between gap-2 text-start font-medium"
     >
       {column.label}
       <ChevronUpDownIcon
@@ -55,7 +55,7 @@ function DataTable<Row extends { id: number }>({
 }: DataTableProps<Row>) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[680px] table-auto text-left text-sm text-blue-gray-900">
+      <table className="w-full min-w-[680px] table-auto text-start text-sm text-blue-gray-900">
         <thead>
           <tr className="border-y border-blue-gray-100 bg-blue-gray-50/50 text-blue-gray-700">
             {columns.map((column) => {

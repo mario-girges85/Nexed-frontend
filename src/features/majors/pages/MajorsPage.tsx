@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { useEditorMode } from "../../../shared/hooks/useEditorMode.ts";
 import { useFlashNotice } from "../../../shared/hooks/useFlashNotice.ts";
@@ -30,17 +31,17 @@ function MajorsPage() {
   };
 
   return (
-    <Page title="Majors">
+    <Page title={t("Majors")}>
       <Page.Header
-        eyebrow="Initialization"
-        title="Majors"
-        description="Manage academic majors and their program types."
+        eyebrow={t("Initialization")}
+        title={t("Majors")}
+        description={t("Manage academic majors and their program types.")}
         actions={
           <Button
             onClick={() => enterMode({ type: "create" })}
             className="flex items-center justify-center gap-2"
           >
-            <PlusIcon className="h-4 w-4" /> Add major
+            <PlusIcon className="h-4 w-4" /> {t("Add major")}
           </Button>
         }
       />
@@ -61,7 +62,7 @@ function MajorsPage() {
         />
       )}
 
-      <QueryBoundary query={majorsQuery} loadingLabel="Loading majors…">
+      <QueryBoundary query={majorsQuery} loadingLabel={t("Loading majors…")}>
         {(majors) => (
           <MajorsTable
             majors={majors}
@@ -74,17 +75,19 @@ function MajorsPage() {
       {discardPrompt && <DiscardChangesDialog {...discardPrompt} />}
       {mode.type === "delete" && (
         <ConfirmDialog
-          title={`Delete ${mode.item.name}?`}
-          message="This action cannot be undone."
-          confirmLabel="Delete"
-          pendingLabel="Deleting…"
+          title={t("Delete {name}?", { name: mode.item.name })}
+          message={t("This action cannot be undone.")}
+          confirmLabel={t("Delete")}
+          pendingLabel={t("Deleting…")}
           isPending={deleteMajor.isPending}
           error={deleteMajor.error}
           onCancel={exitMode}
           onConfirm={() =>
             deleteMajor.mutate(mode.item.id, {
               onSuccess: () =>
-                finish(`${mode.item.name} deleted successfully.`),
+                finish(
+                  t("{name} deleted successfully.", { name: mode.item.name }),
+                ),
             })
           }
         />

@@ -1,9 +1,13 @@
+import { t } from "../i18n/i18n.ts";
 import { ApiError } from "./ApiError.ts";
 
 function invalidResponse(field: string) {
-  return new ApiError(`The server response did not include "${field}".`, {
-    code: "invalid_response",
-  });
+  return new ApiError(
+    t('The server response did not include "{field}".', { field }),
+    {
+      code: "invalid_response",
+    },
+  );
 }
 
 /** Reads a required object from a response envelope such as `{ userData: {…} }`. */

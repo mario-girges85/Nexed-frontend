@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import type { Course } from "../api/courseAdapter.ts";
 import type { ChangeEvent, SubmitEvent } from "react";
 import { useState } from "react";
@@ -58,13 +59,17 @@ function CourseForm({
     const problem =
       validateCourse(input) ||
       (Object.keys(change.values).length === 0 &&
-        "Change at least one field before saving.");
+        t("Change at least one field before saving."));
     setValidationError(problem || "");
     if (problem) return;
 
     saveCourse.mutate(change, {
       onSuccess: () =>
-        onSaved(`Course ${original ? "updated" : "created"} successfully.`),
+        onSaved(
+          original
+            ? t("Course updated successfully.")
+            : t("Course created successfully."),
+        ),
     });
   };
 
@@ -72,7 +77,7 @@ function CourseForm({
     <Card className="mb-6 p-5 sm:p-7">
       <UnsavedChangesGuard isDirty={isDirty} onDirtyChange={onDirtyChange} />
       <Heading as="h2" size="md" className="mb-5">
-        {original ? "Edit course" : "Create a course"}
+        {original ? t("Edit course") : t("Create a course")}
       </Heading>
       <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
         {options.hasFailed && (
@@ -81,11 +86,11 @@ function CourseForm({
             onRetry={options.retry}
             className="sm:col-span-2"
           >
-            Some majors, doctors or courses could not be loaded.
+            {t("Some majors, doctors or courses could not be loaded.")}
           </Alert>
         )}
         <TextField
-          label="Course name"
+          label={t("Course name")}
           name="name"
           required
           value={form.name}
@@ -93,14 +98,14 @@ function CourseForm({
           className="sm:col-span-2"
         />
         <TextField
-          label="Course code"
+          label={t("Course code")}
           name="code"
           required
           value={form.code}
           onChange={setField}
         />
         <TextField
-          label="Credit hours"
+          label={t("Credit hours")}
           name="hours"
           type="number"
           min="0"
@@ -109,7 +114,7 @@ function CourseForm({
           onChange={setField}
         />
         <TextField
-          label="Required hours"
+          label={t("Required hours")}
           name="requiredHours"
           type="number"
           min="0"
@@ -118,19 +123,19 @@ function CourseForm({
           onChange={setField}
         />
         <SelectField
-          label="Major"
+          label={t("Major")}
           name="majorId"
           required
-          placeholder="Choose a major"
+          placeholder={t("Choose a major")}
           options={options.majorOptions}
           value={form.majorId}
           onChange={setField}
         />
         <SelectField
-          label="Doctor"
+          label={t("Doctor")}
           name="doctorId"
           isOptional
-          placeholder="Unassigned"
+          placeholder={t("Unassigned")}
           options={options.doctorOptions}
           value={form.doctorId}
           onChange={setField}
@@ -149,8 +154,8 @@ function CourseForm({
           </Alert>
         )}
         <FormActions
-          submitLabel={original ? "Save changes" : "Create course"}
-          savingLabel="Saving…"
+          submitLabel={original ? t("Save changes") : t("Create course")}
+          savingLabel={t("Saving…")}
           isSaving={saveCourse.isPending}
           onCancel={onCancel}
         />
@@ -171,7 +176,7 @@ export function EditCourseForm({
   const courseQuery = useCourse(courseId);
   return (
     <div className="mb-6">
-      <QueryBoundary query={courseQuery} loadingLabel="Loading course…">
+      <QueryBoundary query={courseQuery} loadingLabel={t("Loading course…")}>
         {(course) => <CourseForm course={course} {...formProps} />}
       </QueryBoundary>
     </div>

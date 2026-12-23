@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.ts";
 import { useState } from "react";
 
 interface UserAvatarProps {
@@ -13,7 +14,7 @@ function UserAvatar({ name, imageUrl }: UserAvatarProps) {
     return (
       <img
         src={imageUrl}
-        alt={name || "User"}
+        alt={name || t("User")}
         onError={() => setFailedUrl(imageUrl)}
         className="h-9 w-9 shrink-0 rounded-full object-cover object-center"
       />

@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import type { Course } from "../api/courseAdapter.ts";
 import ConfirmDialog from "../../../shared/ui/ConfirmDialog.tsx";
 import { useDeleteCourse } from "../hooks/useCourses.ts";
@@ -16,16 +17,17 @@ function DeleteCourseDialog({
   const deleteCourse = useDeleteCourse();
   return (
     <ConfirmDialog
-      title={`Delete ${course.name}?`}
-      message="This action cannot be undone."
-      confirmLabel="Delete"
-      pendingLabel="Deleting…"
+      title={t("Delete {name}?", { name: course.name })}
+      message={t("This action cannot be undone.")}
+      confirmLabel={t("Delete")}
+      pendingLabel={t("Deleting…")}
       isPending={deleteCourse.isPending}
       error={deleteCourse.error}
       onCancel={onCancel}
       onConfirm={() =>
         deleteCourse.mutate(course.id, {
-          onSuccess: () => onDeleted(`${course.name} deleted successfully.`),
+          onSuccess: () =>
+            onDeleted(t("{name} deleted successfully.", { name: course.name })),
         })
       }
     />

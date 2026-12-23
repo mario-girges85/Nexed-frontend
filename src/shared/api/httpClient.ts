@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.ts";
 import { ApiError } from "./ApiError.ts";
 
 /**
@@ -34,8 +35,9 @@ const DEFAULT_TIMEOUT_MS = 30_000;
 
 function getServerMessage(payload: unknown): string | null {
   const message = (payload as { message?: unknown } | null)?.message;
-  if (typeof message === "string" && message) return message;
-  if (Array.isArray(message) && message.length) return message.join(", ");
+  if (typeof message === "string" && message) return t(message);
+  if (Array.isArray(message) && message.length)
+    return message.map((part) => t(String(part))).join(", ");
   return null;
 }
 
@@ -48,11 +50,14 @@ async function readJson(response: Response): Promise<unknown> {
   } catch (cause) {
     // An unreadable error body still leaves a useful status code.
     if (!response.ok) return null;
-    throw new ApiError("The server sent a response that could not be read.", {
-      code: "invalid_response",
-      status: response.status,
-      cause,
-    });
+    throw new ApiError(
+      t("The server sent a response that could not be read."),
+      {
+        code: "invalid_response",
+        status: response.status,
+        cause,
+      },
+    );
   }
 }
 
@@ -67,7 +72,7 @@ export function createHttpClient({
   ) {
     const token = authProvider?.getAccessToken();
     if (!authProvider || !token) {
-      throw new ApiError("You need to sign in to continue.", {
+      throw new ApiError(t("You need to sign in to continue."), {
         code: "unauthenticated",
       });
     }
@@ -98,13 +103,13 @@ export function createHttpClient({
       responseType = "json",
       timeoutMs = DEFAULT_TIMEOUT_MS,
       signal,
-      errorMessage = "Something went wrong. Please try again.",
+      errorMessage = t("Something went wrong. Please try again."),
     } = options;
 
     const baseUrl = getBaseUrl()?.trim().replace(/\/+$/, "");
     if (!baseUrl) {
       throw new ApiError(
-        "Set VITE_API_BASE_URL in the project .env file first.",
+        t("Set VITE_API_BASE_URL in the project .env file first."),
         { code: "config" },
       );
     }
@@ -157,17 +162,24 @@ export function createHttpClient({
       if (error instanceof ApiError || signal?.aborted) throw error;
       // While offline, the request never left this device.
       const mayHaveBeenSaved = auth && method !== "GET" && navigator.onLine;
-      const advice = mayHaveBeenSaved
-        ? "Check the list before trying again, because this may have been saved."
-        : null;
       if (didTimeOut) {
         throw new ApiError(
-          `The server took too long to respond. ${advice ?? "Try again."}`,
+          mayHaveBeenSaved
+            ? t(
+                "The server took too long to respond. Check the list before trying again, because this may have been saved.",
+              )
+            : t("The server took too long to respond. Try again."),
           { code: "timeout", mayHaveBeenSaved, cause: error },
         );
       }
       throw new ApiError(
-        `Could not reach the server. ${advice ?? "Check your connection and try again."}`,
+        mayHaveBeenSaved
+          ? t(
+              "Could not reach the server. Check the list before trying again, because this may have been saved.",
+            )
+          : t(
+              "Could not reach the server. Check your connection and try again.",
+            ),
         { code: "network", mayHaveBeenSaved, cause: error },
       );
     } finally {

@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { useEditorMode } from "../../../shared/hooks/useEditorMode.ts";
 import { useFlashNotice } from "../../../shared/hooks/useFlashNotice.ts";
@@ -32,14 +33,14 @@ function CoursesPage() {
   const formProps = { onSaved: finish, onCancel: exitMode, onDirtyChange };
 
   return (
-    <Page title="Courses">
+    <Page title={t("Courses")}>
       <Page.Header
-        eyebrow="Initialization"
-        title="Courses"
+        eyebrow={t("Initialization")}
+        title={t("Courses")}
         description={
           canManage
-            ? "Browse and manage courses across academic majors."
-            : "Browse courses across academic majors."
+            ? t("Browse and manage courses across academic majors.")
+            : t("Browse courses across academic majors.")
         }
         actions={
           canManage && (
@@ -47,7 +48,7 @@ function CoursesPage() {
               onClick={() => enterMode({ type: "create" })}
               className="flex items-center justify-center gap-2"
             >
-              <PlusIcon className="h-4 w-4" /> Add course
+              <PlusIcon className="h-4 w-4" /> {t("Add course")}
             </Button>
           )
         }
@@ -78,7 +79,7 @@ function CoursesPage() {
       )}
       {discardPrompt && <DiscardChangesDialog {...discardPrompt} />}
 
-      <QueryBoundary query={coursesQuery} loadingLabel="Loading courses…">
+      <QueryBoundary query={coursesQuery} loadingLabel={t("Loading courses…")}>
         {(courses) => (
           <CourseList
             courses={courses}

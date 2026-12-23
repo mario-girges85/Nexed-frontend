@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import type { Student } from "../data/sampleData.ts";
 import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
 
@@ -17,10 +18,10 @@ function StudentProgressTable({ students }: StudentProgressTableProps) {
       <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
         <div>
           <h2 className="text-base font-bold text-slate-900">
-            Student Progress Overview
+            {t("Student Progress Overview")}
           </h2>
           <p className="text-xs text-slate-500">
-            Recent term coursework completion and standing
+            {t("Recent term coursework completion and standing")}
           </p>
         </div>
         <button
@@ -28,22 +29,24 @@ function StudentProgressTable({ students }: StudentProgressTableProps) {
           disabled
           className="disabled:opacity-60 disabled:pointer-events-none text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition"
         >
-          Export CSV
+          {t("Export CSV")}
         </button>
       </div>
 
       {/* `relative` keeps the visually hidden label inside the scroll area. */}
       <div className="relative overflow-x-auto">
-        <table className="w-full text-left border-collapse">
+        <table className="w-full text-start border-collapse">
           <thead>
             <tr className="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-100">
-              <th className="py-3 px-6 font-semibold">Student</th>
-              <th className="py-3 px-6 font-semibold">Grade Level</th>
-              <th className="py-3 px-6 font-semibold">Primary Track</th>
-              <th className="py-3 px-6 font-semibold">Course Progress</th>
-              <th className="py-3 px-6 font-semibold">Status</th>
+              <th className="py-3 px-6 font-semibold">{t("Student")}</th>
+              <th className="py-3 px-6 font-semibold">{t("Grade Level")}</th>
+              <th className="py-3 px-6 font-semibold">{t("Primary Track")}</th>
+              <th className="py-3 px-6 font-semibold">
+                {t("Course Progress")}
+              </th>
+              <th className="py-3 px-6 font-semibold">{t("Status")}</th>
               <th className="py-3 px-6">
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{t("Actions")}</span>
               </th>
             </tr>
           </thead>
@@ -73,14 +76,16 @@ function StudentProgressTable({ students }: StudentProgressTableProps) {
                   <span
                     className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold ${STATUS_STYLES[student.status]}`}
                   >
-                    {student.status}
+                    {t(student.status)}
                   </span>
                 </td>
-                <td className="py-3.5 px-6 text-right">
+                <td className="py-3.5 px-6 text-end">
                   <button
                     type="button"
                     disabled
-                    aria-label={`More options for ${student.name}`}
+                    aria-label={t("More options for {name}", {
+                      name: student.name,
+                    })}
                     className="disabled:opacity-60 disabled:pointer-events-none p-1 text-slate-500 hover:text-slate-700 rounded-sm"
                   >
                     <EllipsisVerticalIcon className="w-4 h-4" />

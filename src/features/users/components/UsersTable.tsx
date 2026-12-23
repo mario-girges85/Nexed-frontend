@@ -1,8 +1,8 @@
+import { formatCount, t } from "../../../shared/i18n/i18n.ts";
 import type { User } from "../api/userAdapter.ts";
 import type { UserListParams } from "../api/usersApi.ts";
 import { useUrlSearch } from "../../../shared/hooks/useUrlSearch.ts";
 import { matchesSearch } from "../../../shared/lib/matchesSearch.ts";
-import { pluralize } from "../../../shared/lib/pluralize.ts";
 import DataTable, { type Column } from "../../../shared/ui/DataTable.tsx";
 import LinkButton from "../../../shared/ui/LinkButton.tsx";
 import Card from "../../../shared/ui/Card.tsx";
@@ -15,7 +15,7 @@ import UserAvatar from "../../../shared/ui/UserAvatar.tsx";
 const COLUMNS: Column<User>[] = [
   {
     key: "name",
-    label: "Member",
+    label: t("Member"),
     isSortable: true,
     render: ({ name, email, avatarUrl }) => (
       <div className="flex items-center gap-3">
@@ -29,21 +29,21 @@ const COLUMNS: Column<User>[] = [
   },
   {
     key: "role",
-    label: "Role",
+    label: t("Role"),
     isSortable: true,
     render: ({ role }) => (
       <Tag color={role === "admin" ? "blue" : "neutral"}>
-        {role || "Unknown"}
+        {t(role || "Unknown")}
       </Tag>
     ),
   },
   {
     key: "phone",
-    label: "Phone",
+    label: t("Phone"),
     isSortable: true,
     render: ({ phone }) => phone || "—",
   },
-  { key: "id", label: "ID", isSortable: true, render: ({ id }) => `#${id}` },
+  { key: "id", label: t("ID"), isSortable: true, render: ({ id }) => `#${id}` },
 ];
 
 interface UsersTableProps {
@@ -63,7 +63,7 @@ function UsersTable({
 }: UsersTableProps) {
   const [search, setSearch] = useUrlSearch();
   const visibleUsers = users.filter(({ id, name, email, phone, role }) =>
-    matchesSearch([id, name, email, phone, role], search),
+    matchesSearch([id, name, email, phone, role, t(role)], search),
   );
 
   return (
@@ -72,25 +72,25 @@ function UsersTable({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <Heading as="h1" size="md">
-              Users list
+              {t("Users list")}
             </Heading>
             <p className="mt-1 leading-relaxed">
-              See information about registered users
+              {t("See information about registered users")}
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
             <LinkButton to="/users/bulk-upload" variant="outlined">
-              Bulk upload
+              {t("Bulk upload")}
             </LinkButton>
-            <LinkButton to="/users/create">Add user</LinkButton>
+            <LinkButton to="/users/create">{t("Add user")}</LinkButton>
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-sm leading-relaxed">
-            {pluralize(pagination.totalUsers, "user")}
+            {formatCount(pagination.totalUsers, "user")}
           </p>
           <SearchField
-            label="Search this page"
+            label={t("Search this page")}
             value={search}
             onChange={setSearch}
           />
@@ -102,7 +102,7 @@ function UsersTable({
         sort={{ key: params.sortBy, order: params.sortOrder }}
         onSort={onSort}
         emptyMessage={
-          users.length ? "No users match your search." : "No users found."
+          users.length ? t("No users match your search.") : t("No users found.")
         }
       />
       <Pagination

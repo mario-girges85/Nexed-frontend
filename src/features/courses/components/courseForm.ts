@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import { type CourseInput, sortIds } from "../api/courseAdapter.ts";
 
 /** Form controls hold strings; these convert to and from the course model. */
@@ -29,7 +30,7 @@ export function validateCourse({
   name,
   code,
 }: Pick<CourseInput, "name" | "code">) {
-  if (!name) return "Course name cannot be empty.";
-  if (!code) return "Course code cannot be empty.";
+  if (!name) return t("Course name cannot be empty.");
+  if (!code) return t("Course code cannot be empty.");
   return "";
 }

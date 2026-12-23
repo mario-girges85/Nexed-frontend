@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import {
   type ChangeEvent,
   type ComponentProps,
@@ -29,43 +30,43 @@ const EMPTY_USER: NewUser = {
 };
 
 const FIELDS: (ComponentProps<typeof TextField> & { name: keyof NewUser })[] = [
-  { name: "name", label: "Full name", autoComplete: "off" },
-  { name: "email", label: "Email", type: "email", autoComplete: "off" },
+  { name: "name", label: t("Full name"), autoComplete: "off" },
+  { name: "email", label: t("Email"), type: "email", autoComplete: "off" },
   {
     name: "password",
-    label: "Password",
+    label: t("Password"),
     type: "password",
     minLength: 8,
     autoComplete: "new-password",
   },
   {
     name: "nationalId",
-    label: "National ID",
+    label: t("National ID"),
     pattern: "\\d{14}",
     maxLength: 14,
     inputMode: "numeric",
-    hint: "Enter 14 digits.",
+    hint: t("Enter 14 digits."),
   },
   {
     name: "phone",
-    label: "Phone number",
+    label: t("Phone number"),
     pattern: "01\\d{9}",
     maxLength: 11,
     inputMode: "tel",
-    hint: "Enter 11 digits starting with 01.",
+    hint: t("Enter 11 digits starting with 01."),
   },
 ];
 
 const ROLE_OPTIONS = [
-  { value: "admin", label: "Admin" },
-  { value: "staff", label: "Staff" },
-  { value: "employee", label: "Employee" },
-  { value: "student", label: "Student" },
+  { value: "admin", label: t("Admin") },
+  { value: "staff", label: t("Staff") },
+  { value: "employee", label: t("Employee") },
+  { value: "student", label: t("Student") },
 ];
 
 const GENDER_OPTIONS = [
-  { value: "male", label: "Male" },
-  { value: "female", label: "Female" },
+  { value: "male", label: t("Male") },
+  { value: "female", label: t("Female") },
 ];
 
 /** Today in the user's time zone, as `YYYY-MM-DD`. */
@@ -99,20 +100,20 @@ function CreateUserPage() {
       <Navigate
         to="/users"
         replace
-        state={{ notice: "User created successfully." }}
+        state={{ notice: t("User created successfully.") }}
       />
     );
   }
 
   return (
-    <Page title="Add a user" width="narrow">
+    <Page title={t("Add a user")} width="narrow">
       <UnsavedChangesGuard isDirty={hasChanges(EMPTY_USER, form)} />
-      <BackLink to="/users">Back to users</BackLink>
+      <BackLink to="/users">{t("Back to users")}</BackLink>
       <Card className="p-6 sm:p-8">
         <Page.Header
-          eyebrow="User management"
-          title="Add a user"
-          description="Enter the required account details below."
+          eyebrow={t("User management")}
+          title={t("Add a user")}
+          description={t("Enter the required account details below.")}
         />
         <form
           onSubmit={handleSubmit}
@@ -128,23 +129,23 @@ function CreateUserPage() {
             />
           ))}
           <SelectField
-            label="Role"
+            label={t("Role")}
             name="role"
             options={ROLE_OPTIONS}
             value={form.role}
             onChange={setField}
           />
           <SelectField
-            label="Gender"
+            label={t("Gender")}
             name="gender"
             isOptional
-            placeholder="Not specified"
+            placeholder={t("Not specified")}
             options={GENDER_OPTIONS}
             value={form.gender}
             onChange={setField}
           />
           <TextField
-            label="Birth date"
+            label={t("Birth date")}
             name="birthDate"
             type="date"
             isOptional
@@ -154,7 +155,7 @@ function CreateUserPage() {
             onChange={setField}
           />
           <TextField
-            label="Address"
+            label={t("Address")}
             name="address"
             isOptional
             autoComplete="off"
@@ -168,8 +169,8 @@ function CreateUserPage() {
             </Alert>
           )}
           <FormActions
-            submitLabel="Create user"
-            savingLabel="Creating…"
+            submitLabel={t("Create user")}
+            savingLabel={t("Creating…")}
             isSaving={createUser.isPending}
             onCancel={() => navigate("/users")}
           />

@@ -1,3 +1,4 @@
+import { t } from "../../../shared/i18n/i18n.ts";
 import {
   AreaChart,
   Area,
@@ -18,25 +19,26 @@ function PerformanceChart({ data }: PerformanceChartProps) {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-base font-bold text-slate-900">
-            Academic Performance & Attendance
+            {t("Academic Performance & Attendance")}
           </h2>
           <p className="text-xs text-slate-500">
-            Monthly average exam scores vs. student attendance (%)
+            {t("Monthly average exam scores vs. student attendance (%)")}
           </p>
         </div>
         <div className="flex items-center gap-4 text-xs font-medium">
           <span className="flex items-center gap-1.5 text-slate-600">
             <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
-            Avg Score
+            {t("Avg Score")}
           </span>
           <span className="flex items-center gap-1.5 text-slate-600">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-            Attendance
+            {t("Attendance")}
           </span>
         </div>
       </div>
 
-      <div className="h-72 w-full">
+      {/* The chart library only draws from left to right. */}
+      <div dir="ltr" className="h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data}>
             <defs>
@@ -69,6 +71,7 @@ function PerformanceChart({ data }: PerformanceChartProps) {
             <Area
               type="monotone"
               dataKey="attendance"
+              name={t("Attendance")}
               stroke="#10b981"
               strokeWidth={2}
               fillOpacity={0}
@@ -76,6 +79,7 @@ function PerformanceChart({ data }: PerformanceChartProps) {
             <Area
               type="monotone"
               dataKey="avgScore"
+              name={t("Avg Score")}
               stroke="#4f46e5"
               strokeWidth={2.5}
               fill="url(#scoreGrad)"

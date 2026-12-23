@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.ts";
 import type { ComponentProps, ReactNode } from "react";
 
 const CONTROL_CLASS =
@@ -21,7 +22,7 @@ function Field({
     <label className={`block text-sm font-medium text-slate-700 ${className}`}>
       {label}
       {isOptional && (
-        <span className="font-normal text-slate-500"> (optional)</span>
+        <span className="font-normal text-slate-500"> {t("(optional)")}</span>
       )}
       {children}
       {hint && (
