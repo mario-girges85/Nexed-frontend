@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
+import { hasChanges } from "../../../shared/lib/getChanges.ts";
 import Alert from "../../../shared/ui/Alert.jsx";
 import BackLink from "../../../shared/ui/BackLink.jsx";
 import FormActions from "../../../shared/ui/FormActions.jsx";
 import { SelectField, TextField } from "../../../shared/ui/FormField.jsx";
 import { Card } from "../../../shared/ui/material.js";
 import Page from "../../../shared/ui/Page.jsx";
+import UnsavedChangesGuard from "../../../shared/ui/UnsavedChangesGuard.jsx";
 import { useCreateUser } from "../hooks/useUsers.js";
 
 const EMPTY_USER = {
@@ -62,17 +64,23 @@ function CreateUserPage() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    createUser.mutate(form, {
-      onSuccess: () =>
-        navigate("/users", {
-          replace: true,
-          state: { notice: "User created successfully." },
-        }),
-    });
+    createUser.mutate(form);
   };
+
+  // Rendered instead of the form, so its unsaved-changes guard is gone.
+  if (createUser.isSuccess) {
+    return (
+      <Navigate
+        to="/users"
+        replace
+        state={{ notice: "User created successfully." }}
+      />
+    );
+  }
 
   return (
     <Page title="Add a user" width="narrow">
+      <UnsavedChangesGuard isDirty={hasChanges(EMPTY_USER, form)} />
       <BackLink to="/users">Back to users</BackLink>
       <Card className="p-6 sm:p-8">
         <Page.Header

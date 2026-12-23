@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import Alert from "../../../shared/ui/Alert.jsx";
 import DashboardHeader from "../components/DashboardHeader.jsx";
 import DashboardSidebar from "../components/DashboardSidebar.jsx";
 import PerformanceChart from "../components/PerformanceChart.jsx";
@@ -13,18 +14,20 @@ import {
 } from "../data/sampleData.js";
 
 function DashboardPage() {
-  const [activeItem, setActiveItem] = useState("Dashboard");
-
   useEffect(() => {
     document.title = "Dashboard | Nexed Edu";
   }, []);
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-800 font-sans">
-      <DashboardSidebar activeItem={activeItem} onSelect={setActiveItem} />
+      <DashboardSidebar activeItem="Dashboard" />
       <div className="flex-1 flex flex-col min-w-0">
-        <DashboardHeader title={activeItem} />
+        <DashboardHeader title="Dashboard" />
         <main className="p-6 space-y-6 max-w-7xl w-full mx-auto">
+          <Alert tone="warning">
+            <strong>Sample data.</strong> The figures, classes and students on
+            this page are examples, not real records.
+          </Alert>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {STATS.map((stat) => (
               <StatCard key={stat.title} stat={stat} />

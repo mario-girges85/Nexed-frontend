@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { getChanges } from "../../../shared/lib/getChanges.ts";
+import { getChanges, hasChanges } from "../../../shared/lib/getChanges.ts";
 import Alert from "../../../shared/ui/Alert.jsx";
 import FormActions from "../../../shared/ui/FormActions.jsx";
 import { SelectField, TextField } from "../../../shared/ui/FormField.jsx";
 import { Card, Typography } from "../../../shared/ui/material.js";
 import QueryBoundary from "../../../shared/ui/QueryBoundary.jsx";
+import UnsavedChangesGuard from "../../../shared/ui/UnsavedChangesGuard.jsx";
 import { toCourseInput } from "../api/courseAdapter.ts";
 import { useCourseFormOptions } from "../hooks/useCourseFormOptions.js";
 import { useCourse, useSaveCourse } from "../hooks/useCourses.js";
@@ -19,6 +20,12 @@ function CourseForm({ course, onSaved, onCancel }) {
   const [validationError, setValidationError] = useState("");
   const options = useCourseFormOptions(original);
   const saveCourse = useSaveCourse();
+  // Compared as parsed values, so the order prerequisites are ticked in does not
+  // count as a change.
+  const isDirty = hasChanges(
+    fromFormValues(toFormValues(original)),
+    fromFormValues(form),
+  );
   const error = validationError || saveCourse.error?.message;
 
   const setField = ({ target }) =>
@@ -49,6 +56,7 @@ function CourseForm({ course, onSaved, onCancel }) {
 
   return (
     <Card className="mb-6 p-5 sm:p-7">
+      <UnsavedChangesGuard isDirty={isDirty} />
       <Typography as="h2" variant="h5" color="blue-gray" className="mb-5">
         {original ? "Edit course" : "Create a course"}
       </Typography>

@@ -15,16 +15,18 @@ function DashboardHeader({ title }) {
           <MagnifyingGlassIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
+            disabled
             aria-label="Search students and courses"
             placeholder="Search students, courses..."
-            className="pl-9 pr-4 py-2 text-sm bg-slate-100 border border-transparent focus:border-indigo-500 focus:bg-white rounded-lg outline-none transition w-64"
+            className="pl-9 pr-4 py-2 text-sm bg-slate-100 border border-transparent focus:border-indigo-500 focus:bg-white rounded-lg outline-none transition w-64 disabled:opacity-60 disabled:pointer-events-none"
           />
         </div>
 
         <button
           type="button"
+          disabled
           aria-label="Notifications"
-          className="relative p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition"
+          className="relative p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition disabled:opacity-60 disabled:pointer-events-none"
         >
           <BellIcon className="w-5 h-5" />
           <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full" />

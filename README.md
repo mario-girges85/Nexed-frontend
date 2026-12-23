@@ -37,6 +37,7 @@ Dependencies point one way: `app` → `features` → `shared`. ESLint enforces t
 - **Requests** go through `httpClient`, which adds the access token, refreshes it on a 401 and throws `ApiError`. Components use hooks, never `api/` or `fetch` for page data.
 - **Backend field names** such as `describtion` or `phonenumber` appear only in the adapters in each feature's `api/` folder.
 - **Roles** are defined in `src/features/auth/permissions.ts`. Protect a route with `<RequireAccess action="…">` and a control with `useCan("…")`. This only affects the UI; the backend must enforce the same rules.
+- **Unsaved forms**: render `<UnsavedChangesGuard isDirty={…} />` in a form, and unmount it before navigating after a save.
 - **Material Tailwind** is imported only through `src/shared/ui/material.js`.
 - **TypeScript** is being adopted gradually. API, session and helper modules are `.ts`; write new non-component modules in TypeScript.
 

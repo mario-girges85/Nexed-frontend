@@ -1,7 +1,7 @@
 import { AcademicCapIcon } from "@heroicons/react/24/outline";
 import { NAV_ITEMS } from "../data/sampleData.js";
 
-function DashboardSidebar({ activeItem, onSelect }) {
+function DashboardSidebar({ activeItem }) {
   return (
     <aside className="hidden md:flex md:w-64 md:flex-col bg-white border-r border-slate-200">
       <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-100">
@@ -20,10 +20,10 @@ function DashboardSidebar({ activeItem, onSelect }) {
           return (
             <button
               type="button"
-              aria-pressed={isActive}
               key={item.name}
-              onClick={() => onSelect(item.name)}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              aria-current={isActive ? "page" : undefined}
+              disabled={!isActive}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-60 disabled:pointer-events-none ${
                 isActive
                   ? "bg-indigo-50 text-indigo-600"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -43,7 +43,11 @@ function DashboardSidebar({ activeItem, onSelect }) {
         <p className="mt-1 text-sm font-medium">
           Midterm reports are ready for faculty review.
         </p>
-        <button className="mt-3 w-full py-1.5 px-3 bg-white/15 hover:bg-white/25 rounded-lg text-xs font-semibold transition">
+        <button
+          type="button"
+          disabled
+          className="mt-3 w-full disabled:opacity-60 disabled:pointer-events-none py-1.5 px-3 bg-white/15 hover:bg-white/25 rounded-lg text-xs font-semibold transition"
+        >
           Download Summary
         </button>
       </div>

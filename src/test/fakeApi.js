@@ -46,6 +46,10 @@ export function installFakeApi({ role = "admin", handlers = {} } = {}) {
       200,
       { majorData: [{ id: 1, name: "Computing", type: "credit" }] },
     ],
+    "GET /user/all-users": () => [
+      200,
+      { userData: [], pagination: { totalPages: 1, totalUsers: 0 } },
+    ],
     "GET /doctor": () => [200, { doctorData: [{ id: 1, name: "Dr Noor" }] }],
     "GET /course": () => [200, { courseData: [course] }],
     "GET /course/1": () => [200, { courseData: course }],

@@ -123,6 +123,17 @@ describe("majors", () => {
 });
 
 describe("courses", () => {
+  it("searches by name, code, major or doctor", async () => {
+    installFakeApi();
+    const user = await openApp("/courses");
+    const search = await field("Search courses");
+    await user.type(search, "noor");
+    expect(screen.getByText("Algorithms")).toBeTruthy();
+    await user.type(search, "x");
+    expect(screen.queryByText("Algorithms")).toBeNull();
+    expect(screen.getByText("No courses match your search.")).toBeTruthy();
+  });
+
   it("offers no actions until the course has loaded", async () => {
     let respond;
     const api = installFakeApi({
@@ -193,7 +204,64 @@ describe("courses", () => {
   });
 });
 
+describe("navigation", () => {
+  it("shows a not-found page for an unknown address", async () => {
+    installFakeApi();
+    await openApp("/nope");
+    expect(
+      await screen.findByRole("heading", { name: "Page not found" }),
+    ).toBeTruthy();
+  });
+
+  it("labels the dashboard as sample data and disables its controls", async () => {
+    installFakeApi();
+    await openApp("/dashboard");
+    expect(await screen.findByText("Sample data.")).toBeTruthy();
+    expect((await button("Export CSV")).disabled).toBe(true);
+    expect((await button("Notifications")).disabled).toBe(true);
+  });
+
+  it("asks before signing out of an unsaved form", async () => {
+    const api = installFakeApi();
+    const user = await openApp("/users/create");
+    await user.type(await field("Full name"), "Sam");
+    await user.click(await button("Open profile menu"));
+    await user.click(await screen.findByRole("menuitem", { name: "Sign Out" }));
+    await user.click(await button("Keep editing"));
+    expect((await field("Full name")).value).toBe("Sam");
+    expect(api.count("POST /user/logout")).toBe(0);
+
+    await user.click(await button("Open profile menu"));
+    await user.click(await screen.findByRole("menuitem", { name: "Sign Out" }));
+    await user.click(await button("Leave page"));
+    expect(await field("Email address")).toBeTruthy();
+    expect(api.count("POST /user/logout")).toBeGreaterThan(0);
+  });
+
+  it("leaves an untouched form without asking", async () => {
+    installFakeApi();
+    const user = await openApp("/users/create");
+    await user.click(
+      await screen.findByRole("link", { name: "Back to users" }),
+    );
+    expect(await screen.findByText("Users list")).toBeTruthy();
+  });
+});
+
 describe("users", () => {
+  it("does not ask about unsaved changes after creating a user", async () => {
+    installFakeApi();
+    const user = await openApp("/users/create");
+    await user.type(await field("Full name"), "Sam");
+    await user.type(await field("Email"), "sam@test.dev");
+    await user.type(await field("Password"), "password1");
+    await user.type(await field(/National ID/), "12345678901234");
+    await user.type(await field(/Phone number/), "01234567890");
+    await user.click(await button("Create user"));
+    expect(await screen.findByText("User created successfully.")).toBeTruthy();
+    expect(screen.queryByText("Leave without saving?")).toBeNull();
+  });
+
   it("downloads the bulk template as the signed-in user", async () => {
     const api = installFakeApi();
     URL.createObjectURL = vi.fn(() => "blob:template");

@@ -12,7 +12,6 @@ import {
   UserCircleIcon,
   UserGroupIcon,
 } from "@heroicons/react/24/solid";
-import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../features/auth/hooks/useAuth.js";
 import { useCurrentUser } from "../../features/auth/hooks/useCurrentUser.js";
 import { can } from "../../features/auth/permissions.ts";
@@ -48,14 +47,8 @@ const INITIALIZATION_ITEMS = [
 
 /** Connects the presentational navbar to the session and permissions. */
 function AppNavbar() {
-  const navigate = useNavigate();
-  const { status, isAuthenticated, logout } = useAuth();
+  const { status, isAuthenticated } = useAuth();
   const { data: user } = useCurrentUser();
-
-  const signOut = async () => {
-    await logout();
-    navigate("/login", { replace: true });
-  };
 
   return (
     <NexedNavbar
@@ -79,7 +72,7 @@ function AppNavbar() {
               label: "Sign Out",
               icon: PowerIcon,
               isDanger: true,
-              onSelect: signOut,
+              to: "/logout",
             },
           ],
         }

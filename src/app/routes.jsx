@@ -1,7 +1,9 @@
 import { lazy } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import RequireAccess from "../features/auth/components/RequireAccess.jsx";
+import LogoutPage from "../features/auth/pages/LogoutPage.jsx";
 import HomePage from "../features/home/pages/HomePage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 const LoginPage = lazy(() => import("../features/auth/pages/LoginPage.jsx"));
 const DashboardPage = lazy(
@@ -29,6 +31,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/logout" element={<LogoutPage />} />
       <Route element={<RequireAccess />}>
         <Route path="/dashboard" element={<DashboardPage />} />
       </Route>
@@ -44,7 +47,7 @@ function AppRoutes() {
         <Route path="/courses" element={<CoursesPage />} />
         <Route path="/courses/:courseId" element={<CourseDetailsPage />} />
       </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

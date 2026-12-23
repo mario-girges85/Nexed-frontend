@@ -18,7 +18,11 @@ function StudentProgressTable({ students }) {
             Recent term coursework completion and standing
           </p>
         </div>
-        <button className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">
+        <button
+          type="button"
+          disabled
+          className="disabled:opacity-60 disabled:pointer-events-none text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition"
+        >
           Export CSV
         </button>
       </div>
@@ -69,8 +73,9 @@ function StudentProgressTable({ students }) {
                 <td className="py-3.5 px-6 text-right">
                   <button
                     type="button"
+                    disabled
                     aria-label={`More options for ${student.name}`}
-                    className="p-1 text-slate-400 hover:text-slate-700 rounded"
+                    className="disabled:opacity-60 disabled:pointer-events-none p-1 text-slate-400 hover:text-slate-700 rounded"
                   >
                     <EllipsisVerticalIcon className="w-4 h-4" />
                   </button>

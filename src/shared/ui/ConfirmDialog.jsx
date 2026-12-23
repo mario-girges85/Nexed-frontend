@@ -8,6 +8,7 @@ function ConfirmDialog({
   message,
   confirmLabel,
   pendingLabel,
+  cancelLabel = "Cancel",
   isPending,
   error,
   onConfirm,
@@ -53,7 +54,7 @@ function ConfirmDialog({
       )}
       <div className="mt-6 flex justify-end gap-2">
         <Button variant="text" onClick={onCancel} disabled={isPending}>
-          Cancel
+          {cancelLabel}
         </Button>
         <Button color="red" onClick={onConfirm} disabled={isPending}>
           {isPending ? pendingLabel : confirmLabel}

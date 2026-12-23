@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getChanges } from "../../../shared/lib/getChanges.ts";
+import { getChanges, hasChanges } from "../../../shared/lib/getChanges.ts";
 import Alert from "../../../shared/ui/Alert.jsx";
 import FormActions from "../../../shared/ui/FormActions.jsx";
 import {
@@ -8,6 +8,7 @@ import {
   TextField,
 } from "../../../shared/ui/FormField.jsx";
 import { Card, Typography } from "../../../shared/ui/material.js";
+import UnsavedChangesGuard from "../../../shared/ui/UnsavedChangesGuard.jsx";
 import { toMajorInput } from "../api/majorAdapter.ts";
 import { useSaveMajor } from "../hooks/useMajors.js";
 
@@ -52,6 +53,7 @@ function MajorForm({ major, onSaved, onCancel }) {
 
   return (
     <Card className="mb-6 p-5 sm:p-7">
+      <UnsavedChangesGuard isDirty={hasChanges(original, form)} />
       <Typography as="h2" variant="h5" color="blue-gray" className="mb-5">
         {major ? "Edit major" : "Create a major"}
       </Typography>

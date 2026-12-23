@@ -12,9 +12,13 @@ function TodaysClasses({ classes }) {
         <h2 className="text-base font-bold text-slate-900">
           Today&apos;s Classes
         </h2>
-        <span className="text-xs font-medium text-indigo-600 hover:underline cursor-pointer">
+        <button
+          type="button"
+          disabled
+          className="text-xs font-medium text-indigo-600 disabled:opacity-60 disabled:pointer-events-none"
+        >
           Full Timetable
-        </span>
+        </button>
       </div>
 
       <div className="space-y-4 flex-1">

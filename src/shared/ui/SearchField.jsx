@@ -7,6 +7,8 @@ function SearchField({ label, value, onChange }) {
       <Input
         type="search"
         label={label}
+        // Material Tailwind does not connect its label to the input.
+        aria-label={label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         icon={<MagnifyingGlassIcon className="h-5 w-5" />}
