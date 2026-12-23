@@ -41,6 +41,7 @@ export function useCourseFormOptions(course) {
         ({ id }) => id !== course?.id,
       ),
     ),
+    prerequisitesStatus: courses.status,
     hasFailed: failedQueries.length > 0,
     retry: () => failedQueries.forEach((query) => query.refetch()),
   };

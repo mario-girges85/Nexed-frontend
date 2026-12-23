@@ -1,11 +1,17 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { installFakeApi } from "./fakeApi.js";
 
 /** Loads a fresh app, so no session or cache leaks between tests. */
-async function openApp(path) {
-  window.history.replaceState(null, "", path);
+async function openApp(path, state = null) {
+  window.history.replaceState(state, "", path);
   const { default: App } = await import("../app/App.jsx");
   const { default: AppProviders } =
     await import("../app/providers/AppProviders.jsx");
@@ -85,6 +91,26 @@ describe("majors", () => {
     expect(api.last("POST /major/new-major").body.name).toBe("Physics");
   });
 
+  it("keeps the delete dialog open until the server answers", async () => {
+    let respond;
+    installFakeApi({
+      handlers: {
+        "DELETE /major/1": () => new Promise((resolve) => (respond = resolve)),
+      },
+    });
+    const user = await openApp("/majors");
+    await user.click(await button("Delete Computing"));
+    const dialog = await screen.findByRole("dialog");
+    await user.click(within(dialog).getByRole("button", { name: "Delete" }));
+    await within(dialog).findByText("Deleting…");
+    // What a browser does on a repeated Escape.
+    dialog.open = false;
+    fireEvent(dialog, new Event("close"));
+    expect(dialog.open).toBe(true);
+    respond([409, { message: "In use" }]);
+    expect(await within(dialog).findByText("In use")).toBeTruthy();
+  });
+
   it("rejects a blank name", async () => {
     const api = installFakeApi();
     const user = await openApp("/majors");
@@ -141,6 +167,16 @@ describe("courses", () => {
     );
   });
 
+  it("does not claim there are no prerequisites while they load", async () => {
+    installFakeApi({
+      handlers: { "GET /course": () => new Promise(() => {}) },
+    });
+    const user = await openApp("/courses/1");
+    await user.click(await button("Edit course"));
+    expect(await screen.findByText("Loading courses…")).toBeTruthy();
+    expect(screen.queryByText(/No other courses/)).toBeNull();
+  });
+
   it("sends only the changed fields", async () => {
     const api = installFakeApi();
     const user = await openApp("/courses/1");
@@ -168,6 +204,58 @@ describe("users", () => {
     // The fake API answers 401 unless the access token was sent.
     await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalledOnce());
     expect(api.count("GET /init/bulkusersdownload")).toBe(1);
+  });
+
+  it("clears a template error when a file is chosen", async () => {
+    installFakeApi({
+      handlers: {
+        "GET /init/bulkusersdownload": () => [400, { message: "No template" }],
+      },
+    });
+    const user = await openApp("/users/bulk-upload");
+    await user.click(await button("Download Excel template"));
+    await screen.findByText("No template");
+    await user.upload(
+      document.querySelector("input[type=file]"),
+      new File(["x"], "users.xlsx", {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      }),
+    );
+    expect(await screen.findByText("users.xlsx")).toBeTruthy();
+    expect(screen.queryByText("No template")).toBeNull();
+  });
+
+  it("returns to page 1 when there are no users", async () => {
+    installFakeApi({
+      handlers: {
+        "GET /user/all-users": () => [
+          200,
+          {
+            userData: [],
+            pagination: { page: 5, totalPages: 0, totalUsers: 0 },
+          },
+        ],
+      },
+    });
+    await openApp("/users?page=5");
+    expect(await screen.findByText("Page 1 of 1")).toBeTruthy();
+  });
+
+  it("drops the success notice when the list changes", async () => {
+    installFakeApi({
+      handlers: {
+        "GET /user/all-users": () => [
+          200,
+          { userData: [], pagination: { totalPages: 2, totalUsers: 12 } },
+        ],
+      },
+    });
+    const state = { usr: { notice: "User created successfully." }, idx: 0 };
+    const user = await openApp("/users", state);
+    await screen.findByText("User created successfully.");
+    await user.click(await button("Next"));
+    await screen.findByText("Page 2 of 2");
+    expect(screen.queryByText("User created successfully.")).toBeNull();
   });
 
   it("shows a user's initial when they have no picture", async () => {

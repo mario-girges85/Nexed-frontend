@@ -19,6 +19,7 @@ function BulkUploadForm({ isUploading, uploadError, onUpload, onFileChange }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    downloadTemplate.reset();
     onUpload(file);
   };
 
@@ -26,6 +27,7 @@ function BulkUploadForm({ isUploading, uploadError, onUpload, onFileChange }) {
     setFile(event.target.files?.[0] ?? null);
     // Clearing the input lets the same file be picked again after it is fixed.
     event.target.value = "";
+    downloadTemplate.reset();
     onFileChange();
   };
 

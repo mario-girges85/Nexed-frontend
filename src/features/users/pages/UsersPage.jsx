@@ -10,15 +10,24 @@ import { useUsers } from "../hooks/useUsers.js";
 function UsersPage() {
   const { params, setParams, toggleSort } = useUserListParams();
   const usersQuery = useUsers(params);
-  const [notice] = useFlashNotice();
+  const [notice, setNotice] = useFlashNotice();
 
   const lastPage = usersQuery.isPlaceholderData
     ? undefined
-    : usersQuery.data?.pagination.totalPages;
-  const isPastLastPage = lastPage > 0 && params.page > lastPage;
+    : usersQuery.data && Math.max(usersQuery.data.pagination.totalPages, 1);
+  const isPastLastPage = lastPage !== undefined && params.page > lastPage;
   useEffect(() => {
     if (isPastLastPage) setParams({ page: lastPage }, { replace: true });
   });
+
+  const handleSort = (key) => {
+    setNotice("");
+    toggleSort(key);
+  };
+  const handlePageChange = (page) => {
+    setNotice("");
+    setParams({ page });
+  };
 
   return (
     <Page title="Users">
@@ -33,8 +42,8 @@ function UsersPage() {
             users={users}
             pagination={pagination}
             params={params}
-            onSort={toggleSort}
-            onPageChange={(page) => setParams({ page })}
+            onSort={handleSort}
+            onPageChange={handlePageChange}
           />
         )}
       </QueryBoundary>

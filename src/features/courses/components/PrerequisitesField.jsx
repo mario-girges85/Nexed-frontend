@@ -1,4 +1,10 @@
-function PrerequisitesField({ options, selectedIds, onChange }) {
+const EMPTY_MESSAGES = {
+  pending: "Loading courses…",
+  error: "Courses could not be loaded.",
+  success: "No other courses are available yet.",
+};
+
+function PrerequisitesField({ options, status, selectedIds, onChange }) {
   const toggle = (id) =>
     onChange(
       selectedIds.includes(id)
@@ -32,7 +38,7 @@ function PrerequisitesField({ options, selectedIds, onChange }) {
         ))}
         {options.length === 0 && (
           <p className="px-2 py-3 font-normal text-slate-500">
-            No other courses are available yet.
+            {EMPTY_MESSAGES[status]}
           </p>
         )}
       </div>

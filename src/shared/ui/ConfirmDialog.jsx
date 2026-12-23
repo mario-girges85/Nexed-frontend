@@ -22,6 +22,15 @@ function ConfirmDialog({
     return () => dialog.close();
   }, []);
 
+  // Browsers may close a dialog on a repeated Escape without allowing
+  // onCancel to prevent it.
+  const handleClose = () => {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    if (isPending) dialog.showModal();
+    else onCancel();
+  };
+
   return (
     <dialog
       ref={dialogRef}
@@ -30,6 +39,7 @@ function ConfirmDialog({
         event.preventDefault();
         if (!isPending) onCancel();
       }}
+      onClose={handleClose}
       className="w-full max-w-md rounded-2xl p-6 shadow-xl backdrop:bg-slate-900/40"
     >
       <h2 id={titleId} className="text-lg font-semibold text-slate-900">

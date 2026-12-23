@@ -115,6 +115,7 @@ function CourseForm({ course, onSaved, onCancel }) {
         />
         <PrerequisitesField
           options={options.prerequisiteOptions}
+          status={options.prerequisitesStatus}
           selectedIds={form.prerequisiteIds}
           onChange={(prerequisiteIds) =>
             setForm((current) => ({ ...current, prerequisiteIds }))
